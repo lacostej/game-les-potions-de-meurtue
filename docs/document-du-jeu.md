@@ -33,7 +33,7 @@ Ils n'ont **pas de maison** (décidé) : ils se trouvent dehors, dans le monde.
 Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 **Les chapeaux volés** (décidé) :
-- Tous les gentils avaient **le même chapeau noir** sur la tête. Au début du jeu, **Meurtu leur a volé leurs chapeaux** et nous a **volé toutes les pages du livre des potions** : c'est l'**animation du début**.
+- Tous les gentils avaient **le même chapeau noir** sur la tête. Au début du jeu, **Meurtu leur a volé leurs chapeaux** et nous a **volé presque toutes les pages du livre des potions** : c'est l'**animation du début**.
 - Depuis, les gentils sont **tristes**.
 - Quand on les retrouve, on leur **rend leur chapeau**, et ils nous donnent des **pages du livre des potions** (décidé).
 - **Où sont les chapeaux** (décidé) : certains sont **sur la tête des monstres** (on les récupère quand on bat le monstre), d'autres sont dans des **coffres** cachés dans le monde.
@@ -51,7 +51,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 ### Le méchant : Meurtu (« tu meurs »)
 - Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
 - Dessins : **debout** et **qui court** (faits). Il **ne s'assoit pas**.
-- Au début du jeu, il **vole les chapeaux noirs des gentils** et **toutes les pages du livre des potions** (voir « Les gentils »).
+- Au début du jeu, il **vole les chapeaux noirs des gentils** et **presque toutes les pages du livre des potions** (voir « Les gentils »).
 - **Vole des potions** (dessin : il tient une potion volée) : **la nuit**, sur les **étagères** de la maison, **seulement si on n'est pas à la maison** (décidé).
 - On ne sait pas où il est et on ne le voit pas au début.
 - Il vient **la nuit** : il casse le jardin, la forêt, et laisse des **petits monstres** qui font aussi des bêtises.
@@ -112,7 +112,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Une **table orange avec 2 chaises**.
 - Une **cheminée** et une **bibliothèque**, pour **décorer** (décidé ; pas encore dessinées).
 
-**Début du jeu** : on apparaît à l'étage, dans le lit. On descend et on trouve le livre des potions sur la table, **vide** : Meurtu a volé toutes les pages.
+**Début du jeu** : on apparaît à l'étage, dans le lit. On descend et on trouve le livre des potions sur la table : Meurtu a volé presque toutes les pages, il n'en reste que quelques-unes.
 
 ### La maison de l'ours : une grotte (dessinée par Elena)
 - **Dehors** : une grotte grise en forme de montagne, avec des **piques** qui pendent au-dessus de l'entrée. Elena a fait des rayures pour économiser l'encre et bien voir les piques ; dans le jeu, le gris de sa zone montagne est mis derrière les rayures (décidé). On voit l'intérieur par l'entrée : le lit, l'étagère avec le pot de miel.
@@ -127,7 +127,8 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 ## 5. Le livre des potions
 
-- Au début, le livre est **vide** : Meurtu a volé **toutes les pages**. Les **gentils** nous les donnent quand on leur rend leur chapeau (décidé). On ne peut fabriquer une potion que si on a sa page.
+- Meurtu a volé **presque toutes les pages**. Les **gentils** nous les rendent quand on leur rend leur chapeau (décidé). On ne peut fabriquer une potion que si on a sa page.
+- **Les pages du début** (décidé) : il reste **quelques pages** dans le livre, juste celles qu'il faut pour **battre les 2 monstres les plus proches de la maison**. Comme ça, on récupère les premiers chapeaux et l'histoire peut commencer. Lesquelles : voir « À résoudre ».
 - **Page 1** : la liste de toutes les potions avec leur nom, le symbole de leur catégorie et les symboles des ingrédients.
   - Si on a un ingrédient (dans le sac ou dans la maison), son symbole **s'allume en couleur**.
 - En choisissant une potion, on ouvre **sa page**, qui doit bien tout expliquer :
@@ -317,7 +318,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 1. [x] **Choisir l'outil** : Godot 4.8 + version Web sur GitHub Pages (voir § 11).
 2. **Premier prototype jouable** : l'écran test avec la pastèque ou la feuille qui court, caméra au milieu, collisions (eau, maison, jardin, personnages — voir § 12), entrer dans la maison avec l'écran noir.
-3. **L'histoire et le déroulement** : l'**animation du début** (Meurtu vole les chapeaux des gentils), le réveil dans le lit, le livre des potions vide (toutes les pages volées), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtu).
+3. **L'histoire et le déroulement** : l'**animation du début** (Meurtu vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtu).
 4. **La carte** : plan en couleurs des zones (taille du monde), fabrication de la grande carte, placement des maisons, des gentils et des ingrédients, et la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes (clavier, manette, tablette ?).
 6. **Les potions, le sac et le livre** : ramasser, ranger dans la maison, fabriquer une potion, l'utiliser (boire ou lancer).
@@ -332,7 +333,8 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 ### B. Les incohérences (par ordre de priorité)
 
 1. **Les gentils et les chapeaux** :
-   - **Quelles pages donne chaque gentil** ? Il y a 6 gentils et 25 potions. Idée : chaque gentil donne les pages d'une catégorie (mort, vie, force, vitesse, intelligence), et le 6ᵉ… ? Et les **premières pages** : en a-t-on dès le début, pour pouvoir fabriquer une première potion ?
+   - **Quelles pages donne chaque gentil** ? Il y a 6 gentils et 25 potions. Idée : chaque gentil donne les pages d'une catégorie (mort, vie, force, vitesse, intelligence), et le 6ᵉ… ?
+   - **Les pages du début** : quels sont les **2 monstres les plus proches** de la maison (sur la carte : sans doute **Caspied**, forêt, et **Mailliau**, zone magique) ? Et quelles pages garder ? **Problème** : toutes les potions de mort ont besoin d'un ingrédient de monstre (œil d'araignée, poil ou dent), et les potions de force qu'on boit ont besoin de choses lointaines (corne de chèvre dans la montagne, piment dans le désert) ou d'ingrédients de monstre. Au début, on ne peut donc fabriquer **aucune** potion pour battre un monstre. Idées : quelques ingrédients déjà rangés dans la maison au début ; ou un coffre près de la maison ; ou changer une recette.
    - Combien de chapeaux sur les monstres, combien dans les coffres ? Les monstres portent-ils le chapeau sur leur dessin (l'ordinateur peut le poser sur leur tête) ?
    - **Noï** est dessiné **avec** son chapeau noir : faut-il un dessin de Noï sans chapeau ? Et des gentils **tristes** (dessins ou juste une petite larme) ?
    - Avant, on donnait de la **nourriture** aux gentils : c'est remplacé par le chapeau, ou on garde les deux ?
