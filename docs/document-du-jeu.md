@@ -29,7 +29,7 @@
 - Le joueur **écrit le nom** de son personnage.
 
 ### Les gentils
-Ils habitent dans de **petites maisons** et donnent des **indices** pour avancer.
+Ils n'ont **pas de maison** (décidé) : ils se trouvent dehors, dans le monde, et donnent des **indices** pour avancer.
 Exemple : « Si tu vas chez l'ours tu trouveras le miel. »
 Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
@@ -41,7 +41,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Patata | Pomme de terre aux grands yeux |
 | Casrol | Casserole grise avec un manche et des petites pattes |
 | Cascoutau | Cactus vert à taches, habite dans le **désert** |
-| L'ours | Habite dans une maison ; on lui demande du miel |
+| L'ours | Le seul à avoir une **maison** ; on lui demande du miel |
 
 ### Le méchant : Meurtu (« tu meurs »)
 - Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
@@ -194,9 +194,9 @@ On protège la nature : **on ne fait jamais de mal aux animaux**.
 
 | Ingrédient | Comment on l'obtient |
 |---|---|
-| Moustache de léopard | On la **trouve par terre** |
-| Corne de chèvre | On la **trouve par terre** |
-| Plume d'oiseau, plume de hibou | **En échange d'un service** (ex. donner des baies à l'oiseau) |
+| Moustache de léopard | On la **trouve par terre**, dans le **désert** |
+| Corne de chèvre | On la **trouve par terre**, dans la **montagne** |
+| Plume d'oiseau, plume de hibou | On **donne des baies** à l'oiseau et au hibou, et ils donnent une plume |
 | Œil d'araignée | Sur les **monstres** qu'on bat |
 | Poil de monstre, dent de monstre | Sur les **monstres** qu'on bat |
 
@@ -281,20 +281,20 @@ On protège la nature : **on ne fait jamais de mal aux animaux**.
 
 ### B. Les incohérences (par ordre de priorité)
 
-1. **D'où vient chaque ingrédient** : relier chaque ingrédient à une zone, un animal ou un gentil (miel → ours, poisson → plage, trèfle → montagne, moustache de léopard et corne de chèvre → où les trouve-t-on par terre ?, plumes → quel service pour quel oiseau ?).
+1. **D'où vient chaque ingrédient** : relier chaque ingrédient à une zone, un animal ou un gentil. Déjà décidé : moustache de léopard → désert, corne de chèvre → montagne, plumes → baies données à l'oiseau et au hibou ; idées : miel → ours, poisson → plage, trèfle → montagne. Il reste les autres ingrédients.
 2. **Multijoueur et caméra au milieu** : avec plusieurs joueurs sur le même écran, la caméra ne peut pas suivre tout le monde. Choisir : écran partagé en deux, caméra entre les joueurs (qui doivent rester proches), ou un seul joueur d'abord. Et : une maison pour tous ou une chacun ?
 3. **La potion plouf** : chemin de nénuphars qui reste pour toujours là où on la lance, ou pouvoir de marcher **partout** sur l'eau ? Si c'est partout, il faut que ce soit un pouvoir ⭐ pour toujours (sinon on tomberait dans l'eau quand l'effet s'arrête).
 4. **Les monstres** : pour chacun (Caspied, Mailliau, Scorpio, Goutu, Caibu), quelle bêtise il fait, comment on le bat et ce qu'il laisse (ingrédient, points).
 5. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
 6. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
-7. **Les gentils** : où habite chacun (quelle zone) et quel indice donne-t-il ?
+7. **Les gentils** : où se trouve chacun (quelle zone) et quel indice donne-t-il ?
 8. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
 9. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
 10. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
 
 ### C. Les dessins à faire (par ordre de priorité)
 
-1. [ ] **Les maisons des gentils** et la maison de l'ours, plus l'ours en couleur
+1. [ ] **La maison de l'ours** et l'ours en couleur
 2. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
 3. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
 4. [ ] **Écran titre**
