@@ -69,15 +69,15 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 | Monstre | Ses bêtises | Comment on répare |
 |---|---|---|
-| **Goutu** (eau) | Il **détruit les nénuphars** (de la potion plouf). | *(à décider ; idée : relancer plouf)* |
-| | Il **bloque la rivière** : il n'y a plus d'eau dans la maison, et il faut aller chercher de l'eau au **lac** avec une **fiole** de potion. | *(à décider)* |
-| **Caibu** (montagne) | Il **bloque les chemins**. | *(à décider ; idée : forcho ou kasso)* |
+| **Goutu** (eau) | Il **détruit les nénuphars** (de la potion plouf). | **Relancer plouf** |
+| | Il **bloque la rivière** : il n'y a plus d'eau dans la maison, et il faut aller chercher de l'eau au **lac** avec une **fiole** de potion. | **Battre Goutu** : la rivière se débloque |
+| **Caibu** (montagne) | Il **bloque les chemins**. | **kasso** (casse ce qui bloque le chemin) |
 | | Il fait un **tremblement de terre** qui **casse les arbres**. | **sylvo** |
 | **Scorpio** (désert) | Il **coupe les arbustes** : les fruits ne poussent plus sur cet arbuste pendant un moment. | **florie** |
 | | Son **venin endort les animaux**. | **savora** |
 | **Mailliau** (magie) | Il transforme les **arbres en sucre d'orge**… | **sylvo** |
 | | … et les **arbustes en barbe à papa**. | **florie** |
-| | Il **fait dormir l'ours** : il faut attendre qu'il se réveille. | Attendre *(ou savora ? à décider)* |
+| | Il **fait dormir l'ours** : il faut attendre qu'il se réveille. | Attendre, ou **savora** pour le réveiller |
 | **Caspied** (forêt) | Il **brûle les arbres et les arbustes**, qui deviennent **noirs**. | **sylvo** pour les arbres, **florie** pour les arbustes |
 
 ## 3. Les maisons
@@ -186,7 +186,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | tapou | dent de monstre, corne de chèvre, piment, racine tordue | boire ⏳ 1 min | Coups 2 fois plus forts |
 | costo | poil de monstre, carotte, miel, caillou brillant | boire ⭐ | Le sac devient plus grand pour toujours |
 | bouclo | caillou brillant, corne de chèvre, feuille argentée, poil de monstre | boire ⏳ 1 min | Bouclier : aucun cœur perdu |
-| kasso | caillou brillant, racine tordue, ortie piquante, champignon noir | lancer 🌍 | Casse les ronces et les murs qui bloquent un chemin |
+| kasso | caillou brillant, racine tordue, ortie piquante, champignon noir | lancer 🌍 | Casse les ronces, les murs et les rochers de Caibu qui bloquent un chemin |
 
 ### ⚡ Vitesse
 | Nom | Ingrédients | Comment | Effet |
@@ -204,7 +204,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | malinou | plume de hibou, noisette, feuille argentée, trèfle à 4 feuilles | boire ⏳ 1 min | Les ingrédients et objets cachés brillent |
 | pista | œil d'araignée, mousse de lune, poil de monstre, champignon lumineux | boire ⏳ jusqu'au matin | On voit les traces de pas de Meurtu, qui mènent vers sa cachette |
 | bavardo | moustache de léopard, miel, plume d'oiseau, fleur bleue | boire ⭐ | On comprend les animaux pour toujours ; ils donnent des indices |
-| savora | plume de hibou, mousse de lune, caillou brillant, miel | lancer ⚡ *(proposition)* | **Réveille les animaux qui dorment** (endormis par le venin de Scorpio) |
+| savora | plume de hibou, mousse de lune, caillou brillant, miel | lancer ⚡ *(proposition)* | **Réveille les animaux qui dorment** (endormis par le venin de Scorpio) et **l'ours** (endormi par Mailliau) |
 
 ### Les ingrédients
 **Liste actuelle (24)** : œil d'araignée, corne de chèvre, poil de monstre, goutte de lait pourri, fleur bleue, miel, trèfle à 4 feuilles, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, caillou brillant, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, moustache de léopard, champignon lumineux, plume d'oiseau.
@@ -325,7 +325,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### B. Les incohérences (par ordre de priorité)
 
-1. **Les monstres** : les bêtises sont décidées, on sait comment on les bat (force bue + mort lancée, voir § 7) et comment on répare la plupart des bêtises. Il reste : ce que chacun laisse (ingrédient, points), et comment on répare les **nénuphars détruits**, la **rivière bloquée** et les **chemins bloqués** ; savora réveille-t-elle aussi l'ours ?
+1. **Les monstres** : les bêtises, comment on les bat (force bue + mort lancée, voir § 7) et comment on répare sont décidés. Il reste : **ce que chacun laisse** quand on le bat (ingrédient, points).
 2. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage) : on les ajoute ou on les enlève ? (La potion savora ne sert plus à lire les livres de la bibliothèque.)
 3. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
 4. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
