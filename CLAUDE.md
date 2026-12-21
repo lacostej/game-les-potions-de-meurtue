@@ -12,15 +12,17 @@ Jeu 2D vu du dessus imaginé par Elena (8 ans) et fabriqué avec son père (Jero
 - **Sol** : `fond.png` raccordable plus des motifs posés au hasard (voir `assets/README.md`).
 
 ## Structure du code
-- `scenes/main.tscn` + `scripts/main.gd` : construit l'écran à partir de `data/ecran_test.json` et `assets/manifest.json` (objets dans un nœud Y-sort, origine = pieds).
+- `scenes/main.tscn` + `scripts/main.gd` : construit le monde à partir de `data/monde.json` et `assets/manifest.json` (objets dans un nœud Y-sort, origine = pieds). `fichier_donnees` permet de charger l'ancien `data/ecran_test.json` (les tests le font).
+- **Le monde** (`data/monde.json`) : 6 × 8 écrans de 1920×1080. `zones` (rect ou ellipse, `sol` = dossier de `assets/sol`, `bloque`, `onde` = bords irréguliers), `chemins` (lignes épaissies ; la rivière bloque), `objets` (placés à la main), `remplir` (arbres, buissons, fleurs posés au hasard avec une `graine` fixe : le monde est toujours le même), `lieux` (pour le mode test). `scripts/sol.gd` dessine les sols (`Polygon2D` avec le fond répété) et les motifs (un `MultiMesh` par dessin). Les zones suivent la carte d'Elena (seulement pour l'idée générale).
+- **Jour et nuit** : `Partie.clarte()` (1 = jour, 0 = nuit, 2 min de transition) ; `main.gd` teinte le monde avec un `CanvasModulate`. `scripts/horloge.gd` : horloge provisoire (en attendant l'interface d'Elena).
 - `scenes/joueur.tscn` + `scripts/joueur.gd` : `CharacterBody2D`, caméra centrée, miroir, sautillement.
 - Collisions (voir `docs/document-du-jeu.md` § 12) : eau, maison (bas du bâtiment), jardin, personnages bloquent ; arbres et sols ne bloquent pas. Personnages : capsule couchée de 90 % de la largeur et 50 % de la hauteur du dessin (`PERSO_LARGEUR`, `PERSO_HAUTEUR` dans `main.gd`) ; joueur : capsule couchée de 140 px aux pieds.
 - **État de la partie** : autoload `Partie` (`scripts/partie.gd`) : sac, coffre, potions, pages du livre, chapeaux, cœurs, points, heure. Les scènes le lisent ; le mode test le modifie ; la sauvegarde l'écrira. Ne pas garder d'état de partie ailleurs.
 - **Recettes** : `data/potions.json` (25 potions, identifiants d'ingrédients = noms des fichiers dans `assets/objets/ingredients/`). C'est une copie du document du jeu : quand une recette change dans le document, la changer aussi ici (le test vérifie que chaque ingrédient a son symbole).
-- **Mode test** : autoload `Godmode` (`scripts/godmode.gd`). Actif seulement si `?godmode=true` dans l'adresse (Web), en version debug (éditeur) ou avec `-- --godmode`. F1 ouvre le menu ; codes de triche POTIONS, VOLE, NUIT, JOUR, COEUR. Toute nouvelle mécanique doit pouvoir être testée depuis ce menu (ajouter un bouton).
+- **Mode test** : autoload `Godmode` (`scripts/godmode.gd`). Actif seulement si `?godmode=true` dans l'adresse (Web), en version debug (éditeur) ou avec `-- --godmode`. F1 ouvre le menu (avec les lieux du monde), M la carte (clic = y aller), un bandeau montre l'état de la partie ; codes de triche POTIONS, VOLE, NUIT, JOUR, COEUR. Toute nouvelle mécanique doit pouvoir être testée depuis ce menu (ajouter un bouton).
 - Les commandes sont créées dans le code (`_creer_commandes`) avec des touches *physiques* : WASD = ZQSD en AZERTY.
 - Les `.json` sont inclus dans l'export (`include_filter`), `tests/` est exclu.
-- Tester : `godot --headless --path . --script res://tests/test_deplacements.gd` et `godot --headless --path . --script res://tests/test_godmode.gd -- --godmode`.
+- Tester : `godot --headless --path . --script res://tests/test_deplacements.gd`, puis `test_godmode.gd` et `test_monde.gd` avec `-- --godmode`. Pour voir le rendu : `tests/capture.gd` avec `xvfb-run` et `--rendering-driver opengl3` (voir README).
 
 ## Conventions
 - Noms de fichiers en minuscules, sans accents, avec `_` (ex. `joueur/feuille_court.png`).

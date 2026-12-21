@@ -28,6 +28,8 @@ var _calque: CanvasLayer
 var _menu: PanelContainer
 var _etat: Label
 var _tape := ""
+var _colonne: VBoxContainer
+var _lieux_ajoutes := false
 var _masque_joueur := -1
 
 
@@ -59,6 +61,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.keycode == KEY_F1:
 		_menu.visible = not _menu.visible
+		_ajouter_lieux()
 		_rafraichir()
 		get_viewport().set_input_as_handled()
 		return
@@ -121,12 +124,12 @@ func demi_coeur() -> void:
 
 
 func mettre_jour() -> void:
-	Partie.heure = 0.0
+	Partie.heure = 0.0   # le matin, en plein jour
 	Partie.change.emit()
 
 
 func mettre_nuit() -> void:
-	Partie.heure = Partie.DUREE_JOUR
+	Partie.heure = Partie.DUREE_JOUR   # le début de la nuit (déjà sombre)
 	Partie.change.emit()
 
 
@@ -172,6 +175,12 @@ func aller_dehors() -> void:
 		scene._sortir_maison()
 
 
+func basculer_carte() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("basculer_carte"):
+		scene.basculer_carte()
+
+
 func nouvelle_partie() -> void:
 	Partie.nouvelle_partie()
 
@@ -191,9 +200,10 @@ func _creer_menu() -> void:
 	add_child(_calque)
 	_menu = PanelContainer.new()
 	_menu.visible = false
-	_menu.position = Vector2(20, 70)
+	_menu.position = Vector2(20, 110)
 	_calque.add_child(_menu)
 	var colonne := VBoxContainer.new()
+	_colonne = colonne
 	_menu.add_child(colonne)
 
 	var titre := Label.new()
@@ -208,7 +218,7 @@ func _creer_menu() -> void:
 			["Ceux du début", ingredients_du_debut], ["Tout vider", vider_sac_et_coffre]]],
 		["Cœurs", [["Pleins", coeurs_pleins], ["½ cœur", demi_coeur], ["Invincible", basculer_invincible]]],
 		["Temps", [["Jour", mettre_jour], ["Nuit", mettre_nuit], ["×30", basculer_temps_rapide]]],
-		["Aller", [["Dans la maison", aller_dans_la_maison], ["Dehors", aller_dehors]]],
+		["Aller", [["Dans la maison", aller_dans_la_maison], ["Dehors", aller_dehors], ["Carte (M)", basculer_carte]]],
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
 	]:
@@ -224,6 +234,26 @@ func _creer_menu() -> void:
 			bouton.pressed.connect(b[1])
 			rang.add_child(bouton)
 		colonne.add_child(rang)
+
+
+## Les lieux du monde (data/monde.json) : un bouton par lieu pour s'y rendre.
+func _ajouter_lieux() -> void:
+	var scene := get_tree().current_scene
+	if _lieux_ajoutes or scene == null or not ("donnees" in scene) or not scene.donnees.has("lieux"):
+		return
+	_lieux_ajoutes = true
+	var grille := GridContainer.new()
+	grille.columns = 5
+	for nom in scene.donnees["lieux"]:
+		var bouton := Button.new()
+		bouton.text = nom
+		bouton.focus_mode = Control.FOCUS_NONE
+		bouton.pressed.connect(func() -> void: get_tree().current_scene.aller_au_lieu(nom))
+		grille.add_child(bouton)
+	var titre := Label.new()
+	titre.text = "Lieux"
+	_colonne.add_child(titre)
+	_colonne.add_child(grille)
 
 
 func _rafraichir() -> void:

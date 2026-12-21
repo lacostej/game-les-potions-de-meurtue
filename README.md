@@ -24,7 +24,9 @@ On protège la nature contre **Meurtu**, une boule de poils au nez en petit pain
 
 Actif quand on lance depuis l'éditeur Godot, avec `godot -- --godmode`, ou sur la version Web avec **`?godmode=true`** à la fin de l'adresse.
 
-- **F1** : menu de test (pages du livre, ingrédients, cœurs, jour/nuit, aller dans la maison, traverser tout, vue de loin…)
+- **F1** : menu de test (pages du livre, ingrédients, cœurs, jour/nuit, aller dans la maison, traverser tout, vue de loin, **aller à un lieu**…)
+- **M** : la **carte** de tout le monde ; un clic emmène le joueur à cet endroit
+- Un bandeau en haut montre l'état de la partie (cœurs, sac, coffre, potions, pages…)
 - Codes de triche à taper pendant le jeu : **POTIONS** (toutes les pages + ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR**
 
 ## Tests
@@ -32,6 +34,13 @@ Actif quand on lance depuis l'éditeur Godot, avec `godot -- --godmode`, ou sur 
 ```
 godot --headless --path . --script res://tests/test_deplacements.gd
 godot --headless --path . --script res://tests/test_godmode.gd -- --godmode
+godot --headless --path . --script res://tests/test_monde.gd -- --godmode
+```
+
+Captures d'écran (pour vérifier à l'œil, il faut un écran ou `xvfb-run`) :
+
+```
+xvfb-run godot --path . --rendering-driver opengl3 --resolution 1920x1080 --script res://tests/capture.gd -- --godmode /tmp
 ```
 
 ## Structure
@@ -40,7 +49,8 @@ godot --headless --path . --script res://tests/test_godmode.gd -- --godmode
 |---|---|
 | `assets/` | Les dessins d'Elena, prêts pour le jeu (voir `assets/README.md`) |
 | `scenes/`, `scripts/` | Scènes et code GDScript |
-| `data/ecran_test.json` | Placement des objets, de l'eau, du jardin et de la porte du premier écran |
+| `data/monde.json` | Le monde entier (6 × 8 écrans) : zones du sol, chemins, objets, remplissage au hasard, lieux |
+| `data/ecran_test.json` | Le premier écran test (utilisé par `tests/test_deplacements.gd`) |
 | `data/potions.json` | Les 25 recettes (copie du document du jeu, pour le code) |
 | `tests/` | Tests automatiques (exclus de l'export) |
 | `.github/workflows/web.yml` | Export Web et déploiement sur GitHub Pages |

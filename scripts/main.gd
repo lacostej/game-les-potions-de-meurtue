@@ -1,10 +1,15 @@
 extends Node2D
-## Premier prototype : l'écran autour de la maison.
-## Le monde est construit à partir de data/ecran_test.json et assets/manifest.json.
+## Le monde du jeu, construit à partir de data/monde.json et assets/manifest.json.
+## (L'ancien écran test, data/ecran_test.json, marche encore : les tests l'utilisent.)
 
-const DONNEES := "res://data/ecran_test.json"
+const Sol := preload("res://scripts/sol.gd")
+const Horloge := preload("res://scripts/horloge.gd")
 const MANIFEST := "res://assets/manifest.json"
 const DUREE_FONDU := 0.35
+const COULEUR_NUIT := Color(0.32, 0.36, 0.62)   ## la teinte du monde en pleine nuit
+
+## Le fichier du monde (un test peut le changer avant d'ajouter la scène).
+var fichier_donnees := "res://data/monde.json"
 
 var manifest: Dictionary
 var donnees: Dictionary
@@ -15,19 +20,44 @@ var interieur: Node2D        # le rez-de-chaussée de la maison
 var joueur: CharacterBody2D
 var fondu: ColorRect
 var aide: Label
+var bandeau: Label          # l'état de la partie, en mode test
+var nuit: CanvasModulate    # assombrit le monde le soir
 var _en_transition := false
 var _dans_maison := false
+
+var zones := {}             # nom -> {poly, boite, sol, bloque}
+var chemins := []           # [{nom, points, largeur, sol, bloque}]
+var _places: Array[Vector2] = []   # objets déjà posés (pour ne pas les empiler)
+var _rng := RandomNumberGenerator.new()
+
+# La carte du mode test (touche M) : tout le monde en un écran, clic = y aller.
+var carte_ouverte := false
+var _camera_carte: Camera2D
+var _etiquettes: Node2D
+var _marqueur: Polygon2D
 
 
 func _ready() -> void:
 	_creer_commandes()
 	manifest = _lire_json(MANIFEST)
-	donnees = _lire_json(DONNEES)
+	donnees = _lire_json(fichier_donnees)
+	_rng.seed = int(donnees.get("graine", 1))
+	nuit = CanvasModulate.new()
+	nuit.name = "Nuit"
+	add_child(nuit)
 	_creer_fondu()
 	_creer_monde()
 	_creer_interieur()
 	_creer_joueur("feuille")
 	_placer_joueur_dehors(Vector2(donnees["depart"][0], donnees["depart"][1]))
+	_creer_carte()
+
+
+func _process(_delta: float) -> void:
+	# Le jour et la nuit (Partie.clarte : 1 le jour, 0 la nuit).
+	nuit.color = Color.WHITE.lerp(COULEUR_NUIT, 1.0 - Partie.clarte())
+	if bandeau.visible:
+		bandeau.text = _texte_bandeau()
 
 
 # ---------------------------------------------------------------- commandes
@@ -58,6 +88,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
 		var autre := "pasteque" if joueur.personnage == "feuille" else "feuille"
 		joueur.choisir(autre, manifest)
+	# Mode test : M ouvre la carte ; sur la carte, un clic y emmène le joueur.
+	if not Godmode.actif:
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M:
+		basculer_carte()
+	elif carte_ouverte and event is InputEventMouseButton and event.pressed \
+			and event.button_index == MOUSE_BUTTON_LEFT:
+		var p := monde.get_global_mouse_position()
+		if Rect2(Vector2.ZERO, _taille()).has_point(p):
+			aller_a(p)
 
 
 # ---------------------------------------------------------------- monde
@@ -67,28 +107,47 @@ func _creer_monde() -> void:
 	monde.name = "Monde"
 	add_child(monde)
 
-	var taille := Vector2(donnees["taille"][0], donnees["taille"][1])
-	var sol := Sprite2D.new()
-	sol.name = "Sol"
-	sol.texture = load(donnees["sol"])
-	sol.centered = false
-	monde.add_child(sol)
+	var taille := _taille()
+	if donnees.has("sol"):
+		# L'écran test : une seule image de sol.
+		var sol := Sprite2D.new()
+		sol.name = "Sol"
+		sol.texture = load(donnees["sol"])
+		sol.centered = false
+		monde.add_child(sol)
+	else:
+		_creer_sol(taille)
 
 	tri = Node2D.new()
 	tri.name = "Tri"
 	tri.y_sort_enabled = true
 	monde.add_child(tri)
 
+	for p in [donnees["depart"], donnees["porte"]]:
+		_places.append(Vector2(p[0], p[1]))
+	for nom in donnees.get("lieux", {}):
+		var l: Array = donnees["lieux"][nom]
+		_places.append(Vector2(l[0], l[1]))
 	for o in donnees["objets"]:
 		tri.add_child(_creer_objet(o))
+		_places.append(Vector2(o["x"], o["y"]))
+	_remplir()
 
 	# L'eau et le jardin bloquent le passage.
-	var eau := PackedVector2Array()
-	for p in donnees["eau"]:
-		eau.append(Vector2(p[0], p[1]))
-	monde.add_child(_obstacle_polygone("Eau", eau))
-	var j: Array = donnees["jardin"]
-	monde.add_child(_obstacle_rect("Jardin", Rect2(j[0], j[1], j[2] - j[0], j[3] - j[1])))
+	if donnees.has("eau"):
+		var eau := PackedVector2Array()
+		for p in donnees["eau"]:
+			eau.append(Vector2(p[0], p[1]))
+		monde.add_child(_obstacle_polygone("Eau", eau))
+	if donnees.has("jardin"):
+		var j: Array = donnees["jardin"]
+		monde.add_child(_obstacle_rect("Jardin", Rect2(j[0], j[1], j[2] - j[0], j[3] - j[1])))
+	for nom in zones:
+		if zones[nom]["bloque"]:
+			monde.add_child(_obstacle_polygone("Zone_" + nom, zones[nom]["poly"]))
+	for c in chemins:
+		if c["bloque"]:
+			monde.add_child(_obstacle_polygone("Chemin_" + c["nom"], c["poly"]))
 
 	# Les bords du monde.
 	var e := 200.0
@@ -100,6 +159,119 @@ func _creer_monde() -> void:
 	# La porte de la maison.
 	var porte := Vector2(donnees["porte"][0], donnees["porte"][1])
 	monde.add_child(_zone("Porte", Rect2(porte.x - 45, porte.y - 10, 90, 50), _entrer_maison))
+
+
+func _taille() -> Vector2:
+	return Vector2(donnees["taille"][0], donnees["taille"][1])
+
+
+## Le sol : le fond (herbe), puis chaque zone, puis les chemins, avec leurs motifs.
+func _creer_sol(taille: Vector2) -> void:
+	var couche := Node2D.new()
+	couche.name = "Sol"
+	monde.add_child(couche)
+	var bruit := FastNoiseLite.new()
+	bruit.seed = _rng.seed
+	bruit.frequency = 0.0015
+	for z in donnees.get("zones", []):
+		var poly := Sol.forme(z, taille, bruit)
+		zones[z["nom"]] = {"poly": poly, "boite": Sol.boite(poly), "sol": z.get("sol"),
+			"bloque": z.get("bloque", false)}
+	for c in donnees.get("chemins", []):
+		var pts := PackedVector2Array()
+		for p in c["points"]:
+			pts.append(Vector2(p[0], p[1]))
+		chemins.append({"nom": c["nom"], "points": pts, "largeur": float(c["largeur"]),
+			"sol": c["sol"], "bloque": c.get("bloque", false),
+			"poly": Sol.forme_de_ligne(pts, float(c["largeur"]))})
+
+	var fond: String = donnees.get("fond", "herbe")
+	var tout := PackedVector2Array([Vector2.ZERO, Vector2(taille.x, 0), taille, Vector2(0, taille.y)])
+	couche.add_child(Sol.polygone_de_sol(fond, tout))
+	couche.add_child(Sol.motifs(fond, Rect2(Vector2.ZERO, taille), taille.x * taille.y,
+		func(p: Vector2) -> bool: return _dessus(p) == "", manifest, _rng))
+	for nom in zones:
+		var z: Dictionary = zones[nom]
+		if z["sol"] == null:
+			continue
+		couche.add_child(Sol.polygone_de_sol(z["sol"], z["poly"]))
+		couche.add_child(Sol.motifs(z["sol"], z["boite"], Sol.aire(z["poly"]),
+			func(p: Vector2) -> bool: return _dessus(p) == nom, manifest, _rng))
+	for c in chemins:
+		couche.add_child(Sol.polygone_de_sol(c["sol"], c["poly"]))
+		var b := Sol.boite(c["points"]).grow(c["largeur"] / 2.0)
+		var cle: String = "chemin:" + c["nom"]
+		couche.add_child(Sol.motifs(c["sol"], b, Sol.longueur(c["points"]) * c["largeur"],
+			func(p: Vector2) -> bool: return _dessus(p) == cle, manifest, _rng))
+
+
+## Ce qui est dessiné tout en haut à cet endroit : "chemin:<nom>", le nom
+## d'une zone, ou "" pour le fond.
+func _dessus(p: Vector2) -> String:
+	for i in range(chemins.size() - 1, -1, -1):
+		var c: Dictionary = chemins[i]
+		if Sol.distance_ligne(p, c["points"]) < c["largeur"] / 2.0:
+			return "chemin:" + c["nom"]
+	var noms := zones.keys()
+	for i in range(noms.size() - 1, -1, -1):
+		var z: Dictionary = zones[noms[i]]
+		if z["sol"] != null and _dans_zone(noms[i], p):
+			return noms[i]
+	return ""
+
+
+func _dans_zone(nom: String, p: Vector2) -> bool:
+	var z: Dictionary = zones[nom]
+	return z["boite"].has_point(p) and Geometry2D.is_point_in_polygon(p, z["poly"])
+
+
+## "remplir" : arbres, buissons, fleurs posés au hasard dans une zone
+## ("herbe" = en dehors de toutes les zones), loin des chemins et des autres objets.
+func _remplir() -> void:
+	var taille := _taille()
+	for r in donnees.get("remplir", []):
+		var zone: String = r["zone"]
+		var b: Rect2 = Rect2(Vector2.ZERO, taille) if zone == "herbe" else zones[zone]["boite"]
+		var ecart: float = r.get("ecart", 250.0)
+		var poses := 0
+		var essais := 0
+		while poses < int(r["nombre"]) and essais < int(r["nombre"]) * 40:
+			essais += 1
+			var p := Vector2(_rng.randf_range(b.position.x, b.end.x), _rng.randf_range(b.position.y, b.end.y))
+			if zone == "herbe":
+				if not _hors_des_zones(p):
+					continue
+			elif not _dans_zone(zone, p):
+				continue
+			if not _loin_des_chemins(p, 90.0) or not _loin_des_objets(p, ecart):
+				continue
+			var textures: Array = r["textures"]
+			var o := {"texture": textures[_rng.randi() % textures.size()], "x": p.x, "y": p.y,
+				"type": "decor", "flip": r.get("flip", false) and _rng.randf() < 0.5}
+			tri.add_child(_creer_objet(o))
+			_places.append(p)
+			poses += 1
+
+
+func _hors_des_zones(p: Vector2) -> bool:
+	for nom in zones:
+		if _dans_zone(nom, p):
+			return false
+	return true
+
+
+func _loin_des_chemins(p: Vector2, marge: float) -> bool:
+	for c in chemins:
+		if Sol.distance_ligne(p, c["points"]) < c["largeur"] / 2.0 + marge:
+			return false
+	return true
+
+
+func _loin_des_objets(p: Vector2, ecart: float) -> bool:
+	for q in _places:
+		if p.distance_squared_to(q) < ecart * ecart:
+			return false
+	return true
 
 
 func _creer_objet(o: Dictionary) -> Node2D:
@@ -121,7 +293,9 @@ func _creer_objet(o: Dictionary) -> Node2D:
 
 	match o["type"]:
 		"batiment":
-			var b: Array = o["bloque"]
+			# Sans "bloque", on bloque le bas du dessin.
+			var t := sprite.texture.get_size()
+			var b: Array = o.get("bloque", [-t.x * 0.45, -t.y * 0.25, t.x * 0.9, t.y * 0.25])
 			racine.add_child(_obstacle_rect("Bloque", Rect2(b[0], b[1], b[2], b[3])))
 		"personnage":
 			racine.add_child(_obstacle_personnage("Bloque", sprite.texture.get_size()))
@@ -252,7 +426,7 @@ func _creer_joueur(nom: String) -> void:
 	joueur = preload("res://scenes/joueur.tscn").instantiate()
 	tri.add_child(joueur)
 	joueur.choisir(nom, manifest)
-	var taille := Vector2(donnees["taille"][0], donnees["taille"][1])
+	var taille := _taille()
 	joueur.camera.limit_left = 0
 	joueur.camera.limit_top = 0
 	joueur.camera.limit_right = int(taille.x)
@@ -291,6 +465,24 @@ func _creer_fondu() -> void:
 	aide.add_theme_constant_override("outline_size", 6)
 	calque.add_child(aide)
 
+	# Ce qui reste affiché pendant le jeu (sous le fondu au noir).
+	var hud := CanvasLayer.new()
+	hud.name = "Affichage"
+	hud.layer = 5
+	add_child(hud)
+	hud.add_child(Horloge.new())
+	bandeau = Label.new()
+	bandeau.name = "Bandeau"
+	bandeau.visible = Godmode.actif
+	bandeau.position = Vector2(24, 62)
+	bandeau.add_theme_font_size_override("font_size", 22)
+	bandeau.add_theme_color_override("font_color", Color.WHITE)
+	bandeau.add_theme_color_override("font_outline_color", Color.BLACK)
+	bandeau.add_theme_constant_override("outline_size", 6)
+	hud.add_child(bandeau)
+	if Godmode.actif:
+		aide.text += "  •  M : carte"
+
 
 func _fondu_noir() -> void:
 	_en_transition = true
@@ -304,6 +496,101 @@ func _fondu_clair() -> void:
 	t.tween_property(fondu, "modulate:a", 0.0, DUREE_FONDU)
 	await t.finished
 	_en_transition = false
+
+
+# ---------------------------------------------------------------- mode test
+
+func _texte_bandeau() -> String:
+	var c := ("%.1f" % Partie.coeurs).replace(".0", "").replace(".", ",")
+	return "Cœurs %s/%d   Sac %d   Coffre %d   Potions %d   Pages %d/%d   Chapeaux %d   Points %d" % [
+		c, int(Partie.coeurs_max), _total(Partie.sac), _total(Partie.coffre), _total(Partie.potions),
+		Partie.pages.size(), Partie.recettes.size(), Partie.chapeaux, Partie.points]
+
+
+func _total(d: Dictionary) -> int:
+	var n := 0
+	for k in d:
+		n += d[k]
+	return n
+
+
+func _creer_carte() -> void:
+	var taille := _taille()
+	_camera_carte = Camera2D.new()
+	_camera_carte.name = "CameraCarte"
+	_camera_carte.position = taille / 2.0
+	_camera_carte.enabled = false
+	monde.add_child(_camera_carte)
+
+	_etiquettes = Node2D.new()
+	_etiquettes.name = "Etiquettes"
+	_etiquettes.z_index = 100
+	_etiquettes.visible = false
+	monde.add_child(_etiquettes)
+	for nom in donnees.get("lieux", {}):
+		var l: Array = donnees["lieux"][nom]
+		var e := Label.new()
+		e.text = nom
+		e.add_theme_font_size_override("font_size", 190)
+		e.add_theme_color_override("font_color", Color.WHITE)
+		e.add_theme_color_override("font_outline_color", Color.BLACK)
+		e.add_theme_constant_override("outline_size", 40)
+		e.position = Vector2(l[0], l[1]) - Vector2(nom.length() * 48.0, 260)
+		_etiquettes.add_child(e)
+
+	_marqueur = Polygon2D.new()
+	_marqueur.name = "Marqueur"
+	var rond := PackedVector2Array()
+	for k in 24:
+		rond.append(Vector2.from_angle(TAU * k / 24) * 170.0)
+	_marqueur.polygon = rond
+	_marqueur.color = Color(1.0, 0.15, 0.15)
+	_marqueur.z_index = 100
+	_marqueur.z_as_relative = false
+	_marqueur.visible = false
+	joueur.add_child(_marqueur)
+
+
+## Mode test : voir tout le monde d'un coup (touche M).
+func basculer_carte() -> void:
+	if _dans_maison:
+		_quitter_maison_directement()
+	carte_ouverte = not carte_ouverte
+	_etiquettes.visible = carte_ouverte
+	_marqueur.visible = carte_ouverte
+	if carte_ouverte:
+		var vue := get_viewport_rect().size
+		var taille := _taille()
+		var z := minf(vue.x / taille.x, vue.y / taille.y) * 0.97
+		_camera_carte.zoom = Vector2(z, z)
+		_camera_carte.enabled = true
+		_camera_carte.make_current()
+	else:
+		_camera_carte.enabled = false
+		joueur.camera.make_current()
+		joueur.camera.reset_smoothing()
+
+
+## Mode test : emmener le joueur à un endroit du monde.
+func aller_a(p: Vector2) -> void:
+	if _dans_maison:
+		_quitter_maison_directement()
+	_placer_joueur_dehors(p)
+	if carte_ouverte:
+		basculer_carte()
+
+
+func aller_au_lieu(nom: String) -> void:
+	var l: Array = donnees["lieux"][nom]
+	aller_a(Vector2(l[0], l[1]))
+
+
+func _quitter_maison_directement() -> void:
+	_dans_maison = false
+	interieur.visible = false
+	monde.visible = true
+	monde.process_mode = Node.PROCESS_MODE_INHERIT
+	_placer_joueur_dehors(Vector2(donnees["porte"][0], donnees["porte"][1] + 110))
 
 
 # ---------------------------------------------------------------- outils

@@ -10,6 +10,7 @@ var echecs := 0
 
 func _initialize() -> void:
 	main = load("res://scenes/main.tscn").instantiate()
+	main.fichier_donnees = "res://data/ecran_test.json"   # l'écran test, plus petit
 	root.add_child(main)
 
 
