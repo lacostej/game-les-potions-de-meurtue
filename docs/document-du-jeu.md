@@ -33,7 +33,7 @@ Ils n'ont **pas de maison** (décidé) : ils se trouvent dehors, dans le monde.
 Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 **Les chapeaux volés** (décidé) :
-- Tous les gentils avaient **le même chapeau noir** sur la tête. Au début du jeu, **Meurtu leur a volé leurs chapeaux** et nous a **volé toutes les pages du livre des potions** : c'est l'**animation du début**.
+- Tous les gentils avaient **le même chapeau noir** sur la tête. Au début du jeu, **Meurtu leur a volé leurs chapeaux** et nous a **volé presque toutes les pages du livre des potions** : c'est l'**animation du début**.
 - Depuis, les gentils sont **tristes**.
 - Quand on les retrouve, on leur **rend leur chapeau**, et ils nous donnent des **pages du livre des potions** (décidé).
 - **Où sont les chapeaux** (décidé) : certains sont **sur la tête des monstres** (on les récupère quand on bat le monstre), d'autres sont dans des **coffres** cachés dans le monde.
@@ -51,7 +51,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 ### Le méchant : Meurtu (« tu meurs »)
 - Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
 - Dessins : **debout** et **qui court** (faits). Il **ne s'assoit pas**.
-- Au début du jeu, il **vole les chapeaux noirs des gentils** et **toutes les pages du livre des potions** (voir « Les gentils »).
+- Au début du jeu, il **vole les chapeaux noirs des gentils** et **presque toutes les pages du livre des potions** (voir « Les gentils »).
 - **Vole des potions** (dessin : il tient une potion volée) : **la nuit**, sur les **étagères** de la maison, **seulement si on n'est pas à la maison** (décidé).
 - On ne sait pas où il est et on ne le voit pas au début.
 - Il vient **la nuit** : il casse le jardin, la forêt, et laisse des **petits monstres** qui font aussi des bêtises.
