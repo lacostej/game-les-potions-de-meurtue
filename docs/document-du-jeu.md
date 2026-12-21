@@ -173,7 +173,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | poussou | plume d'oiseau, carotte, trèfle à 4 feuilles, goutte de rosée | lancer 🌍 | Les plantes du jardin poussent tout de suite |
 | lentor | bave d'escargot, mousse de lune, champignon noir, plume de hibou | lancer ⏳ 30 s | Les monstres deviennent tout lents |
 | tictac | champignon lumineux, moustache de léopard, caillou brillant, mousse de lune | boire ⚡ | Retour direct à la maison (pratique avant la nuit) |
-| plouf | goutte de rosée, plume d'oiseau, bave d'escargot, fleur bleue | lancer 🌍 | Permet d'aller sur l'eau (chemin de nénuphars qui reste pour toujours — à confirmer, voir « À résoudre ») ; sert à combattre Goutu |
+| plouf | goutte de rosée, plume d'oiseau, bave d'escargot, fleur bleue | lancer 🌍 | Fait apparaître un **chemin de nénuphars** sur l'eau, là où on la lance ; il reste pour toujours. Sert à combattre Goutu |
 
 ### 🧠 Intelligence
 | Nom | Ingrédients | Comment | Effet |
@@ -272,13 +272,13 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 | On **ne peut pas** passer | On **peut** passer |
 |---|---|
-| L'**eau** (sauf avec la potion **plouf**) | La **route** et les chemins |
+| L'**eau** (sauf sur les nénuphars de la potion **plouf**) | La **route** et les chemins |
 | La **maison** (on entre seulement par la porte) | L'**herbe** |
 | Le **jardin planté** | Les **arbres** : on passe **devant ou derrière** |
 | Les **personnages** (gentils, monstres…) | La **montagne**, le **désert**, la **magie** |
 
 - **On plante dans le jardin depuis le bord.**
-- Une fois qu'on a la potion **plouf**, on peut aller sur l'eau et **combattre Goutu**.
+- Avec la potion **plouf**, on fait un chemin de nénuphars : on peut marcher dessus, aller sur l'eau et **combattre Goutu**.
 - Comme on passe devant ou derrière les arbres, l'ordinateur affiche en premier ce qui est plus haut sur l'écran (« tri par profondeur »).
 
 ---
@@ -303,14 +303,13 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### B. Les incohérences (par ordre de priorité)
 
-1. **La potion plouf** : chemin de nénuphars qui reste pour toujours là où on la lance, ou pouvoir de marcher **partout** sur l'eau ? Si c'est partout, il faut que ce soit un pouvoir ⭐ pour toujours (sinon on tomberait dans l'eau quand l'effet s'arrête).
-2. **Les monstres** : pour chacun (Caspied, Mailliau, Scorpio, Goutu, Caibu), quelle bêtise il fait, comment on le bat et ce qu'il laisse (ingrédient, points).
-3. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
-4. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
-5. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
-6. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
-7. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
-8. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
+1. **Les monstres** : pour chacun (Caspied, Mailliau, Scorpio, Goutu, Caibu), quelle bêtise il fait, comment on le bat et ce qu'il laisse (ingrédient, points).
+2. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
+3. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
+4. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
+5. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
+6. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
+7. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
 
 ### C. Les dessins à faire (par ordre de priorité)
 
@@ -318,7 +317,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 2. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
 3. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
 4. [ ] **Écran titre**
-5. [ ] Selon l'incohérence n° 3 : **cheminée**, **bibliothèque**, rangement des ingrédients
+5. [ ] Selon l'incohérence n° 2 : **cheminée**, **bibliothèque**, rangement des ingrédients
 6. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
 7. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
 8. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
