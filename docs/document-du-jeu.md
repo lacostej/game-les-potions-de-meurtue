@@ -65,6 +65,16 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Goutu | Eau | Goutte d'eau bleue ; on peut le combattre seulement après avoir la potion **plouf** | debout, qui court |
 | Caibu | Montagne | Rocher gris avec des petites jambes | debout, qui court |
 
+#### Les bêtises des monstres (décidé)
+
+| Monstre | Ses bêtises |
+|---|---|
+| **Goutu** (eau) | Il **détruit les nénuphars** (de la potion plouf). Il **bloque la rivière** : il n'y a plus d'eau dans la maison, et il faut aller chercher de l'eau au **lac** avec une **fiole** de potion. |
+| **Caibu** (montagne) | Il **bloque les chemins**. Il fait un **tremblement de terre** qui **casse les arbres**. |
+| **Scorpio** (désert) | Il **coupe les arbustes** : les fruits ne poussent plus sur cet arbuste pendant un moment. Son **venin endort les animaux**. |
+| **Mailliau** (magie) | Il transforme les **arbres en sucre d'orge** et les **arbustes en barbe à papa**. Il **fait dormir l'ours** : il faut attendre qu'il se réveille. |
+| **Caspied** (forêt) | *(à décider)* |
+
 ## 3. Les maisons
 
 - **Entrer et sortir** : quand on passe une porte, **l'écran devient noir** (transition), puis on voit l'autre côté. Les portes peuvent avoir **n'importe quelle couleur**.
@@ -129,7 +139,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Vitesse | Bleu clair |
 | Intelligence | Flacon avec des cerveaux de monstre |
 
-- Toutes les potions contiennent de l'**eau** (pas indiquée comme ingrédient).
+- Toutes les potions contiennent de l'**eau** (pas indiquée comme ingrédient). L'eau de la maison vient de la **rivière** ; si Goutu la bloque, on va remplir une **fiole** au lac.
 - Noms courts.
 - ★ = potion d'Elena. Les autres sont des propositions acceptées, qu'on peut encore changer.
 
@@ -310,7 +320,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### B. Les incohérences (par ordre de priorité)
 
-1. **Les monstres** : pour chacun (Caspied, Mailliau, Scorpio, Goutu, Caibu), quelle bêtise il fait, comment on le bat et ce qu'il laisse (ingrédient, points).
+1. **Les monstres** : les bêtises sont décidées (sauf **Caspied**). Il reste, pour chacun : comment on le bat, ce qu'il laisse (ingrédient, points), et **comment on répare** chaque bêtise (débloquer la rivière, enlever les rochers des chemins, rendre normaux les arbres en sucre d'orge, réveiller les animaux endormis… avec quelle potion ?).
 2. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
 3. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
 4. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
