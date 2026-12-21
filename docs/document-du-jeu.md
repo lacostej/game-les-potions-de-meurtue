@@ -43,7 +43,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Patata | Pomme de terre aux grands yeux |
 | Casrol | Casserole grise avec un manche et des petites pattes |
 | Cascoutau | Cactus vert à taches, habite dans le **désert** |
-| L'ours | Le seul à avoir une **maison** ; il donne du **miel** contre des **baies** |
+| L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; il donne du **miel** contre des **baies** |
 
 ### Le méchant : Meurtu (« tu meurs »)
 - Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
@@ -65,9 +65,11 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Goutu | Eau | Goutte d'eau bleue ; on peut le combattre seulement après avoir la potion **plouf** | debout, qui court |
 | Caibu | Montagne | Rocher gris avec des petites jambes | debout, qui court |
 
-## 3. La maison du personnage
+## 3. Les maisons
 
 - **Entrer et sortir** : quand on passe une porte, **l'écran devient noir** (transition), puis on voit l'autre côté. Les portes peuvent avoir **n'importe quelle couleur**.
+
+### La maison du joueur
 
 **Extérieur** (dessiné par Elena)
 - Toit vert clair à vagues noires, avec une petite tour à droite et une cheminée orange qui fume.
@@ -91,6 +93,11 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Prévus mais pas encore dessinés : **cheminée** et **bibliothèque** (voir « À résoudre »).
 
 **Début du jeu** : on apparaît à l'étage, dans le lit. On descend et on trouve le livre des potions sur la table.
+
+### La maison de l'ours : une grotte (dessinée par Elena)
+- **Dehors** : une grotte grise en forme de montagne, avec des **piques** qui pendent au-dessus de l'entrée. Elena a fait des rayures pour économiser l'encre et bien voir les piques ; dans le jeu, le gris de sa zone montagne est mis derrière les rayures (décidé). On voit l'intérieur par l'entrée : le lit, l'étagère avec le pot de miel.
+- **On peut entrer** (écran noir, comme pour la maison du joueur). Dedans, il n'y a pas grand-chose de plus : le **fond gris**, l'**ours**, le **miel** et le **lit** (décidé).
+- On sort par le bas de l'écran, comme dans la maison du joueur (proposition).
 
 ## 4. Le sac et les ingrédients
 
@@ -313,16 +320,15 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### C. Les dessins à faire (par ordre de priorité)
 
-1. [ ] **La maison de l'ours** et l'ours en couleur
-2. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
-3. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
-4. [ ] **Écran titre**
-5. [ ] Selon l'incohérence n° 2 : **cheminée**, **bibliothèque**, rangement des ingrédients
-6. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
-7. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
-8. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
-9. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
-10. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
+1. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
+2. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
+3. [ ] **Écran titre**
+4. [ ] Selon l'incohérence n° 2 : **cheminée**, **bibliothèque**, rangement des ingrédients
+5. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
+6. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
+7. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
+8. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
+9. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
 
 ### D. Les dessins déjà faits
 
@@ -331,6 +337,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - [x] Joueur : la pastèque et la feuille (assis, debout, qui court)
 - [x] Monstres : Caspied (assis, debout, qui court) ; Mailliau, Scorpio, Goutu, Caibu (debout, qui court)
 - [x] Maison du joueur : extérieur, rez-de-chaussée, étage
+- [x] La grotte de l'ours et l'ours en couleur
 - [x] Carte du monde
 - [x] Les 6 zones du sol (herbe, eau, terre, montagne, magie, désert)
 - [x] Les 5 flacons de potions (mort, vie, force, vitesse, intelligence)

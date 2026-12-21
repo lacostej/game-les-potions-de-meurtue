@@ -9,13 +9,13 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 | `personnages/joueur/` | La pastèque et la feuille : `assis`, `debout`, `court` |
 | `personnages/meurtu/` | Meurtu : `debout`, `court` |
 | `personnages/monstres/` | Caspied (forêt), Mailliau (magie), Scorpio (désert), Goutu (eau), Caibu (montagne) |
-| `personnages/gentils/` | Noï, Plana, Labo, Patata, Casrol, Cascoutau |
-| `decor/` | Arbres, arbuste, maisons ; `decor/fleurs/` : petites fleurs |
+| `personnages/gentils/` | Noï, Plana, Labo, Patata, Casrol, Cascoutau, l'ours |
+| `decor/` | Arbres, arbuste, maisons (dont la grotte de l'ours) ; `decor/fleurs/` : petites fleurs |
 | `objets/ingredients/` | Icônes d'ingrédients (128 px max) |
 | `objets/potions/` | Les 5 flacons de catégorie (160 px max) |
 | `objets/nourriture/` | Ce qui se mange (poisson mort…) |
 | `sol/<zone>/` | `fond.png` (raccordable) et `motifs/*.png` (motifs à répartir au hasard) |
-| `interieur/` | `rez_de_chaussee.png`, `etage.png` (1600 px de large, une pièce par écran) |
+| `interieur/` | `rez_de_chaussee.png`, `etage.png`, `grotte_ours.png` (1600 px de large, une pièce par écran) |
 | `reference/` | `ecran_test.png` : maquette d'un écran autour de la maison |
 | `manifest.json` | Taille et point d'appui de chaque image |
 
@@ -41,5 +41,6 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 
 ## Limites connues
 
+- La grotte de l'ours : l'intérieur de l'entrée est transparent (on voit le sol du jeu). Le gris derrière les rayures vient du sol `montagne` d'Elena ; une fine bande blanche reste sous les petites piques. L'intérieur `grotte_ours.png` est assemblé à partir du dessin (fond gris de la montagne, lit, étagère avec le miel) ; l'ours est à placer à part.
 - La maison du joueur et les monstres Goutu et Mailliau sont au crayon de couleur, donc plus pâles. Elena les refera peut-être au feutre.
 - Les photos d'origine ne sont pas dans le dépôt (trop lourdes).

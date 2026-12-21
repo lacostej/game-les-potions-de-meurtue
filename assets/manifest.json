@@ -926,5 +926,34 @@
    97
   ],
   "type": "nourriture"
+ },
+ "decor/maison_ours.png": {
+  "taille": [
+   971,
+   500
+  ],
+  "pieds": [
+   485,
+   495
+  ],
+  "type": "batiment"
+ },
+ "personnages/gentils/ours.png": {
+  "taille": [
+   190,
+   320
+  ],
+  "pieds": [
+   95,
+   315
+  ],
+  "type": "gentil"
+ },
+ "interieur/grotte_ours.png": {
+  "taille": [
+   1600,
+   1100
+  ],
+  "type": "piece"
  }
 }
