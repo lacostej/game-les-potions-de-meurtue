@@ -38,16 +38,17 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Quand on les retrouve, on leur **rend leur chapeau**, et ils nous donnent :
   - soit un **indice**, par exemple des **pages manquantes du livre des potions** ;
   - soit un **ingrédient qu'on ne trouve nulle part ailleurs**.
+- **Où sont les chapeaux** (décidé) : certains sont **sur la tête des monstres** (on les récupère quand on bat le monstre), d'autres sont dans des **coffres** cachés dans le monde.
 
-| Nom | Description |
-|---|---|
-| Noï | Graine/noix marron avec un petit chapeau noir |
-| Plana | Pot jaune avec une petite pousse |
-| Labo | Graine marron qui a germé, avec deux grandes feuilles |
-| Patata | Pomme de terre aux grands yeux |
-| Casrol | Casserole grise avec un manche et des petites pattes |
-| Cascoutau | Cactus vert à taches, habite dans le **désert** |
-| L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; il donne du **miel** contre des **baies** (il n'a pas de chapeau à récupérer) |
+| Nom | Description | Où il se trouve (décidé) |
+|---|---|---|
+| Noï | Graine/noix marron avec un petit chapeau noir | Dans la **forêt**, au **pied d'un arbre** |
+| Plana | Pot jaune avec une petite pousse | **À côté du jardin** de la maison du joueur |
+| Labo | Graine marron qui a germé, avec deux grandes feuilles | Dans la **forêt** |
+| Patata | Pomme de terre aux grands yeux | **Près du lac** |
+| Casrol | Casserole grise avec un manche et des petites pattes | *(à décider)* |
+| Cascoutau | Cactus vert à taches | Dans le **désert** |
+| L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; il donne du **miel** contre des **baies** (il n'a pas de chapeau à récupérer) | Dans sa **grotte** (en bas à droite de la carte) |
 
 ### Le méchant : Meurtu (« tu meurs »)
 - Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
@@ -334,8 +335,8 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 ### B. Les incohérences (par ordre de priorité)
 
 1. **Les gentils et les chapeaux** :
-   - **Où retrouve-t-on les chapeaux** volés par Meurtu (chez lui, par terre, sur les monstres…) ?
-   - **Où se trouve chaque gentil**, et **que donne-t-il** : quel indice (quelles pages du livre) ou quel ingrédient ?
+   - **Où se trouve Casrol** ? Et **que donne chaque gentil** : quel indice (quelles pages du livre) ou quel ingrédient ?
+   - Combien de chapeaux sur les monstres, combien dans les coffres ? Les monstres portent-ils le chapeau sur leur dessin (l'ordinateur peut le poser sur leur tête) ?
    - Les ingrédients des gentils doivent être **introuvables ailleurs**, mais les 24 ingrédients ont déjà tous un endroit. Faut-il de **nouveaux ingrédients**, ou en enlever de la nature ?
    - **Noï** est dessiné **avec** son chapeau noir : faut-il un dessin de Noï sans chapeau ? Et des gentils **tristes** (dessins ou juste une petite larme) ?
    - Avant, on donnait de la **nourriture** aux gentils : c'est remplacé par le chapeau, ou on garde les deux ?
@@ -346,7 +347,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 ### C. Les dessins à faire (par ordre de priorité)
 
 1. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
-2. [ ] **Le chapeau noir** des gentils (un seul dessin, le même pour tous)
+2. [ ] **Le chapeau noir** des gentils (un seul dessin, le même pour tous) et **un coffre**
 3. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
 4. [ ] **Écran titre**
 5. [ ] **La maison** : le **rangement des ingrédients** (rez-de-chaussée, à côté de la table), la **cheminée** et la **bibliothèque** (étage, pour décorer)
