@@ -65,15 +65,20 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Goutu | Eau | Goutte d'eau bleue ; on peut le combattre seulement après avoir la potion **plouf** | debout, qui court |
 | Caibu | Montagne | Rocher gris avec des petites jambes | debout, qui court |
 
-#### Les bêtises des monstres (décidé)
+#### Les bêtises des monstres et comment on les répare (décidé)
 
-| Monstre | Ses bêtises |
-|---|---|
-| **Goutu** (eau) | Il **détruit les nénuphars** (de la potion plouf). Il **bloque la rivière** : il n'y a plus d'eau dans la maison, et il faut aller chercher de l'eau au **lac** avec une **fiole** de potion. |
-| **Caibu** (montagne) | Il **bloque les chemins**. Il fait un **tremblement de terre** qui **casse les arbres**. |
-| **Scorpio** (désert) | Il **coupe les arbustes** : les fruits ne poussent plus sur cet arbuste pendant un moment. Son **venin endort les animaux**. |
-| **Mailliau** (magie) | Il transforme les **arbres en sucre d'orge** et les **arbustes en barbe à papa**. Il **fait dormir l'ours** : il faut attendre qu'il se réveille. |
-| **Caspied** (forêt) | Il **brûle les arbres et les arbustes**, qui deviennent **noirs**. |
+| Monstre | Ses bêtises | Comment on répare |
+|---|---|---|
+| **Goutu** (eau) | Il **détruit les nénuphars** (de la potion plouf). | *(à décider ; idée : relancer plouf)* |
+| | Il **bloque la rivière** : il n'y a plus d'eau dans la maison, et il faut aller chercher de l'eau au **lac** avec une **fiole** de potion. | *(à décider)* |
+| **Caibu** (montagne) | Il **bloque les chemins**. | *(à décider ; idée : forcho ou kasso)* |
+| | Il fait un **tremblement de terre** qui **casse les arbres**. | **sylvo** |
+| **Scorpio** (désert) | Il **coupe les arbustes** : les fruits ne poussent plus sur cet arbuste pendant un moment. | **florie** |
+| | Son **venin endort les animaux**. | **savora** |
+| **Mailliau** (magie) | Il transforme les **arbres en sucre d'orge**… | **sylvo** |
+| | … et les **arbustes en barbe à papa**. | **florie** |
+| | Il **fait dormir l'ours** : il faut attendre qu'il se réveille. | Attendre *(ou savora ? à décider)* |
+| **Caspied** (forêt) | Il **brûle les arbres et les arbustes**, qui deviennent **noirs**. | **sylvo** pour les arbres, **florie** pour les arbustes |
 
 ## 3. Les maisons
 
@@ -170,8 +175,8 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 |---|---|---|---|
 | ★ viau | fleur bleue, miel, trèfle à 4 feuilles, fraise | boire ⚡ | Rend 2 cœurs |
 | douçou | fraise, miel, carotte, noisette | boire ⚡ | Rend tous les cœurs |
-| florie | fleur bleue, goutte de rosée, feuille argentée, moustache de léopard | lancer 🌍 | Répare les petites plantes et le jardin |
-| sylvo | racine tordue, mousse de lune, goutte de rosée, noisette | lancer 🌍 | Répare un grand arbre cassé |
+| florie | fleur bleue, goutte de rosée, feuille argentée, moustache de léopard | lancer 🌍 | Répare les **arbustes** (coupés, brûlés, en barbe à papa) et le **jardin** |
+| sylvo | racine tordue, mousse de lune, goutte de rosée, noisette | lancer 🌍 | Répare les **arbres** : cassés, **brûlés** ou **en sucre d'orge** |
 | gardou | trèfle à 4 feuilles, champignon lumineux, feuille argentée, plume d'oiseau | lancer ⏳ une nuit | Meurtu ne peut pas casser le jardin cette nuit |
 
 ### 💪 Force
@@ -199,7 +204,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | malinou | plume de hibou, noisette, feuille argentée, trèfle à 4 feuilles | boire ⏳ 1 min | Les ingrédients et objets cachés brillent |
 | pista | œil d'araignée, mousse de lune, poil de monstre, champignon lumineux | boire ⏳ jusqu'au matin | On voit les traces de pas de Meurtu, qui mènent vers sa cachette |
 | bavardo | moustache de léopard, miel, plume d'oiseau, fleur bleue | boire ⭐ | On comprend les animaux pour toujours ; ils donnent des indices |
-| savora | plume de hibou, mousse de lune, caillou brillant, miel | boire ⭐ | On peut lire les livres difficiles de la bibliothèque pour toujours |
+| savora | plume de hibou, mousse de lune, caillou brillant, miel | lancer ⚡ *(proposition)* | **Réveille les animaux qui dorment** (endormis par le venin de Scorpio) |
 
 ### Les ingrédients
 **Liste actuelle (24)** : œil d'araignée, corne de chèvre, poil de monstre, goutte de lait pourri, fleur bleue, miel, trèfle à 4 feuilles, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, caillou brillant, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, moustache de léopard, champignon lumineux, plume d'oiseau.
@@ -320,8 +325,8 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### B. Les incohérences (par ordre de priorité)
 
-1. **Les monstres** : les bêtises sont décidées, et on sait comment on les bat (force bue + mort lancée, voir § 7). Il reste : ce que chacun laisse (ingrédient, points), et **comment on répare** chaque bêtise (débloquer la rivière, enlever les rochers des chemins, rendre normaux les arbres brûlés ou en sucre d'orge, réveiller les animaux endormis… avec quelle potion ?).
-2. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
+1. **Les monstres** : les bêtises sont décidées, on sait comment on les bat (force bue + mort lancée, voir § 7) et comment on répare la plupart des bêtises. Il reste : ce que chacun laisse (ingrédient, points), et comment on répare les **nénuphars détruits**, la **rivière bloquée** et les **chemins bloqués** ; savora réveille-t-elle aussi l'ours ?
+2. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage) : on les ajoute ou on les enlève ? (La potion savora ne sert plus à lire les livres de la bibliothèque.)
 3. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
 4. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
 5. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
