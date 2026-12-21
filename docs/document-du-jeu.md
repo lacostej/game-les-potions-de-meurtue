@@ -257,6 +257,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ## 8. La nuit
 
+- **Durée** (décidé) : le **jour** dure **15 minutes**, la **nuit** dure **10 minutes**. Une journée complète fait donc 25 minutes.
 - **Il fait sombre la nuit** (la potion lumio éclaire autour du personnage).
 - Meurtu vient la nuit et casse la nature ; on répare avec les potions.
 - Idée : la nature abîmée **devient grise** et retrouve ses couleurs quand on la répare (proposition, testée sur l'écran test).
@@ -317,7 +318,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes (clavier, manette, tablette ?).
 6. **Les potions, le sac et le livre** : ramasser, ranger dans la maison, fabriquer une potion, l'utiliser (boire ou lancer).
 7. **Les combats et les monstres** : comment on tape, comment les monstres bougent, points et cœurs.
-8. **Le jour, la nuit et Meurtu** : durée d'une journée, ce que Meurtu casse, monstres de la nuit, réparation.
+8. **Le jour, la nuit et Meurtu** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtu casse, monstres de la nuit, réparation.
 9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.
 10. **La musique et les sons** : une musique par zone ? La nuit ? Sons des potions, des pas, des portes… Elena pourrait enregistrer des sons ou des petites mélodies.
 11. **Les écrans** : écran titre, choix du personnage et du nom, pause.
@@ -329,9 +330,8 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 1. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
 2. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
 3. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
-4. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
-5. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
-6. **Battre un monstre** : n'importe quelle potion de force et n'importe quelle potion de mort, ou une paire précise ? Combien de temps après avoir bu la potion de force peut-on lancer la potion de mort (la force dure 1 min) ? Peut-on aussi taper un monstre sans potion (la potion tapou parle de « coups ») ? Et que fait une potion de mort lancée **sans** avoir bu de force (rien, ou seulement l'effet écrit, comme le nuage puant de fumor) ?
+4. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
+5. **Battre un monstre** : n'importe quelle potion de force et n'importe quelle potion de mort, ou une paire précise ? Combien de temps après avoir bu la potion de force peut-on lancer la potion de mort (la force dure 1 min) ? Peut-on aussi taper un monstre sans potion (la potion tapou parle de « coups ») ? Et que fait une potion de mort lancée **sans** avoir bu de force (rien, ou seulement l'effet écrit, comme le nuage puant de fumor) ?
 
 ### C. Les dessins à faire (par ordre de priorité)
 
