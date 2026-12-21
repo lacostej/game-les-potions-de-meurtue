@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dktqx41uxsn4s"
-path="res://.godot/imported/poil_ours.png-699c72bfd412bc84b49560ded310de5e.ctex"
+uid="uid://bjgdmuffmyyvh"
+path="res://.godot/imported/poisson_mort.png-7693dc5892bc1352ac66c5ecf0d3bc3d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/objets/ingredients/poil_ours.png"
-dest_files=["res://.godot/imported/poil_ours.png-699c72bfd412bc84b49560ded310de5e.ctex"]
+source_file="res://assets/objets/nourriture/poisson_mort.png"
+dest_files=["res://.godot/imported/poisson_mort.png-7693dc5892bc1352ac66c5ecf0d3bc3d.ctex"]
 
 [params]
 

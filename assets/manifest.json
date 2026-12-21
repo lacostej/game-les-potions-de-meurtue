@@ -560,28 +560,6 @@
   ],
   "type": "ingredient"
  },
- "objets/ingredients/poisson_mort.png": {
-  "taille": [
-   122,
-   97
-  ],
-  "pieds": [
-   60,
-   91
-  ],
-  "type": "ingredient"
- },
- "objets/ingredients/poil_ours.png": {
-  "taille": [
-   45,
-   122
-  ],
-  "pieds": [
-   22,
-   116
-  ],
-  "type": "ingredient"
- },
  "objets/potions/mort.png": {
   "taille": [
    129,
@@ -728,5 +706,16 @@
    1429
   ],
   "type": "piece"
+ },
+ "objets/nourriture/poisson_mort.png": {
+  "taille": [
+   122,
+   97
+  ],
+  "pieds": [
+   60,
+   91
+  ],
+  "type": "nourriture"
  }
 }
