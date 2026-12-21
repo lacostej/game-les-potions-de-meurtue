@@ -245,7 +245,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 - **4 petits cœurs** au départ (comme Zelda).
 - On perd **un demi-cœur** en touchant un monstre.
-- On peut combattre et tuer les petits monstres : on gagne des **points**.
+- **Pour tuer un monstre** (décidé) : il faut **boire une potion de force** 💪, puis **lancer une potion de mort** ☠️ sur lui. On gagne des **points**.
 - **1000 points = 1 cœur en plus**.
 - Pour regagner des cœurs perdus : **manger** (poisson, baies…), **se soigner, dormir** (ou s'asseoir, proposition).
 
@@ -320,13 +320,14 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### B. Les incohérences (par ordre de priorité)
 
-1. **Les monstres** : les bêtises sont décidées. Il reste, pour chacun : comment on le bat, ce qu'il laisse (ingrédient, points), et **comment on répare** chaque bêtise (débloquer la rivière, enlever les rochers des chemins, rendre normaux les arbres brûlés ou en sucre d'orge, réveiller les animaux endormis… avec quelle potion ?).
+1. **Les monstres** : les bêtises sont décidées, et on sait comment on les bat (force bue + mort lancée, voir § 7). Il reste : ce que chacun laisse (ingrédient, points), et **comment on répare** chaque bêtise (débloquer la rivière, enlever les rochers des chemins, rendre normaux les arbres brûlés ou en sucre d'orge, réveiller les animaux endormis… avec quelle potion ?).
 2. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
 3. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
 4. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
 5. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
 6. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
 7. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
+8. **Battre un monstre** : n'importe quelle potion de force et n'importe quelle potion de mort, ou une paire précise ? Combien de temps après avoir bu la potion de force peut-on lancer la potion de mort (la force dure 1 min) ? Peut-on aussi taper un monstre sans potion (la potion tapou parle de « coups ») ? Et que fait une potion de mort lancée **sans** avoir bu de force (rien, ou seulement l'effet écrit, comme le nuage puant de fumor) ?
 
 ### C. Les dessins à faire (par ordre de priorité)
 
