@@ -109,6 +109,7 @@ func _creer_objet(o: Dictionary) -> Node2D:
 	racine.position = Vector2(o["x"], o["y"])   # = les pieds de l'objet
 
 	var sprite := Sprite2D.new()
+	sprite.name = "Sprite"
 	sprite.texture = load("res://assets/" + chemin)
 	sprite.centered = false
 	var pieds := Vector2(manifest[chemin]["pieds"][0], manifest[chemin]["pieds"][1])
@@ -123,7 +124,7 @@ func _creer_objet(o: Dictionary) -> Node2D:
 			var b: Array = o["bloque"]
 			racine.add_child(_obstacle_rect("Bloque", Rect2(b[0], b[1], b[2], b[3])))
 		"personnage":
-			racine.add_child(_obstacle_cercle("Bloque", 38.0))
+			racine.add_child(_obstacle_personnage("Bloque", sprite.texture.get_size()))
 		_:
 			pass   # décor : on passe devant ou derrière
 	return racine
@@ -141,14 +142,24 @@ func _obstacle_rect(nom: String, r: Rect2) -> StaticBody2D:
 	return corps
 
 
-func _obstacle_cercle(nom: String, rayon: float) -> StaticBody2D:
+## Zone qui bloque autour d'un personnage : une ovale couchée qui couvre
+## le bas de son corps (on ne peut plus marcher « dans » le dessin).
+const PERSO_LARGEUR := 0.90   # part de la largeur du dessin
+const PERSO_HAUTEUR := 0.50   # part de la hauteur du dessin
+
+func _obstacle_personnage(nom: String, taille_dessin: Vector2) -> StaticBody2D:
 	var corps := StaticBody2D.new()
 	corps.name = nom
 	var forme := CollisionShape2D.new()
-	var cercle := CircleShape2D.new()
-	cercle.radius = rayon
-	forme.shape = cercle
-	forme.position = Vector2(0, -cercle.radius * 0.5)
+	var capsule := CapsuleShape2D.new()
+	var largeur := taille_dessin.x * PERSO_LARGEUR
+	var hauteur := taille_dessin.y * PERSO_HAUTEUR
+	# Capsule couchée : on la tourne de 90°, donc « height » = la largeur.
+	capsule.radius = hauteur / 2.0
+	capsule.height = maxf(largeur, hauteur)
+	forme.shape = capsule
+	forme.rotation = PI / 2.0
+	forme.position = Vector2(0, -hauteur * 0.30)   # dépasse un peu sous les pieds
 	corps.add_child(forme)
 	return corps
 

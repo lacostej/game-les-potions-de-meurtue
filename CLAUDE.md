@@ -14,7 +14,7 @@ Jeu 2D vu du dessus imaginé par Elena (8 ans) et fabriqué avec son père (Jero
 ## Structure du code
 - `scenes/main.tscn` + `scripts/main.gd` : construit l'écran à partir de `data/ecran_test.json` et `assets/manifest.json` (objets dans un nœud Y-sort, origine = pieds).
 - `scenes/joueur.tscn` + `scripts/joueur.gd` : `CharacterBody2D`, caméra centrée, miroir, sautillement.
-- Collisions (voir `docs/document-du-jeu.md` § 12) : eau, maison (bas du bâtiment), jardin, personnages bloquent ; arbres et sols ne bloquent pas.
+- Collisions (voir `docs/document-du-jeu.md` § 12) : eau, maison (bas du bâtiment), jardin, personnages bloquent ; arbres et sols ne bloquent pas. Personnages : capsule couchée de 90 % de la largeur et 50 % de la hauteur du dessin (`PERSO_LARGEUR`, `PERSO_HAUTEUR` dans `main.gd`) ; joueur : capsule couchée de 140 px aux pieds.
 - Les commandes sont créées dans le code (`_creer_commandes`) avec des touches *physiques* : WASD = ZQSD en AZERTY.
 - Les `.json` sont inclus dans l'export (`include_filter`), `tests/` est exclu.
 - Tester : `godot --headless --path . --script res://tests/test_deplacements.gd`.
