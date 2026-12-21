@@ -15,6 +15,7 @@ Jeu 2D vu du dessus imaginé par Elena (8 ans) et fabriqué avec son père (Jero
 - Noms de fichiers en minuscules, sans accents, avec `_` (ex. `joueur/feuille_court.png`).
 - Points d'appui et tailles des images dans `assets/manifest.json` ; utiliser le Y-sort.
 - Langue du projet : français.
+- **Le document du jeu `docs/document-du-jeu.md` est la référence** pour les règles et les décisions : le mettre à jour (dans une PR) quand une décision change.
 
 ## Dépendances
 - Godot 4.8 (version fixée par `GODOT_VERSION` et le tag de l'image dans `.github/workflows/web.yml`, à garder identiques à l'éditeur).
