@@ -12,9 +12,7 @@ On protège la nature contre **Meurtu**, une boule de poils au nez en petit pain
 ## Démarrer
 
 1. Installer Godot 4.8 (même version que `GODOT_VERSION` dans le workflow).
-2. Créer le projet à la racine du dépôt (`project.godot`) avec le rendu **Compatibility**.
-3. Ajouter un preset d'export **« Web »** (Projet → Exporter), avec **Thread Support désactivé**, et commiter `export_presets.cfg`.
-4. Dans GitHub : Settings → Pages → Source : **GitHub Actions**.
+2. Ouvrir `project.godot` à la racine du dépôt (rendu **Compatibility**, preset d'export **« Web »** sans threads dans `export_presets.cfg`).
 
 ## Structure
 
