@@ -15,9 +15,12 @@ Jeu 2D vu du dessus imaginé par Elena (8 ans) et fabriqué avec son père (Jero
 - `scenes/main.tscn` + `scripts/main.gd` : construit l'écran à partir de `data/ecran_test.json` et `assets/manifest.json` (objets dans un nœud Y-sort, origine = pieds).
 - `scenes/joueur.tscn` + `scripts/joueur.gd` : `CharacterBody2D`, caméra centrée, miroir, sautillement.
 - Collisions (voir `docs/document-du-jeu.md` § 12) : eau, maison (bas du bâtiment), jardin, personnages bloquent ; arbres et sols ne bloquent pas. Personnages : capsule couchée de 90 % de la largeur et 50 % de la hauteur du dessin (`PERSO_LARGEUR`, `PERSO_HAUTEUR` dans `main.gd`) ; joueur : capsule couchée de 140 px aux pieds.
+- **État de la partie** : autoload `Partie` (`scripts/partie.gd`) : sac, coffre, potions, pages du livre, chapeaux, cœurs, points, heure. Les scènes le lisent ; le mode test le modifie ; la sauvegarde l'écrira. Ne pas garder d'état de partie ailleurs.
+- **Recettes** : `data/potions.json` (25 potions, identifiants d'ingrédients = noms des fichiers dans `assets/objets/ingredients/`). C'est une copie du document du jeu : quand une recette change dans le document, la changer aussi ici (le test vérifie que chaque ingrédient a son symbole).
+- **Mode test** : autoload `Godmode` (`scripts/godmode.gd`). Actif seulement si `?godmode=true` dans l'adresse (Web), en version debug (éditeur) ou avec `-- --godmode`. F1 ouvre le menu ; codes de triche POTIONS, VOLE, NUIT, JOUR, COEUR. Toute nouvelle mécanique doit pouvoir être testée depuis ce menu (ajouter un bouton).
 - Les commandes sont créées dans le code (`_creer_commandes`) avec des touches *physiques* : WASD = ZQSD en AZERTY.
 - Les `.json` sont inclus dans l'export (`include_filter`), `tests/` est exclu.
-- Tester : `godot --headless --path . --script res://tests/test_deplacements.gd`.
+- Tester : `godot --headless --path . --script res://tests/test_deplacements.gd` et `godot --headless --path . --script res://tests/test_godmode.gd -- --godmode`.
 
 ## Conventions
 - Noms de fichiers en minuscules, sans accents, avec `_` (ex. `joueur/feuille_court.png`).

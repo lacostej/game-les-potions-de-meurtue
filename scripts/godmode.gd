@@ -1,0 +1,250 @@
+extends Node
+## Le mode test (autoload « Godmode »).
+##
+## Il n'existe que :
+##  - dans la version Web, si l'adresse contient ?godmode=true ;
+##  - quand on lance le jeu depuis l'éditeur Godot (version « debug ») ;
+##  - ou avec l'argument de ligne de commande : godot -- --godmode
+##
+## Quand il est actif : F1 ouvre le menu de test, et les codes de triche
+## d'Elena marchent (taper les lettres pendant le jeu).
+## Le menu ne fait que modifier l'état de la partie (autoload « Partie »)
+## ou appeler la scène en cours (scripts/main.gd).
+
+const CODES := {
+	"POTIONS": "tout_donner",     # toutes les pages + 5 de chaque ingrédient
+	"VOLE": "basculer_traverser",  # traverser les murs et l'eau
+	"NUIT": "mettre_nuit",
+	"JOUR": "mettre_jour",
+	"COEUR": "coeurs_pleins",
+}
+
+var actif := false
+var traverser := false    ## le joueur passe à travers tout
+var invincible := false   ## on ne perd pas de cœurs
+var vue_de_loin := false  ## la caméra dézoome pour voir une grande partie du monde
+
+var _calque: CanvasLayer
+var _menu: PanelContainer
+var _etat: Label
+var _tape := ""
+var _masque_joueur := -1
+
+
+func _ready() -> void:
+	actif = demande()
+	if actif:
+		print("Mode test actif : F1 pour le menu.")
+		_creer_menu()
+		Partie.change.connect(_rafraichir)
+
+
+## Le mode test est-il demandé ?
+static func demande() -> bool:
+	if "--godmode" in OS.get_cmdline_user_args():
+		return true
+	if OS.has_feature("web"):
+		var recherche = JavaScriptBridge.eval("window.location.search", true)
+		return recherche != null and "godmode=true" in String(recherche)
+	return OS.is_debug_build()
+
+
+func _process(_delta: float) -> void:
+	if actif and _menu.visible:
+		_rafraichir()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not actif or not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	if event.keycode == KEY_F1:
+		_menu.visible = not _menu.visible
+		_rafraichir()
+		get_viewport().set_input_as_handled()
+		return
+	# Codes de triche : on garde les dernières lettres tapées.
+	var lettre := OS.get_keycode_string(event.keycode)
+	if lettre.length() == 1:
+		_tape = (_tape + lettre).right(12)
+		for code in CODES:
+			if _tape.ends_with(code):
+				_tape = ""
+				call(CODES[code])
+				print("Code de triche : " + code)
+
+
+# ---------------------------------------------------------------- commandes
+
+func tout_donner() -> void:
+	toutes_les_pages()
+	ingredients_de_chaque(5)
+
+
+func toutes_les_pages() -> void:
+	for nom in Partie.recettes:
+		Partie.donner_page(nom)
+
+
+func pages_du_debut() -> void:
+	Partie.pages.clear()
+	for p in ["tapou", "pikou"]:
+		Partie.pages.append(p)
+	Partie.change.emit()
+
+
+func ingredients_de_chaque(nombre: int) -> void:
+	for id in Partie.noms_ingredients:
+		Partie.ajouter_ingredient(id, nombre)
+
+
+func ingredients_du_debut() -> void:
+	for nom in ["tapou", "pikou"]:
+		for id in Partie.recettes[nom]["ingredients"]:
+			Partie.ajouter_ingredient(id, 2)
+
+
+func vider_sac_et_coffre() -> void:
+	Partie.sac.clear()
+	Partie.coffre.clear()
+	Partie.potions.clear()
+	Partie.change.emit()
+
+
+func coeurs_pleins() -> void:
+	Partie.coeurs = Partie.coeurs_max
+	Partie.change.emit()
+
+
+func demi_coeur() -> void:
+	Partie.coeurs = 0.5
+	Partie.change.emit()
+
+
+func mettre_jour() -> void:
+	Partie.heure = 0.0
+	Partie.change.emit()
+
+
+func mettre_nuit() -> void:
+	Partie.heure = Partie.DUREE_JOUR
+	Partie.change.emit()
+
+
+func basculer_temps_rapide() -> void:
+	Partie.vitesse_temps = 1.0 if Partie.vitesse_temps > 1.0 else 30.0
+	Partie.change.emit()
+
+
+func basculer_traverser() -> void:
+	traverser = not traverser
+	var j = _joueur()
+	if j:
+		if traverser:
+			_masque_joueur = j.collision_mask
+			j.collision_mask = 0
+		elif _masque_joueur >= 0:
+			j.collision_mask = _masque_joueur
+	_rafraichir()
+
+
+func basculer_invincible() -> void:
+	invincible = not invincible
+	_rafraichir()
+
+
+func basculer_vue_de_loin() -> void:
+	vue_de_loin = not vue_de_loin
+	var j = _joueur()
+	if j:
+		j.camera.zoom = Vector2(0.3, 0.3) if vue_de_loin else Vector2.ONE
+	_rafraichir()
+
+
+func aller_dans_la_maison() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("_entrer_maison"):
+		scene._entrer_maison()
+
+
+func aller_dehors() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("_sortir_maison"):
+		scene._sortir_maison()
+
+
+func nouvelle_partie() -> void:
+	Partie.nouvelle_partie()
+
+
+func _joueur():
+	var scene := get_tree().current_scene
+	if scene and "joueur" in scene:
+		return scene.joueur
+	return null
+
+
+# ---------------------------------------------------------------- menu
+
+func _creer_menu() -> void:
+	_calque = CanvasLayer.new()
+	_calque.layer = 20
+	add_child(_calque)
+	_menu = PanelContainer.new()
+	_menu.visible = false
+	_menu.position = Vector2(20, 70)
+	_calque.add_child(_menu)
+	var colonne := VBoxContainer.new()
+	_menu.add_child(colonne)
+
+	var titre := Label.new()
+	titre.text = "Mode test (F1 pour fermer)"
+	colonne.add_child(titre)
+	_etat = Label.new()
+	colonne.add_child(_etat)
+
+	for ligne in [
+		["Livre", [["Toutes les pages", toutes_les_pages], ["Pages du début", pages_du_debut]]],
+		["Ingrédients", [["+5 de chaque", ingredients_de_chaque.bind(5)],
+			["Ceux du début", ingredients_du_debut], ["Tout vider", vider_sac_et_coffre]]],
+		["Cœurs", [["Pleins", coeurs_pleins], ["½ cœur", demi_coeur], ["Invincible", basculer_invincible]]],
+		["Temps", [["Jour", mettre_jour], ["Nuit", mettre_nuit], ["×30", basculer_temps_rapide]]],
+		["Aller", [["Dans la maison", aller_dans_la_maison], ["Dehors", aller_dehors]]],
+		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
+		["Partie", [["Nouvelle partie", nouvelle_partie]]],
+	]:
+		var rang := HBoxContainer.new()
+		var nom := Label.new()
+		nom.text = ligne[0]
+		nom.custom_minimum_size.x = 130
+		rang.add_child(nom)
+		for b in ligne[1]:
+			var bouton := Button.new()
+			bouton.text = b[0]
+			bouton.focus_mode = Control.FOCUS_NONE
+			bouton.pressed.connect(b[1])
+			rang.add_child(bouton)
+		colonne.add_child(rang)
+
+
+func _rafraichir() -> void:
+	if not actif or not _menu.visible:
+		return
+	var minutes := int(Partie.heure / 60.0)
+	_etat.text = "Cœurs %.1f/%.0f   Points %d   %s (minute %d)%s\nPages %d/%d   Ingrédients %d   Potions %d\nTraverser %s   Invincible %s   Vue de loin %s" % [
+		Partie.coeurs, Partie.coeurs_max, Partie.points,
+		"Nuit" if Partie.est_la_nuit() else "Jour", minutes,
+		"  (×%d)" % Partie.vitesse_temps if Partie.vitesse_temps > 1.0 else "",
+		Partie.pages.size(), Partie.recettes.size(),
+		_total(Partie.sac) + _total(Partie.coffre), _total(Partie.potions),
+		_oui(traverser), _oui(invincible), _oui(vue_de_loin)]
+
+
+func _total(d: Dictionary) -> int:
+	var n := 0
+	for k in d:
+		n += d[k]
+	return n
+
+
+func _oui(v: bool) -> String:
+	return "oui" if v else "non"

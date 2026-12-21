@@ -322,6 +322,13 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - Avec la potion **plouf**, on fait un chemin de nénuphars : on peut marcher dessus, aller sur l'eau et **combattre Goutu**.
 - Comme on passe devant ou derrière les arbres, l'ordinateur affiche en premier ce qui est plus haut sur l'écran (« tri par profondeur »).
 
+## 13. Le mode test (décidé)
+
+- Pour tester facilement, le jeu a un **mode test** (« godmode »). Il n'existe que si on ouvre la version Web avec **`?godmode=true`** à la fin de l'adresse (ou quand Jerome lance le jeu depuis Godot).
+- **F1** ouvre le menu de test : donner des pages du livre et des ingrédients, remplir ou vider les cœurs, mettre le jour ou la nuit, accélérer le temps, aller dans la maison, **traverser tout**, **vue de loin**, recommencer une partie.
+- **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
+- Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
+
 ---
 
 ## À résoudre

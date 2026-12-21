@@ -20,10 +20,18 @@ On protège la nature contre **Meurtu**, une boule de poils au nez en petit pain
 - **Tab** : changer de personnage (la feuille ou la pastèque)
 - Marcher dans la porte de la maison pour entrer ; redescendre en bas de la pièce pour sortir
 
+## Mode test (godmode)
+
+Actif quand on lance depuis l'éditeur Godot, avec `godot -- --godmode`, ou sur la version Web avec **`?godmode=true`** à la fin de l'adresse.
+
+- **F1** : menu de test (pages du livre, ingrédients, cœurs, jour/nuit, aller dans la maison, traverser tout, vue de loin…)
+- Codes de triche à taper pendant le jeu : **POTIONS** (toutes les pages + ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR**
+
 ## Tests
 
 ```
 godot --headless --path . --script res://tests/test_deplacements.gd
+godot --headless --path . --script res://tests/test_godmode.gd -- --godmode
 ```
 
 ## Structure
@@ -33,6 +41,7 @@ godot --headless --path . --script res://tests/test_deplacements.gd
 | `assets/` | Les dessins d'Elena, prêts pour le jeu (voir `assets/README.md`) |
 | `scenes/`, `scripts/` | Scènes et code GDScript |
 | `data/ecran_test.json` | Placement des objets, de l'eau, du jardin et de la porte du premier écran |
+| `data/potions.json` | Les 25 recettes (copie du document du jeu, pour le code) |
 | `tests/` | Tests automatiques (exclus de l'export) |
 | `.github/workflows/web.yml` | Export Web et déploiement sur GitHub Pages |
 | `docs/document-du-jeu.md` | Le document du jeu : idées décidées et choses à résoudre |

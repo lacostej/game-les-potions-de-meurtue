@@ -282,6 +282,8 @@ func _creer_fondu() -> void:
 	calque.add_child(fondu)
 	aide = Label.new()
 	aide.text = "Flèches ou ZQSD pour bouger  •  Tab : changer de personnage"
+	if Godmode.actif:
+		aide.text += "  •  F1 : mode test"
 	aide.position = Vector2(24, 20)
 	aide.add_theme_font_size_override("font_size", 26)
 	aide.add_theme_color_override("font_color", Color.WHITE)

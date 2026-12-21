@@ -1,0 +1,410 @@
+{
+ "_info": "Recettes des potions. Source : docs/document-du-jeu.md (le document reste la référence).",
+ "ingredients": {
+  "bave_escargot": "bave d'escargot",
+  "caillou": "caillou brillant",
+  "carotte": "carotte",
+  "champignon_lumineux": "champignon lumineux",
+  "champignon_noir": "champignon noir",
+  "corne_chevre": "corne de chèvre",
+  "dent_monstre": "dent de monstre",
+  "feuille_argentee": "feuille argentée",
+  "fleur_bleue": "fleur bleue",
+  "fraise": "fraise",
+  "goutte_rosee": "goutte de rosée",
+  "lait_pourri": "lait pourri",
+  "miel": "miel",
+  "mousse_lune": "mousse de lune",
+  "moustache_leopard": "moustache de léopard",
+  "noisette": "noisette",
+  "oeil_araignee": "œil d'araignée",
+  "ortie": "ortie piquante",
+  "piment": "piment",
+  "plume_hibou": "plume de hibou",
+  "plume_oiseau": "plume d'oiseau",
+  "poil_monstre": "poil de monstre",
+  "racine_tordue": "racine tordue",
+  "trefle": "trèfle à 4 feuilles"
+ },
+ "pages_du_debut": [
+  "tapou",
+  "pikou"
+ ],
+ "potions": [
+  {
+   "nom": "olionmeur",
+   "categorie": "mort",
+   "elena": true,
+   "ingredients": [
+    "oeil_araignee",
+    "corne_chevre",
+    "poil_monstre",
+    "lait_pourri"
+   ],
+   "usage": "lancer",
+   "effet": "tout_de_suite",
+   "duree": "",
+   "texte": "Tue les petits monstres autour"
+  },
+  {
+   "nom": "pikou",
+   "categorie": "mort",
+   "elena": false,
+   "ingredients": [
+    "ortie",
+    "champignon_noir",
+    "racine_tordue",
+    "noisette"
+   ],
+   "usage": "lancer",
+   "effet": "tout_de_suite",
+   "duree": "",
+   "texte": "Attaque à distance : touche un monstre loin de toi"
+  },
+  {
+   "nom": "fumor",
+   "categorie": "mort",
+   "elena": false,
+   "ingredients": [
+    "lait_pourri",
+    "champignon_noir",
+    "poil_monstre",
+    "bave_escargot"
+   ],
+   "usage": "lancer",
+   "effet": "un_moment",
+   "duree": "30 s",
+   "texte": "Nuage puant : les monstres s'enfuient"
+  },
+  {
+   "nom": "collou",
+   "categorie": "mort",
+   "elena": false,
+   "ingredients": [
+    "bave_escargot",
+    "oeil_araignee",
+    "racine_tordue",
+    "mousse_lune"
+   ],
+   "usage": "lancer",
+   "effet": "un_moment",
+   "duree": "30 s",
+   "texte": "Flaque collante : les monstres restent coincés"
+  },
+  {
+   "nom": "pétrok",
+   "categorie": "mort",
+   "elena": false,
+   "ingredients": [
+    "dent_monstre",
+    "caillou",
+    "plume_hibou",
+    "ortie"
+   ],
+   "usage": "lancer",
+   "effet": "tout_de_suite",
+   "duree": "",
+   "texte": "Le monstre devient caillou : tu gagnes ses points et un caillou brillant"
+  },
+  {
+   "nom": "viau",
+   "categorie": "vie",
+   "elena": true,
+   "ingredients": [
+    "fleur_bleue",
+    "miel",
+    "trefle",
+    "fraise"
+   ],
+   "usage": "boire",
+   "effet": "tout_de_suite",
+   "duree": "",
+   "texte": "Rend 2 cœurs"
+  },
+  {
+   "nom": "douçou",
+   "categorie": "vie",
+   "elena": false,
+   "ingredients": [
+    "fraise",
+    "miel",
+    "carotte",
+    "noisette"
+   ],
+   "usage": "boire",
+   "effet": "tout_de_suite",
+   "duree": "",
+   "texte": "Rend tous les cœurs"
+  },
+  {
+   "nom": "florie",
+   "categorie": "vie",
+   "elena": false,
+   "ingredients": [
+    "fleur_bleue",
+    "goutte_rosee",
+    "feuille_argentee",
+    "moustache_leopard"
+   ],
+   "usage": "lancer",
+   "effet": "monde",
+   "duree": "",
+   "texte": "Répare les arbustes (coupés, brûlés, en barbe à papa) et le jardin"
+  },
+  {
+   "nom": "sylvo",
+   "categorie": "vie",
+   "elena": false,
+   "ingredients": [
+    "racine_tordue",
+    "mousse_lune",
+    "goutte_rosee",
+    "noisette"
+   ],
+   "usage": "lancer",
+   "effet": "monde",
+   "duree": "",
+   "texte": "Répare les arbres : cassés, brûlés ou en sucre d'orge"
+  },
+  {
+   "nom": "gardou",
+   "categorie": "vie",
+   "elena": false,
+   "ingredients": [
+    "trefle",
+    "champignon_lumineux",
+    "feuille_argentee",
+    "plume_oiseau"
+   ],
+   "usage": "lancer",
+   "effet": "un_moment",
+   "duree": "une nuit",
+   "texte": "Meurtu ne peut pas casser le jardin cette nuit"
+  },
+  {
+   "nom": "forcho",
+   "categorie": "force",
+   "elena": false,
+   "ingredients": [
+    "corne_chevre",
+    "carotte",
+    "noisette",
+    "piment"
+   ],
+   "usage": "boire",
+   "effet": "un_moment",
+   "duree": "1 min",
+   "texte": "Pousser les gros rochers ronds (s'il en reste un, il ne bouge plus)"
+  },
+  {
+   "nom": "tapou",
+   "categorie": "force",
+   "elena": false,
+   "ingredients": [
+    "carotte",
+    "fraise",
+    "noisette",
+    "racine_tordue"
+   ],
+   "usage": "boire",
+   "effet": "un_moment",
+   "duree": "1 min",
+   "texte": "Coups 2 fois plus forts"
+  },
+  {
+   "nom": "costo",
+   "categorie": "force",
+   "elena": false,
+   "ingredients": [
+    "poil_monstre",
+    "carotte",
+    "miel",
+    "caillou"
+   ],
+   "usage": "boire",
+   "effet": "pouvoir",
+   "duree": "",
+   "texte": "Le sac devient plus grand pour toujours"
+  },
+  {
+   "nom": "bouclo",
+   "categorie": "force",
+   "elena": false,
+   "ingredients": [
+    "caillou",
+    "corne_chevre",
+    "feuille_argentee",
+    "poil_monstre"
+   ],
+   "usage": "boire",
+   "effet": "un_moment",
+   "duree": "1 min",
+   "texte": "Bouclier : aucun cœur perdu"
+  },
+  {
+   "nom": "kasso",
+   "categorie": "force",
+   "elena": false,
+   "ingredients": [
+    "caillou",
+    "dent_monstre",
+    "ortie",
+    "champignon_noir"
+   ],
+   "usage": "lancer",
+   "effet": "monde",
+   "duree": "",
+   "texte": "Casse les ronces, les murs et les rochers de Caibu qui bloquent un chemin"
+  },
+  {
+   "nom": "zoum",
+   "categorie": "vitesse",
+   "elena": false,
+   "ingredients": [
+    "plume_oiseau",
+    "moustache_leopard",
+    "piment",
+    "fraise"
+   ],
+   "usage": "boire",
+   "effet": "un_moment",
+   "duree": "1 min",
+   "texte": "Courir 2 fois plus vite"
+  },
+  {
+   "nom": "poussou",
+   "categorie": "vitesse",
+   "elena": false,
+   "ingredients": [
+    "plume_oiseau",
+    "carotte",
+    "trefle",
+    "goutte_rosee"
+   ],
+   "usage": "lancer",
+   "effet": "monde",
+   "duree": "",
+   "texte": "Les plantes du jardin poussent tout de suite"
+  },
+  {
+   "nom": "lentor",
+   "categorie": "vitesse",
+   "elena": false,
+   "ingredients": [
+    "bave_escargot",
+    "mousse_lune",
+    "champignon_noir",
+    "plume_hibou"
+   ],
+   "usage": "lancer",
+   "effet": "un_moment",
+   "duree": "30 s",
+   "texte": "Les monstres deviennent tout lents"
+  },
+  {
+   "nom": "tictac",
+   "categorie": "vitesse",
+   "elena": false,
+   "ingredients": [
+    "champignon_lumineux",
+    "moustache_leopard",
+    "caillou",
+    "mousse_lune"
+   ],
+   "usage": "boire",
+   "effet": "tout_de_suite",
+   "duree": "",
+   "texte": "Retour direct à la maison (pratique avant la nuit)"
+  },
+  {
+   "nom": "plouf",
+   "categorie": "vitesse",
+   "elena": false,
+   "ingredients": [
+    "goutte_rosee",
+    "plume_oiseau",
+    "bave_escargot",
+    "fleur_bleue"
+   ],
+   "usage": "lancer",
+   "effet": "monde",
+   "duree": "",
+   "texte": "Fait apparaître un chemin de nénuphars sur l'eau, là où on la lance ; il reste pour toujours. Sert à combattre Goutu"
+  },
+  {
+   "nom": "lumio",
+   "categorie": "intelligence",
+   "elena": false,
+   "ingredients": [
+    "champignon_lumineux",
+    "goutte_rosee",
+    "fleur_bleue",
+    "oeil_araignee"
+   ],
+   "usage": "boire",
+   "effet": "un_moment",
+   "duree": "jusqu'au matin",
+   "texte": "Une lumière autour de toi pour voir dans le noir"
+  },
+  {
+   "nom": "malinou",
+   "categorie": "intelligence",
+   "elena": false,
+   "ingredients": [
+    "plume_hibou",
+    "noisette",
+    "feuille_argentee",
+    "trefle"
+   ],
+   "usage": "boire",
+   "effet": "un_moment",
+   "duree": "1 min",
+   "texte": "Les ingrédients et objets cachés brillent"
+  },
+  {
+   "nom": "pista",
+   "categorie": "intelligence",
+   "elena": false,
+   "ingredients": [
+    "oeil_araignee",
+    "mousse_lune",
+    "poil_monstre",
+    "champignon_lumineux"
+   ],
+   "usage": "boire",
+   "effet": "un_moment",
+   "duree": "jusqu'au matin",
+   "texte": "On voit les traces de pas de Meurtu, qui mènent vers sa cachette"
+  },
+  {
+   "nom": "bavardo",
+   "categorie": "intelligence",
+   "elena": false,
+   "ingredients": [
+    "moustache_leopard",
+    "miel",
+    "plume_oiseau",
+    "fleur_bleue"
+   ],
+   "usage": "boire",
+   "effet": "pouvoir",
+   "duree": "",
+   "texte": "On comprend les animaux pour toujours ; ils donnent des indices"
+  },
+  {
+   "nom": "savora",
+   "categorie": "intelligence",
+   "elena": false,
+   "ingredients": [
+    "plume_hibou",
+    "mousse_lune",
+    "caillou",
+    "miel"
+   ],
+   "usage": "lancer",
+   "effet": "tout_de_suite",
+   "duree": "",
+   "texte": "Réveille les animaux qui dorment (endormis par le venin de Scorpio) et l'ours (endormi par Mailliau)"
+  }
+ ]
+}
