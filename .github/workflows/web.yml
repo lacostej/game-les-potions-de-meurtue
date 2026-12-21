@@ -21,13 +21,13 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  GODOT_VERSION: 4.5.1
+  GODOT_VERSION: "4.8"
 
 jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: barichello/godot-ci:4.5.1
+      image: barichello/godot-ci:4.8
     outputs:
       skip: ${{ steps.check.outputs.skip }}
     steps:
