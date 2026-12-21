@@ -1,0 +1,45 @@
+# Images du jeu
+
+Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et nettoyés par Claude.
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `personnages/joueur/` | La pastèque et la feuille : `assis`, `debout`, `court` |
+| `personnages/meurtu/` | Meurtu : `debout`, `court` |
+| `personnages/monstres/` | Caspied (forêt), Mailliau (magie), Scorpio (désert), Goutu (eau), Caibu (montagne) |
+| `personnages/gentils/` | Noï, Plana, Labo, Patata, Casrol, Cascoutau |
+| `decor/` | Arbres, arbuste, maisons ; `decor/fleurs/` : petites fleurs |
+| `objets/ingredients/` | Icônes d'ingrédients (128 px max) |
+| `objets/potions/` | Les 5 flacons de catégorie (160 px max) |
+| `sol/<zone>/` | `fond.png` (raccordable) et `motifs/*.png` (motifs à répartir au hasard) |
+| `interieur/` | `rez_de_chaussee.png`, `etage.png` (1600 px de large, une pièce par écran) |
+| `reference/` | `ecran_test.png` : maquette d'un écran autour de la maison |
+| `manifest.json` | Taille et point d'appui de chaque image |
+
+## Conventions
+
+- **PNG avec transparence**, sauf `sol/*/fond.png` et `interieur/*.png` (opaques).
+- **Une seule échelle** pour tout le monde, pensée pour une fenêtre de 1920×1080 :
+
+  | Type | Hauteur environ |
+  |---|---|
+  | joueur debout | 200 px |
+  | monstres | 170 px |
+  | Meurtu | 240 px |
+  | gentils | 180 px |
+  | arbres | 300–380 px |
+  | maisons | 480–520 px |
+
+  Pour un même personnage, les poses ont la même taille de corps.
+- **Un seul côté est dessiné.** Pour l'autre sens, utiliser `flip_h` dans Godot.
+- **Point d'appui (`pieds`)** : `[x, y]` en pixels dans l'image, au milieu et en bas des pieds. Dans Godot, régler l'`offset` du `Sprite2D` pour que ce point soit à l'origine du nœud, puis activer le **Y-sort** pour que les personnages passent devant ou derrière les arbres.
+- **Le sol** : remplir la zone en répétant `fond.png` (`texture_repeat`), puis poser les `motifs/` au hasard. `densite_par_pixel` dans le manifeste donne combien en mettre : nombre = densité × surface en pixels. Les motifs de l'eau sont un peu trop denses, multiplier par environ 0,5.
+- **Courir avec un seul dessin** : faire sautiller légèrement le sprite (quelques pixels, environ 8 fois par seconde).
+
+## Limites connues
+
+- La maison du joueur et les monstres Goutu et Mailliau sont au crayon de couleur, donc plus pâles. Elena les refera peut-être au feutre.
+- Le poisson mort et le poil d'ours sont des esquisses au crayon, à refaire.
+- Les photos d'origine ne sont pas dans le dépôt (trop lourdes).

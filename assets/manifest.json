@@ -1,0 +1,732 @@
+{
+ "personnages/joueur/pasteque_assis.png": {
+  "taille": [
+   293,
+   242
+  ],
+  "pieds": [
+   146,
+   237
+  ],
+  "type": "joueur"
+ },
+ "personnages/joueur/pasteque_debout.png": {
+  "taille": [
+   318,
+   208
+  ],
+  "pieds": [
+   158,
+   203
+  ],
+  "type": "joueur"
+ },
+ "personnages/joueur/pasteque_court.png": {
+  "taille": [
+   368,
+   232
+  ],
+  "pieds": [
+   183,
+   227
+  ],
+  "type": "joueur"
+ },
+ "personnages/joueur/feuille_assis.png": {
+  "taille": [
+   263,
+   223
+  ],
+  "pieds": [
+   131,
+   218
+  ],
+  "type": "joueur"
+ },
+ "personnages/joueur/feuille_debout.png": {
+  "taille": [
+   357,
+   208
+  ],
+  "pieds": [
+   178,
+   203
+  ],
+  "type": "joueur"
+ },
+ "personnages/joueur/feuille_court.png": {
+  "taille": [
+   334,
+   209
+  ],
+  "pieds": [
+   166,
+   204
+  ],
+  "type": "joueur"
+ },
+ "personnages/meurtu/debout.png": {
+  "taille": [
+   256,
+   246
+  ],
+  "pieds": [
+   127,
+   241
+  ],
+  "type": "mechant"
+ },
+ "personnages/meurtu/court.png": {
+  "taille": [
+   243,
+   272
+  ],
+  "pieds": [
+   121,
+   267
+  ],
+  "type": "mechant"
+ },
+ "personnages/monstres/caspied_assis.png": {
+  "taille": [
+   122,
+   190
+  ],
+  "pieds": [
+   60,
+   185
+  ],
+  "type": "monstre"
+ },
+ "personnages/monstres/caspied_debout.png": {
+  "taille": [
+   142,
+   178
+  ],
+  "pieds": [
+   70,
+   173
+  ],
+  "type": "monstre"
+ },
+ "personnages/monstres/caspied_court.png": {
+  "taille": [
+   177,
+   128
+  ],
+  "pieds": [
+   88,
+   123
+  ],
+  "type": "monstre"
+ },
+ "personnages/monstres/mailliau_debout.png": {
+  "taille": [
+   208,
+   178
+  ],
+  "pieds": [
+   103,
+   173
+  ],
+  "type": "monstre"
+ },
+ "personnages/monstres/mailliau_court.png": {
+  "taille": [
+   231,
+   184
+  ],
+  "pieds": [
+   115,
+   179
+  ],
+  "type": "monstre"
+ },
+ "personnages/monstres/scorpio_debout.png": {
+  "taille": [
+   131,
+   178
+  ],
+  "pieds": [
+   65,
+   173
+  ],
+  "type": "monstre"
+ },
+ "personnages/monstres/scorpio_court.png": {
+  "taille": [
+   149,
+   111
+  ],
+  "pieds": [
+   74,
+   106
+  ],
+  "type": "monstre"
+ },
+ "personnages/monstres/goutu_debout.png": {
+  "taille": [
+   124,
+   178
+  ],
+  "pieds": [
+   61,
+   173
+  ],
+  "type": "monstre"
+ },
+ "personnages/monstres/goutu_court.png": {
+  "taille": [
+   150,
+   178
+  ],
+  "pieds": [
+   74,
+   177
+  ],
+  "type": "monstre"
+ },
+ "personnages/monstres/caibu_debout.png": {
+  "taille": [
+   171,
+   178
+  ],
+  "pieds": [
+   85,
+   173
+  ],
+  "type": "monstre"
+ },
+ "personnages/monstres/caibu_court.png": {
+  "taille": [
+   195,
+   188
+  ],
+  "pieds": [
+   97,
+   183
+  ],
+  "type": "monstre"
+ },
+ "personnages/gentils/noi.png": {
+  "taille": [
+   234,
+   188
+  ],
+  "pieds": [
+   116,
+   183
+  ],
+  "type": "gentil"
+ },
+ "personnages/gentils/plana.png": {
+  "taille": [
+   141,
+   188
+  ],
+  "pieds": [
+   70,
+   183
+  ],
+  "type": "gentil"
+ },
+ "personnages/gentils/labo.png": {
+  "taille": [
+   115,
+   188
+  ],
+  "pieds": [
+   57,
+   183
+  ],
+  "type": "gentil"
+ },
+ "personnages/gentils/patata.png": {
+  "taille": [
+   212,
+   188
+  ],
+  "pieds": [
+   105,
+   183
+  ],
+  "type": "gentil"
+ },
+ "personnages/gentils/casrol.png": {
+  "taille": [
+   278,
+   188
+  ],
+  "pieds": [
+   138,
+   183
+  ],
+  "type": "gentil"
+ },
+ "personnages/gentils/cascoutau.png": {
+  "taille": [
+   144,
+   208
+  ],
+  "pieds": [
+   71,
+   203
+  ],
+  "type": "gentil"
+ },
+ "decor/arbre_1.png": {
+  "taille": [
+   353,
+   388
+  ],
+  "pieds": [
+   176,
+   383
+  ],
+  "type": "decor"
+ },
+ "decor/arbre_2.png": {
+  "taille": [
+   271,
+   368
+  ],
+  "pieds": [
+   135,
+   363
+  ],
+  "type": "decor"
+ },
+ "decor/arbre_3.png": {
+  "taille": [
+   365,
+   308
+  ],
+  "pieds": [
+   182,
+   303
+  ],
+  "type": "decor"
+ },
+ "decor/arbuste.png": {
+  "taille": [
+   156,
+   158
+  ],
+  "pieds": [
+   77,
+   153
+  ],
+  "type": "decor"
+ },
+ "decor/maison_joueur.png": {
+  "taille": [
+   388,
+   528
+  ],
+  "pieds": [
+   193,
+   523
+  ],
+  "type": "batiment"
+ },
+ "decor/maison_meurtu.png": {
+  "taille": [
+   369,
+   488
+  ],
+  "pieds": [
+   184,
+   483
+  ],
+  "type": "batiment"
+ },
+ "decor/fleurs/fleur_00.png": {
+  "taille": [
+   52,
+   78
+  ],
+  "pieds": [
+   25,
+   73
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_01.png": {
+  "taille": [
+   62,
+   78
+  ],
+  "pieds": [
+   30,
+   73
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_02.png": {
+  "taille": [
+   60,
+   78
+  ],
+  "pieds": [
+   30,
+   73
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_03.png": {
+  "taille": [
+   61,
+   78
+  ],
+  "pieds": [
+   30,
+   73
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_04.png": {
+  "taille": [
+   55,
+   78
+  ],
+  "pieds": [
+   26,
+   73
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_05.png": {
+  "taille": [
+   62,
+   78
+  ],
+  "pieds": [
+   30,
+   72
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_06.png": {
+  "taille": [
+   49,
+   78
+  ],
+  "pieds": [
+   24,
+   73
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_07.png": {
+  "taille": [
+   61,
+   78
+  ],
+  "pieds": [
+   30,
+   73
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_08.png": {
+  "taille": [
+   67,
+   78
+  ],
+  "pieds": [
+   33,
+   73
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_09.png": {
+  "taille": [
+   59,
+   78
+  ],
+  "pieds": [
+   29,
+   73
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_10.png": {
+  "taille": [
+   66,
+   78
+  ],
+  "pieds": [
+   32,
+   72
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_11.png": {
+  "taille": [
+   48,
+   78
+  ],
+  "pieds": [
+   23,
+   73
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_12.png": {
+  "taille": [
+   67,
+   78
+  ],
+  "pieds": [
+   33,
+   72
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_13.png": {
+  "taille": [
+   68,
+   77
+  ],
+  "pieds": [
+   34,
+   71
+  ],
+  "type": "decor"
+ },
+ "decor/fleurs/fleur_14.png": {
+  "taille": [
+   71,
+   78
+  ],
+  "pieds": [
+   34,
+   72
+  ],
+  "type": "decor"
+ },
+ "objets/ingredients/trefle.png": {
+  "taille": [
+   126,
+   126
+  ],
+  "pieds": [
+   62,
+   120
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/fleur_bleue.png": {
+  "taille": [
+   124,
+   89
+  ],
+  "pieds": [
+   61,
+   84
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/caillou.png": {
+  "taille": [
+   126,
+   126
+  ],
+  "pieds": [
+   62,
+   120
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/lait_pourri.png": {
+  "taille": [
+   72,
+   126
+  ],
+  "pieds": [
+   35,
+   121
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/oeil_araignee.png": {
+  "taille": [
+   116,
+   120
+  ],
+  "pieds": [
+   57,
+   115
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/poisson_mort.png": {
+  "taille": [
+   120,
+   103
+  ],
+  "pieds": [
+   59,
+   98
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/poil_ours.png": {
+  "taille": [
+   45,
+   122
+  ],
+  "pieds": [
+   22,
+   116
+  ],
+  "type": "ingredient"
+ },
+ "objets/potions/mort.png": {
+  "taille": [
+   129,
+   160
+  ],
+  "pieds": [
+   64,
+   155
+  ],
+  "type": "potion"
+ },
+ "objets/potions/vie.png": {
+  "taille": [
+   136,
+   160
+  ],
+  "pieds": [
+   67,
+   155
+  ],
+  "type": "potion"
+ },
+ "objets/potions/force.png": {
+  "taille": [
+   141,
+   160
+  ],
+  "pieds": [
+   70,
+   155
+  ],
+  "type": "potion"
+ },
+ "objets/potions/vitesse.png": {
+  "taille": [
+   146,
+   160
+  ],
+  "pieds": [
+   72,
+   155
+  ],
+  "type": "potion"
+ },
+ "objets/potions/intelligence.png": {
+  "taille": [
+   157,
+   160
+  ],
+  "pieds": [
+   78,
+   155
+  ],
+  "type": "potion"
+ },
+ "sol/herbe/fond.png": {
+  "taille": [
+   357,
+   357
+  ],
+  "type": "sol_fond",
+  "raccordable": true
+ },
+ "sol/herbe/motifs/": {
+  "nombre": 16,
+  "densite_par_pixel": 0.00016477179106936892,
+  "type": "sol_motifs"
+ },
+ "sol/eau/fond.png": {
+  "taille": [
+   332,
+   332
+  ],
+  "type": "sol_fond",
+  "raccordable": true
+ },
+ "sol/eau/motifs/": {
+  "nombre": 19,
+  "densite_par_pixel": 0.0004082595442009,
+  "type": "sol_motifs"
+ },
+ "sol/terre/fond.png": {
+  "taille": [
+   336,
+   336
+  ],
+  "type": "sol_fond",
+  "raccordable": true
+ },
+ "sol/terre/motifs/": {
+  "nombre": 78,
+  "densite_par_pixel": 0.000744047619047619,
+  "type": "sol_motifs"
+ },
+ "sol/montagne/fond.png": {
+  "taille": [
+   322,
+   322
+  ],
+  "type": "sol_fond",
+  "raccordable": true
+ },
+ "sol/montagne/motifs/": {
+  "nombre": 8,
+  "densite_par_pixel": 0.00012538096524053856,
+  "type": "sol_motifs"
+ },
+ "sol/magie/fond.png": {
+  "taille": [
+   336,
+   336
+  ],
+  "type": "sol_fond",
+  "raccordable": true
+ },
+ "sol/magie/motifs/": {
+  "nombre": 21,
+  "densite_par_pixel": 0.00010074590719752011,
+  "type": "sol_motifs"
+ },
+ "sol/desert/fond.png": {
+  "taille": [
+   301,
+   301
+  ],
+  "type": "sol_fond",
+  "raccordable": true
+ },
+ "sol/desert/motifs/": {
+  "nombre": 8,
+  "densite_par_pixel": 6.566257643534288e-05,
+  "type": "sol_motifs"
+ },
+ "interieur/etage.png": {
+  "taille": [
+   1600,
+   1107
+  ],
+  "type": "piece"
+ },
+ "interieur/rez_de_chaussee.png": {
+  "taille": [
+   1600,
+   1429
+  ],
+  "type": "piece"
+ }
+}
