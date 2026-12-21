@@ -295,7 +295,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 6. **Les potions, le sac et le livre** : ramasser, ranger dans la maison, fabriquer une potion, l'utiliser (boire ou lancer).
 7. **Les combats et les monstres** : comment on tape, comment les monstres bougent, points et cœurs.
 8. **Le jour, la nuit et Meurtu** : durée d'une journée, ce que Meurtu casse, monstres de la nuit, réparation.
-9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Si on l'ajoute un jour, il faudra choisir : écran partagé en deux, ou caméra entre les joueurs (qui doivent rester proches) ; une maison pour tous ou une chacun ?
+9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.
 10. **La musique et les sons** : une musique par zone ? La nuit ? Sons des potions, des pas, des portes… Elena pourrait enregistrer des sons ou des petites mélodies.
 11. **Les écrans** : écran titre, choix du personnage et du nom, pause.
 12. **La sauvegarde** : pouvoir arrêter et reprendre la partie.
