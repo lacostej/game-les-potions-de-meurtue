@@ -23,12 +23,12 @@
  },
  "personnages/joueur/pasteque_court.png": {
   "taille": [
-   368,
-   232
+   360,
+   225
   ],
   "pieds": [
-   183,
-   227
+   179,
+   220
   ],
   "type": "joueur"
  },
@@ -56,12 +56,12 @@
  },
  "personnages/joueur/feuille_court.png": {
   "taille": [
-   334,
-   209
+   374,
+   224
   ],
   "pieds": [
-   166,
-   204
+   186,
+   219
   ],
   "type": "joueur"
  },
@@ -78,11 +78,11 @@
  },
  "personnages/meurtu/court.png": {
   "taille": [
-   243,
+   242,
    272
   ],
   "pieds": [
-   121,
+   120,
    267
   ],
   "type": "mechant"
@@ -111,12 +111,12 @@
  },
  "personnages/monstres/caspied_court.png": {
   "taille": [
-   177,
-   128
+   175,
+   127
   ],
   "pieds": [
-   88,
-   123
+   87,
+   122
   ],
   "type": "monstre"
  },
@@ -133,12 +133,12 @@
  },
  "personnages/monstres/mailliau_court.png": {
   "taille": [
-   231,
-   184
+   240,
+   180
   ],
   "pieds": [
-   115,
-   179
+   119,
+   175
   ],
   "type": "monstre"
  },
@@ -155,12 +155,12 @@
  },
  "personnages/monstres/scorpio_court.png": {
   "taille": [
-   149,
-   111
+   147,
+   110
   ],
   "pieds": [
-   74,
-   106
+   73,
+   105
   ],
   "type": "monstre"
  },
@@ -177,12 +177,12 @@
  },
  "personnages/monstres/goutu_court.png": {
   "taille": [
-   150,
+   154,
    178
   ],
   "pieds": [
-   74,
-   177
+   76,
+   173
   ],
   "type": "monstre"
  },
@@ -199,12 +199,12 @@
  },
  "personnages/monstres/caibu_court.png": {
   "taille": [
-   195,
-   188
+   193,
+   186
   ],
   "pieds": [
-   97,
-   183
+   96,
+   181
   ],
   "type": "monstre"
  },
@@ -298,22 +298,22 @@
  },
  "decor/arbre_3.png": {
   "taille": [
-   365,
-   308
+   181,
+   220
   ],
   "pieds": [
-   182,
-   303
+   89,
+   215
   ],
   "type": "decor"
  },
  "decor/arbuste.png": {
   "taille": [
-   156,
+   160,
    158
   ],
   "pieds": [
-   77,
+   79,
    153
   ],
   "type": "decor"
@@ -507,12 +507,12 @@
  },
  "objets/ingredients/trefle.png": {
   "taille": [
-   126,
+   87,
    126
   ],
   "pieds": [
-   62,
-   120
+   43,
+   121
   ],
   "type": "ingredient"
  },
@@ -530,11 +530,11 @@
  "objets/ingredients/caillou.png": {
   "taille": [
    126,
-   126
+   100
   ],
   "pieds": [
    62,
-   120
+   95
   ],
   "type": "ingredient"
  },
@@ -562,12 +562,12 @@
  },
  "objets/ingredients/poisson_mort.png": {
   "taille": [
-   120,
-   103
+   122,
+   97
   ],
   "pieds": [
-   59,
-   98
+   60,
+   91
   ],
   "type": "ingredient"
  },
