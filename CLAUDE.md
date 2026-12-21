@@ -30,5 +30,5 @@ Jeu 2D vu du dessus imaginé par Elena (8 ans) et fabriqué avec son père (Jero
 - CI : image Docker `barichello/godot-ci`, `actions/upload-pages-artifact`, `actions/deploy-pages`.
 
 ## Problèmes connus / dette technique
-- Plusieurs dessins au crayon sont pâles (maison, Goutu, Mailliau, poisson mort).
+- Plusieurs dessins au crayon sont pâles (maison, Goutu, Mailliau).
 - Multijoueur avec la caméra au milieu : pas encore décidé (écran partagé, caméra commune ou solo d'abord).

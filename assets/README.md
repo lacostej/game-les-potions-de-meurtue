@@ -42,5 +42,4 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 ## Limites connues
 
 - La maison du joueur et les monstres Goutu et Mailliau sont au crayon de couleur, donc plus pâles. Elena les refera peut-être au feutre.
-- Le poisson mort est une esquisse au crayon, à refaire.
 - Les photos d'origine ne sont pas dans le dépôt (trop lourdes).
