@@ -540,12 +540,12 @@
  },
  "objets/ingredients/lait_pourri.png": {
   "taille": [
-   72,
-   126
+   71,
+   128
   ],
   "pieds": [
    35,
-   121
+   123
   ],
   "type": "ingredient"
  },
