@@ -129,8 +129,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 ## 5. Le livre des potions
 
 - Meurtu a volé **presque toutes les pages**. Les **gentils** nous les rendent quand on leur rend leur chapeau (décidé). On ne peut fabriquer une potion que si on a sa page.
-- **Les pages du début** (décidé) : il reste **quelques pages** dans le livre, juste celles qu'il faut pour **battre les 2 monstres les plus proches de la maison**. Comme ça, on récupère les premiers chapeaux et l'histoire peut commencer.
-- **Les pages du début** sont **tapou** 💪 et **pikou** ☠️ (décidé). Leurs ingrédients se trouvent **tout autour de la maison** (jardin et forêt) et **repoussent** : on peut toujours les refaire, on n'est **jamais bloqué**. Le rangement des ingrédients commence **vide**.
+- **Les pages du début** (décidé) : il reste **quelques pages** dans le livre, juste celles qu'il faut pour **battre les 2 monstres les plus proches de la maison**. Comme ça, on récupère les premiers chapeaux et l'histoire peut commencer. Ce sont les pages de **tapou** 💪 et **pikou** ☠️ (décidé). Leurs ingrédients se trouvent **tout autour de la maison** (jardin et forêt) et **repoussent** : on peut toujours les refaire, on n'est **jamais bloqué**. Le rangement des ingrédients commence **vide**.
 - **Page 1** : la liste de toutes les potions avec leur nom, le symbole de leur catégorie et les symboles des ingrédients.
   - Si on a un ingrédient (dans le sac ou dans la maison), son symbole **s'allume en couleur**.
 - En choisissant une potion, on ouvre **sa page**, qui doit bien tout expliquer :
