@@ -1,0 +1,310 @@
+# Le jeu d'Elena — document du jeu
+
+*Créé par Elena et Jerome. Ce document rassemble les idées décidées ; les propositions de Claude sont marquées (proposition).*
+
+---
+
+## 1. L'idée du jeu
+
+- Jeu en 2D, **vu du dessus** (comme Among Us ou Zelda: Link's Awakening).
+- On se déplace dans **toutes les directions** (haut, bas, gauche, droite). Les personnages sont tournés vers la gauche ou la droite ; l'ordinateur fait le **miroir** pour l'autre côté.
+- **Caméra** : le personnage reste **toujours au milieu de l'écran** et le monde défile autour, comme dans Among Us. Dans la maison, chaque étage tient sur un écran : la caméra peut rester fixe (proposition).
+- Monde imaginaire, très coloré : plantes, champignons et nourritures inconnues, maisons aux formes bizarres (tordues, arrondies…).
+- On joue **seul ou à plusieurs**.
+- On protège la nature contre le méchant, **Meurtu**, qui la casse.
+- **But du jeu** : avoir toutes les potions, tous les objets… puis combattre Meurtu.
+- **On ne saute pas** (vue du dessus).
+- Inspirations : Botanicula, Stardew Valley, Zelda: Link's Awakening, Animal Crossing, Among Us.
+
+## 2. Les personnages
+
+### Les dessins des personnages qui bougent
+- **3 dessins** : **assis**, **debout**, **qui court** (les monstres n'ont que debout et qui court).
+- Un seul côté suffit : l'ordinateur fait le miroir.
+- Avec un seul dessin de course, le personnage peut **sautiller légèrement** pour donner l'impression qu'il court (proposition).
+- **On s'assoit sur des objets** : cailloux, troncs d'arbre, chaises dans la maison. Idée : s'asseoir fait regagner un peu de vie lentement (proposition).
+
+### Le personnage du joueur
+- On choisit au début entre **le garçon, la pastèque** et **la fille, la feuille** (3 dessins chacun, faits par Elena).
+- Le joueur **écrit le nom** de son personnage.
+
+### Les gentils
+Ils habitent dans de **petites maisons** et donnent des **indices** pour avancer.
+Exemple : « Si tu vas chez l'ours tu trouveras le miel. »
+Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
+
+| Nom | Description |
+|---|---|
+| Noï | Graine/noix marron avec un petit chapeau noir |
+| Plana | Pot jaune avec une petite pousse |
+| Labo | Graine marron qui a germé, avec deux grandes feuilles |
+| Patata | Pomme de terre aux grands yeux |
+| Casrol | Casserole grise avec un manche et des petites pattes |
+| Cascoutau | Cactus vert à taches, habite dans le **désert** |
+| L'ours | Habite dans une maison ; on lui demande du miel |
+
+### Le méchant : Meurtu (« tu meurs »)
+- Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
+- Dessins : **debout** et **qui court** (faits). Il **ne s'assoit pas**.
+- **Vole des potions** (dessin : il tient une potion volée).
+- On ne sait pas où il est et on ne le voit pas au début.
+- Il vient **la nuit** : il casse le jardin, la forêt, et laisse des **petits monstres** qui font aussi des bêtises.
+- Il **ne casse pas la maison si on y est**, seulement si on n'y est pas.
+- Sa **maison** : ronde et jaune avec des cornes rouges (dessinée sur la carte).
+
+### Les petits monstres (créés par Meurtu)
+**Un monstre par zone** (décidé).
+
+| Nom | Zone | Description | Dessins |
+|---|---|---|---|
+| Caspied | Forêt | Rouge, cornes rayées | assis, debout, qui court |
+| Mailliau | Magie | Rose, tient une baguette rouge avec une étoile | debout, qui court |
+| Scorpio | Désert | Scorpion jaune, gris et rouge, avec un chapeau pointu | debout, qui court |
+| Goutu | Eau | Goutte d'eau bleue ; on peut le combattre seulement après avoir la potion **plouf** | debout, qui court |
+| Caibu | Montagne | Rocher gris avec des petites jambes | debout, qui court |
+
+## 3. La maison du personnage
+
+- **Entrer et sortir** : quand on passe une porte, **l'écran devient noir** (transition), puis on voit l'autre côté. Les portes peuvent avoir **n'importe quelle couleur**.
+
+**Extérieur** (dessiné par Elena)
+- Toit vert clair à vagues noires, avec une petite tour à droite et une cheminée orange qui fume.
+- Murs roses, fenêtre bleue, petite fenêtre ronde sur le côté.
+- Porte verte arrondie ; devant, un **petit pot jaune avec une pousse** (décoration).
+
+**Rez-de-chaussée** (dessiné par Elena)
+- La porte de sortie (grise, arrondie).
+- La **grande table à rayures orange et jaunes** (avec un pied jaune rond), sur laquelle on pose ses affaires ; au début, le **livre des potions** est dessus.
+- **Deux longues étagères** en bas, avec les **potions** dessus.
+- L'accès à l'**escalier** vers l'étage.
+
+**Étage** (dessiné par Elena)
+- Une **lampe** au plafond.
+- L'arrivée de l'escalier.
+- Un **tapis** (blanc avec un cœur).
+- Le **lit** : orange, oreiller rouge, couverture jaune.
+- Un **four** (avec une casserole dessus).
+- Un **frigo** et un **congélateur** (armoire bleue « F » et « C »).
+- Une **table orange avec 2 chaises**.
+- Prévus mais pas encore dessinés : **cheminée** et **bibliothèque** (voir « À résoudre »).
+
+**Début du jeu** : on apparaît à l'étage, dans le lit. On descend et on trouve le livre des potions sur la table.
+
+## 4. Le sac et les ingrédients
+
+- Le personnage a un **sac** pour transporter beaucoup de choses : objets, ingrédients, potions.
+- Chaque ingrédient a un **symbole**, le même partout : dans la nature, dans le sac et dans le livre.
+- Le monde contient les animaux, plantes, etc. nécessaires aux potions.
+
+## 5. Le livre des potions
+
+- **Page 1** : la liste de toutes les potions avec leur nom, le symbole de leur catégorie et les symboles des ingrédients.
+  - Si on a un ingrédient (dans le sac ou dans la maison), son symbole **s'allume en couleur**.
+- En choisissant une potion, on ouvre **sa page**, qui doit bien tout expliquer :
+  - le nom de la potion et sa catégorie ;
+  - les symboles et les noms des ingrédients ;
+  - **comment l'utiliser** : la boire ou la lancer (avec un symbole) ;
+  - **la sorte d'effet** (⚡ ⏳ 🌍 ⭐, voir plus bas) et **combien de temps** il dure ;
+  - **ce que fait la potion**, avec une phrase simple et un petit dessin.
+
+## 6. Les potions
+
+- 5 catégories : **mort, vie, force, vitesse, intelligence** ; 5 potions dans chacune.
+- Chaque catégorie a son **flacon** (dessiné par Elena), qui sert aussi de symbole :
+
+| Catégorie | Flacon |
+|---|---|
+| Mort | Jaune à pois rouges |
+| Vie | Bleu foncé avec des cœurs et une petite plante |
+| Force | Violet |
+| Vitesse | Bleu clair |
+| Intelligence | Flacon avec des cerveaux de monstre |
+
+- Toutes les potions contiennent de l'**eau** (pas indiquée comme ingrédient).
+- Noms courts.
+- ★ = potion d'Elena. Les autres sont des propositions acceptées, qu'on peut encore changer.
+
+### Les règles des effets (décidées)
+
+1. **Deux façons d'utiliser une potion :**
+   - **la boire** : l'effet est sur le personnage ;
+   - **la lancer** : l'effet est sur un endroit ou sur des monstres.
+2. **Quatre sortes d'effets :**
+   - **⚡ Tout de suite** : l'effet arrive d'un coup et c'est fini.
+   - **⏳ Pendant un moment** : 30 s, 1 minute ou jusqu'au matin. Un petit sablier s'affiche au-dessus du personnage.
+   - **🌍 Change le monde pour toujours** : on lance la potion sur un endroit, et il reste changé.
+   - **⭐ Pour toujours, une seule fois** : on gagne un nouveau pouvoir.
+3. **Rien de grave ne doit arriver quand un effet s'arrête.**
+4. **On ne saute pas.**
+
+### ☠️ Mort
+| Nom | Ingrédients | Comment | Effet |
+|---|---|---|---|
+| ★ olionmeur | œil d'araignée, corne de chèvre, poil de monstre, goutte de lait pourri | lancer ⚡ | Tue les petits monstres autour |
+| pikou | ortie piquante, piment, dent de monstre, champignon noir | lancer ⚡ | Attaque à distance : touche un monstre loin de toi |
+| fumor | lait pourri, champignon noir, poil de monstre, bave d'escargot | lancer ⏳ 30 s | Nuage puant : les monstres s'enfuient |
+| collou | bave d'escargot, œil d'araignée, racine tordue, mousse de lune | lancer ⏳ 30 s | Flaque collante : les monstres restent coincés |
+| pétrok | dent de monstre, caillou brillant, plume de hibou, ortie piquante | lancer ⚡ | Le monstre devient caillou : tu gagnes ses points et un caillou brillant |
+
+### 💚 Vie
+| Nom | Ingrédients | Comment | Effet |
+|---|---|---|---|
+| ★ viau | fleur bleue, miel, trèfle à 4 feuilles, fraise | boire ⚡ | Rend 2 cœurs |
+| douçou | fraise, miel, carotte, noisette | boire ⚡ | Rend tous les cœurs |
+| florie | fleur bleue, goutte de rosée, feuille argentée, aile de papillon | lancer 🌍 | Répare les petites plantes et le jardin |
+| sylvo | racine tordue, mousse de lune, goutte de rosée, noisette | lancer 🌍 | Répare un grand arbre cassé |
+| gardou | trèfle à 4 feuilles, champignon lumineux, feuille argentée, plume d'oiseau | lancer ⏳ une nuit | Meurtu ne peut pas casser le jardin cette nuit |
+
+### 💪 Force
+| Nom | Ingrédients | Comment | Effet |
+|---|---|---|---|
+| forcho | corne de chèvre, carotte, noisette, piment | boire ⏳ 1 min | Pousser les gros rochers ronds (s'il en reste un, il ne bouge plus) |
+| tapou | dent de monstre, corne de chèvre, piment, racine tordue | boire ⏳ 1 min | Coups 2 fois plus forts |
+| costo | poil de monstre, carotte, miel, caillou brillant | boire ⭐ | Le sac devient plus grand pour toujours |
+| bouclo | caillou brillant, corne de chèvre, feuille argentée, poil de monstre | boire ⏳ 1 min | Bouclier : aucun cœur perdu |
+| kasso | caillou brillant, racine tordue, ortie piquante, champignon noir | lancer 🌍 | Casse les ronces et les murs qui bloquent un chemin |
+
+### ⚡ Vitesse
+| Nom | Ingrédients | Comment | Effet |
+|---|---|---|---|
+| zoum | plume d'oiseau, aile de papillon, piment, fraise | boire ⏳ 1 min | Courir 2 fois plus vite |
+| poussou | plume d'oiseau, carotte, trèfle à 4 feuilles, goutte de rosée | lancer 🌍 | Les plantes du jardin poussent tout de suite |
+| lentor | bave d'escargot, mousse de lune, champignon noir, plume de hibou | lancer ⏳ 30 s | Les monstres deviennent tout lents |
+| tictac | champignon lumineux, aile de papillon, caillou brillant, mousse de lune | boire ⚡ | Retour direct à la maison (pratique avant la nuit) |
+| plouf | goutte de rosée, plume d'oiseau, bave d'escargot, fleur bleue | lancer 🌍 | Permet d'aller sur l'eau (chemin de nénuphars qui reste pour toujours — à confirmer, voir « À résoudre ») ; sert à combattre Goutu |
+
+### 🧠 Intelligence
+| Nom | Ingrédients | Comment | Effet |
+|---|---|---|---|
+| lumio | champignon lumineux, goutte de rosée, fleur bleue, œil d'araignée | boire ⏳ jusqu'au matin | Une lumière autour de toi pour voir dans le noir |
+| malinou | plume de hibou, noisette, feuille argentée, trèfle à 4 feuilles | boire ⏳ 1 min | Les ingrédients et objets cachés brillent |
+| pista | œil d'araignée, mousse de lune, poil de monstre, champignon lumineux | boire ⏳ jusqu'au matin | On voit les traces de pas de Meurtu, qui mènent vers sa cachette |
+| bavardo | aile de papillon, miel, plume d'oiseau, fleur bleue | boire ⭐ | On comprend les animaux pour toujours ; ils donnent des indices |
+| savora | plume de hibou, mousse de lune, caillou brillant, miel | boire ⭐ | On peut lire les livres difficiles de la bibliothèque pour toujours |
+
+### Les ingrédients
+**Liste actuelle (24)** : œil d'araignée, corne de chèvre, poil de monstre, goutte de lait pourri, fleur bleue, miel, trèfle à 4 feuilles, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, caillou brillant, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, aile de papillon, champignon lumineux, plume d'oiseau.
+
+**Nouveaux, dessinés par Elena, pas encore dans les recettes** : poil d'ours, poisson mort, moustache de léopard, baies de l'arbuste (voir « À résoudre »).
+
+*Elena peut rendre les ingrédients plus « imaginaires » (ex. fraise-étoile, carotte bleue). Le poil et la dent de monstre se gagnent en combattant.*
+
+## 7. Vie, points et combats
+
+- **4 petits cœurs** au départ (comme Zelda).
+- On perd **un demi-cœur** en touchant un monstre.
+- On peut combattre et tuer les petits monstres : on gagne des **points**.
+- **1000 points = 1 cœur en plus**.
+- Pour regagner des cœurs perdus : **manger, se soigner, dormir** (ou s'asseoir, proposition).
+
+## 8. La nuit
+
+- **Il fait sombre la nuit** (la potion lumio éclaire autour du personnage).
+- Meurtu vient la nuit et casse la nature ; on répare avec les potions.
+- Idée : la nature abîmée **devient grise** et retrouve ses couleurs quand on la répare (proposition, testée sur l'écran test).
+- Si on dort dans la maison, elle est protégée, mais le jardin et la forêt peuvent être abîmés.
+
+## 9. La carte et le monde
+
+- La carte dessinée par Elena donne **l'idée générale du monde et de ses grandes zones** :
+  - en haut à gauche : la **maison de Meurtu** (ronde, jaune, cornes rouges) ;
+  - en haut à droite : la **plage et la mer** (coquillages, filet, poissons) ;
+  - au milieu : la **forêt** le long d'un chemin jaune, qui mène à la **maison du joueur** (à droite, au bout du chemin) ;
+  - le **pré aux fleurs** ;
+  - en bas à gauche : la **montagne** enneigée, avec une rivière jusqu'à un **lac** et des trèfles à 4 feuilles ;
+  - en bas à droite : la **maison de l'ours** (« du miel s'il te plaît »).
+- La **zone magique** se trouve à côté de la maison du joueur ou dans la forêt (choix d'Elena).
+- Au début, la carte du jeu ne montre **que la maison** ; elle se révèle au fur et à mesure qu'on découvre le monde. Idée : le dessin d'Elena couvert de nuages qui disparaissent (proposition).
+
+## 10. Comment on fabrique les images (décidé)
+
+- **Elena dessine tout ce qui se voit** ; ses vrais dessins sont plus jolis que ceux faits par ordinateur.
+- **Claude s'occupe de la technique** : détourer, nettoyer, faire le miroir, faire des variantes de couleur, mettre à la même taille, assembler.
+- Détourage : garder le **feutre qui dépasse** autour des traits noirs, et les **traits de mouvement** derrière les pieds des personnages qui courent.
+- **Le sol** : 6 zones coloriées par Elena — **herbe, eau, terre, montagne, magie, désert**. Le fond et les petits motifs sont séparés, puis les motifs sont répartis au hasard : rien ne se répète.
+- **Les objets du décor** (arbres, fleurs, buissons…) sont répétés, retournés et changés de taille pour remplir le monde.
+- Conseils photo : feuille à plat, lumière du jour, sans ombre, prise bien au-dessus, contours noirs bien marqués, un peu de blanc entre chaque dessin.
+
+## 11. L'outil (décidé)
+
+- **Godot 4.8**, langage **GDScript**.
+- Dépôt : `lacostej/game-les-potions-de-meurtue` (images d'Elena dans `assets/`).
+- **Version Web** publiée sur **GitHub Pages**, fabriquée automatiquement avec GitHub Actions.
+- Pour le Web : rendu « Compatibility » et export **sans threads** (marche aussi sur Safari et iPad).
+- **Jerome** fabrique le projet ; **Claude** prépare les images (détourées, nettoyées, à la bonne taille) et aide sur la technique.
+
+## 12. Où peut-on marcher ? (décidé)
+
+| On **ne peut pas** passer | On **peut** passer |
+|---|---|
+| L'**eau** (sauf avec la potion **plouf**) | La **route** et les chemins |
+| La **maison** (on entre seulement par la porte) | L'**herbe** |
+| Le **jardin planté** | Les **arbres** : on passe **devant ou derrière** |
+| Les **personnages** (gentils, monstres…) | La **montagne**, le **désert**, la **magie** |
+
+- **On plante dans le jardin depuis le bord.**
+- Une fois qu'on a la potion **plouf**, on peut aller sur l'eau et **combattre Goutu**.
+- Comme on passe devant ou derrière les arbres, l'ordinateur affiche en premier ce qui est plus haut sur l'écran (« tri par profondeur »).
+
+---
+
+## À résoudre
+
+### A. Les grosses tâches (par ordre de priorité)
+
+1. [x] **Choisir l'outil** : Godot 4.8 + version Web sur GitHub Pages (voir § 11).
+2. **Premier prototype jouable** : l'écran test avec la pastèque ou la feuille qui court, caméra au milieu, collisions (eau, maison, jardin, personnages — voir § 12), entrer dans la maison avec l'écran noir.
+3. **L'histoire et le déroulement** : le début (réveil dans le lit, livre des potions), les missions et indices des gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtu).
+4. **La carte** : plan en couleurs des zones (taille du monde), fabrication de la grande carte, placement des maisons, des gentils et des ingrédients, et la carte avec les nuages.
+5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes (clavier, manette, tablette ?).
+6. **Les potions, le sac et le livre** : ramasser, ranger dans la maison, fabriquer une potion, l'utiliser (boire ou lancer).
+7. **Les combats et les monstres** : comment on tape, comment les monstres bougent, points et cœurs.
+8. **Le jour, la nuit et Meurtu** : durée d'une journée, ce que Meurtu casse, monstres de la nuit, réparation.
+9. **Le multijoueur** (voir incohérence n° 4).
+10. **La musique et les sons** : une musique par zone ? La nuit ? Sons des potions, des pas, des portes… Elena pourrait enregistrer des sons ou des petites mélodies.
+11. **Les écrans** : écran titre, choix du personnage et du nom, pause.
+12. **La sauvegarde** : pouvoir arrêter et reprendre la partie.
+13. **Tester avec Elena** à chaque étape.
+
+### B. Les incohérences (par ordre de priorité)
+
+1. **Liste des ingrédients** : poil d'ours, poisson mort, moustache de léopard et baies de l'arbuste ne sont dans aucune recette. Les ajouter ou en remplacer d'autres (ex. poil d'ours à la place de poil de monstre) ? Le caillou d'Elena est-il le « caillou brillant » ?
+2. **Ingrédients d'animaux** : on protège la nature, donc on ne doit pas faire de mal aux animaux. Comment obtient-on poil d'ours, moustache de léopard, œil d'araignée, corne de chèvre, plumes… ? Idées : un animal les **donne** en échange d'un service, on les **trouve** par terre, les morceaux de monstres viennent des monstres de Meurtu.
+3. **D'où vient chaque ingrédient** : relier chaque ingrédient à une zone, un animal ou un gentil (miel → ours, poisson → plage, trèfle → montagne…).
+4. **Multijoueur et caméra au milieu** : avec plusieurs joueurs sur le même écran, la caméra ne peut pas suivre tout le monde. Choisir : écran partagé en deux, caméra entre les joueurs (qui doivent rester proches), ou un seul joueur d'abord. Et : une maison pour tous ou une chacun ?
+5. **La potion plouf** : chemin de nénuphars qui reste pour toujours là où on la lance, ou pouvoir de marcher **partout** sur l'eau ? Si c'est partout, il faut que ce soit un pouvoir ⭐ pour toujours (sinon on tomberait dans l'eau quand l'effet s'arrête).
+6. **Les monstres** : pour chacun (Caspied, Mailliau, Scorpio, Goutu, Caibu), quelle bêtise il fait, comment on le bat et ce qu'il laisse (ingrédient, points).
+7. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
+8. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
+9. **Les gentils** : où habite chacun (quelle zone) et quel indice donne-t-il ?
+10. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
+11. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
+12. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
+
+### C. Les dessins à faire (par ordre de priorité)
+
+1. [ ] **Symboles des ingrédients qui manquent** (environ 18) : corne de chèvre, poil de monstre, miel, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, aile de papillon, champignon lumineux, plume d'oiseau (la liste changera selon l'incohérence n° 1)
+2. [ ] **Repasser au feutre avec contour noir** : poisson mort, poil d'ours
+3. [ ] **Les maisons des gentils** et la maison de l'ours, plus l'ours en couleur
+4. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
+5. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
+6. [ ] **Écran titre**
+7. [ ] Selon l'incohérence n° 7 : **cheminée**, **bibliothèque**, rangement des ingrédients
+8. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
+9. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
+10. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
+11. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
+12. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
+
+### D. Les dessins déjà faits
+
+- [x] Gentils : Noï, Plana, Labo, Patata, Casrol, Cascoutau
+- [x] Meurtu debout et qui court
+- [x] Joueur : la pastèque et la feuille (assis, debout, qui court)
+- [x] Monstres : Caspied (assis, debout, qui court) ; Mailliau, Scorpio, Goutu, Caibu (debout, qui court)
+- [x] Maison du joueur : extérieur, rez-de-chaussée, étage
+- [x] Carte du monde
+- [x] Les 6 zones du sol (herbe, eau, terre, montagne, magie, désert)
+- [x] Les 5 flacons de potions (mort, vie, force, vitesse, intelligence)
+- [x] Objets : arbre, arbuste à baies, fleur bleue, trèfle à 4 feuilles, caillou, œil d'araignée, lait pourri (colorié)
+- [x] Au crayon (à repasser) : poisson mort, poil d'ours
