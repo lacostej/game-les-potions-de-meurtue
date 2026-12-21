@@ -214,7 +214,8 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 | **Forêt** | noisette, racine tordue, ortie piquante, champignon noir | Le champignon noir pousse plutôt du côté sombre, vers la maison de Meurtu |
 | **Forêt, la nuit** | champignon lumineux | Il ne brille et ne se voit que **la nuit** |
 | **Lac et rivière** | bave d'escargot | Les escargots vivent au bord de l'eau ; on ramasse la bave qu'ils laissent |
-| **Montagne** | caillou brillant, trèfle à 4 feuilles, corne de chèvre | Trouvés par terre |
+| **Plage** | caillou brillant | Trouvé par terre, dans le sable |
+| **Montagne** | trèfle à 4 feuilles, corne de chèvre | Trouvés par terre |
 | **Désert** | piment, moustache de léopard | Trouvés par terre |
 | **Zone magique** | feuille argentée ; **la nuit** : mousse de lune | La mousse de lune n'apparaît que **la nuit** |
 | **Maison de l'ours** | miel | Contre des baies |
@@ -294,7 +295,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 6. **Les potions, le sac et le livre** : ramasser, ranger dans la maison, fabriquer une potion, l'utiliser (boire ou lancer).
 7. **Les combats et les monstres** : comment on tape, comment les monstres bougent, points et cœurs.
 8. **Le jour, la nuit et Meurtu** : durée d'une journée, ce que Meurtu casse, monstres de la nuit, réparation.
-9. **Le multijoueur** (voir incohérence n° 4).
+9. **Le multijoueur** (voir incohérence n° 1).
 10. **La musique et les sons** : une musique par zone ? La nuit ? Sons des potions, des pas, des portes… Elena pourrait enregistrer des sons ou des petites mélodies.
 11. **Les écrans** : écran titre, choix du personnage et du nom, pause.
 12. **La sauvegarde** : pouvoir arrêter et reprendre la partie.
@@ -302,16 +303,15 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### B. Les incohérences (par ordre de priorité)
 
-1. **La plage** : il n'y a encore aucun ingrédient, seulement le poisson (nourriture). On y met quelque chose (le caillou brillant, un coquillage…) ?
-2. **Multijoueur et caméra au milieu** : avec plusieurs joueurs sur le même écran, la caméra ne peut pas suivre tout le monde. Choisir : écran partagé en deux, caméra entre les joueurs (qui doivent rester proches), ou un seul joueur d'abord. Et : une maison pour tous ou une chacun ?
-3. **La potion plouf** : chemin de nénuphars qui reste pour toujours là où on la lance, ou pouvoir de marcher **partout** sur l'eau ? Si c'est partout, il faut que ce soit un pouvoir ⭐ pour toujours (sinon on tomberait dans l'eau quand l'effet s'arrête).
-4. **Les monstres** : pour chacun (Caspied, Mailliau, Scorpio, Goutu, Caibu), quelle bêtise il fait, comment on le bat et ce qu'il laisse (ingrédient, points).
-5. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
-6. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
-7. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
-8. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
-9. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
-10. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
+1. **Multijoueur et caméra au milieu** : avec plusieurs joueurs sur le même écran, la caméra ne peut pas suivre tout le monde. Choisir : écran partagé en deux, caméra entre les joueurs (qui doivent rester proches), ou un seul joueur d'abord. Et : une maison pour tous ou une chacun ?
+2. **La potion plouf** : chemin de nénuphars qui reste pour toujours là où on la lance, ou pouvoir de marcher **partout** sur l'eau ? Si c'est partout, il faut que ce soit un pouvoir ⭐ pour toujours (sinon on tomberait dans l'eau quand l'effet s'arrête).
+3. **Les monstres** : pour chacun (Caspied, Mailliau, Scorpio, Goutu, Caibu), quelle bêtise il fait, comment on le bat et ce qu'il laisse (ingrédient, points).
+4. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
+5. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
+6. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
+7. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
+8. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
+9. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
 
 ### C. Les dessins à faire (par ordre de priorité)
 
@@ -319,7 +319,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 2. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
 3. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
 4. [ ] **Écran titre**
-5. [ ] Selon l'incohérence n° 5 : **cheminée**, **bibliothèque**, rangement des ingrédients
+5. [ ] Selon l'incohérence n° 4 : **cheminée**, **bibliothèque**, rangement des ingrédients
 6. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
 7. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
 8. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
