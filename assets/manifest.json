@@ -560,6 +560,215 @@
   ],
   "type": "ingredient"
  },
+ "objets/ingredients/corne_chevre.png": {
+  "taille": [
+   128,
+   106
+  ],
+  "pieds": [
+   64,
+   101
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/poil_monstre.png": {
+  "taille": [
+   128,
+   87
+  ],
+  "pieds": [
+   64,
+   82
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/miel.png": {
+  "taille": [
+   117,
+   128
+  ],
+  "pieds": [
+   58,
+   123
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/fraise.png": {
+  "taille": [
+   90,
+   128
+  ],
+  "pieds": [
+   45,
+   123
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/champignon_noir.png": {
+  "taille": [
+   128,
+   118
+  ],
+  "pieds": [
+   64,
+   113
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/ortie.png": {
+  "taille": [
+   107,
+   128
+  ],
+  "pieds": [
+   53,
+   123
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/piment.png": {
+  "taille": [
+   59,
+   128
+  ],
+  "pieds": [
+   29,
+   123
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/dent_monstre.png": {
+  "taille": [
+   113,
+   128
+  ],
+  "pieds": [
+   56,
+   123
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/bave_escargot.png": {
+  "taille": [
+   128,
+   29
+  ],
+  "pieds": [
+   64,
+   24
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/racine_tordue.png": {
+  "taille": [
+   128,
+   88
+  ],
+  "pieds": [
+   64,
+   83
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/mousse_lune.png": {
+  "taille": [
+   128,
+   67
+  ],
+  "pieds": [
+   64,
+   62
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/plume_hibou.png": {
+  "taille": [
+   89,
+   128
+  ],
+  "pieds": [
+   44,
+   123
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/carotte.png": {
+  "taille": [
+   57,
+   128
+  ],
+  "pieds": [
+   28,
+   123
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/noisette.png": {
+  "taille": [
+   123,
+   128
+  ],
+  "pieds": [
+   61,
+   123
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/goutte_rosee.png": {
+  "taille": [
+   78,
+   128
+  ],
+  "pieds": [
+   39,
+   123
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/feuille_argentee.png": {
+  "taille": [
+   97,
+   128
+  ],
+  "pieds": [
+   48,
+   123
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/moustache_leopard.png": {
+  "taille": [
+   128,
+   48
+  ],
+  "pieds": [
+   64,
+   43
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/champignon_lumineux.png": {
+  "taille": [
+   128,
+   121
+  ],
+  "pieds": [
+   64,
+   116
+  ],
+  "type": "ingredient"
+ },
+ "objets/ingredients/plume_oiseau.png": {
+  "taille": [
+   128,
+   118
+  ],
+  "pieds": [
+   64,
+   113
+  ],
+  "type": "ingredient"
+ },
  "objets/potions/mort.png": {
   "taille": [
    129,
