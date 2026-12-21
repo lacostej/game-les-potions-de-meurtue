@@ -11,6 +11,14 @@ Jeu 2D vu du dessus imaginé par Elena (8 ans) et fabriqué avec son père (Jero
 - **Sprites** : un seul côté dessiné, `flip_h` pour l'autre. Poses : assis / debout / court (les monstres : debout / court). Courir = petit sautillement.
 - **Sol** : `fond.png` raccordable plus des motifs posés au hasard (voir `assets/README.md`).
 
+## Structure du code
+- `scenes/main.tscn` + `scripts/main.gd` : construit l'écran à partir de `data/ecran_test.json` et `assets/manifest.json` (objets dans un nœud Y-sort, origine = pieds).
+- `scenes/joueur.tscn` + `scripts/joueur.gd` : `CharacterBody2D`, caméra centrée, miroir, sautillement.
+- Collisions (voir `docs/document-du-jeu.md` § 12) : eau, maison (bas du bâtiment), jardin, personnages bloquent ; arbres et sols ne bloquent pas.
+- Les commandes sont créées dans le code (`_creer_commandes`) avec des touches *physiques* : WASD = ZQSD en AZERTY.
+- Les `.json` sont inclus dans l'export (`include_filter`), `tests/` est exclu.
+- Tester : `godot --headless --path . --script res://tests/test_deplacements.gd`.
+
 ## Conventions
 - Noms de fichiers en minuscules, sans accents, avec `_` (ex. `joueur/feuille_court.png`).
 - Points d'appui et tailles des images dans `assets/manifest.json` ; utiliser le Y-sort.

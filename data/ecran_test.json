@@ -1,0 +1,444 @@
+{
+ "taille": [
+  2400,
+  1600
+ ],
+ "sol": "res://assets/monde/ecran_test_sol.png",
+ "depart": [
+  1193,
+  860
+ ],
+ "porte": [
+  1153,
+  700
+ ],
+ "eau": [
+  [
+   2199,
+   1260
+  ],
+  [
+   2200,
+   1306
+  ],
+  [
+   2166,
+   1349
+  ],
+  [
+   2082,
+   1373
+  ],
+  [
+   2061,
+   1405
+  ],
+  [
+   1982,
+   1402
+  ],
+  [
+   1900,
+   1412
+  ],
+  [
+   1824,
+   1419
+  ],
+  [
+   1772,
+   1390
+  ],
+  [
+   1706,
+   1386
+  ],
+  [
+   1632,
+   1334
+  ],
+  [
+   1599,
+   1298
+  ],
+  [
+   1601,
+   1260
+  ],
+  [
+   1653,
+   1214
+  ],
+  [
+   1666,
+   1185
+  ],
+  [
+   1671,
+   1136
+  ],
+  [
+   1762,
+   1105
+  ],
+  [
+   1824,
+   1097
+  ],
+  [
+   1900,
+   1081
+  ],
+  [
+   1979,
+   1087
+  ],
+  [
+   2059,
+   1127
+  ],
+  [
+   2099,
+   1155
+  ],
+  [
+   2130,
+   1188
+  ],
+  [
+   2167,
+   1217
+  ]
+ ],
+ "jardin": [
+  1560,
+  520,
+  1880,
+  720
+ ],
+ "objets": [
+  {
+   "texture": "decor/maison_joueur.png",
+   "x": 1250,
+   "y": 700,
+   "type": "batiment",
+   "bloque": [
+    -174,
+    -90,
+    349,
+    90
+   ]
+  },
+  {
+   "texture": "decor/arbre_1.png",
+   "x": 160,
+   "y": 520,
+   "type": "decor",
+   "flip": false
+  },
+  {
+   "texture": "decor/arbre_2.png",
+   "x": 420,
+   "y": 420,
+   "type": "decor",
+   "flip": true
+  },
+  {
+   "texture": "decor/arbre_1.png",
+   "x": 640,
+   "y": 330,
+   "type": "decor",
+   "flip": true
+  },
+  {
+   "texture": "decor/arbre_2.png",
+   "x": 320,
+   "y": 760,
+   "type": "decor",
+   "flip": false
+  },
+  {
+   "texture": "decor/arbre_3.png",
+   "x": 900,
+   "y": 300,
+   "type": "decor",
+   "flip": false
+  },
+  {
+   "texture": "decor/arbre_3.png",
+   "x": 560,
+   "y": 860,
+   "type": "decor",
+   "flip": true
+  },
+  {
+   "texture": "decor/arbre_2.png",
+   "x": 2150,
+   "y": 500,
+   "type": "decor",
+   "flip": true
+  },
+  {
+   "texture": "decor/arbre_1.png",
+   "x": 1720,
+   "y": 300,
+   "type": "decor",
+   "flip": false
+  },
+  {
+   "texture": "decor/arbre_1.png",
+   "x": 2300,
+   "y": 820,
+   "type": "decor",
+   "flip": true
+  },
+  {
+   "texture": "decor/arbre_2.png",
+   "x": 120,
+   "y": 1050,
+   "type": "decor",
+   "flip": true
+  },
+  {
+   "texture": "decor/arbre_1.png",
+   "x": 1000,
+   "y": 1350,
+   "type": "decor",
+   "flip": false
+  },
+  {
+   "texture": "decor/arbuste.png",
+   "x": 1040,
+   "y": 820,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/arbuste.png",
+   "x": 1480,
+   "y": 980,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/arbuste.png",
+   "x": 260,
+   "y": 1250,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/arbuste.png",
+   "x": 2050,
+   "y": 900,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_03.png",
+   "x": 1593,
+   "y": 583,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_02.png",
+   "x": 1641,
+   "y": 584,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_07.png",
+   "x": 1698,
+   "y": 584,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_01.png",
+   "x": 1749,
+   "y": 575,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_14.png",
+   "x": 1799,
+   "y": 579,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_08.png",
+   "x": 1847,
+   "y": 578,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_11.png",
+   "x": 1591,
+   "y": 641,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_13.png",
+   "x": 1644,
+   "y": 640,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_06.png",
+   "x": 1698,
+   "y": 635,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_03.png",
+   "x": 1750,
+   "y": 635,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_13.png",
+   "x": 1800,
+   "y": 639,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_11.png",
+   "x": 1844,
+   "y": 643,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_12.png",
+   "x": 1585,
+   "y": 693,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_12.png",
+   "x": 1645,
+   "y": 691,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_04.png",
+   "x": 1700,
+   "y": 691,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_13.png",
+   "x": 1744,
+   "y": 698,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_09.png",
+   "x": 1803,
+   "y": 697,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_11.png",
+   "x": 1856,
+   "y": 697,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_06.png",
+   "x": 1622,
+   "y": 1147,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_07.png",
+   "x": 1318,
+   "y": 1093,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_01.png",
+   "x": 1268,
+   "y": 1034,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_07.png",
+   "x": 1361,
+   "y": 1066,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_10.png",
+   "x": 1473,
+   "y": 1199,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_10.png",
+   "x": 1404,
+   "y": 1107,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_08.png",
+   "x": 1447,
+   "y": 1146,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_05.png",
+   "x": 1523,
+   "y": 1149,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_06.png",
+   "x": 1549,
+   "y": 1059,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_14.png",
+   "x": 1422,
+   "y": 1174,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_14.png",
+   "x": 1264,
+   "y": 1071,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_09.png",
+   "x": 1593,
+   "y": 1178,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_02.png",
+   "x": 1607,
+   "y": 1083,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_08.png",
+   "x": 1542,
+   "y": 1145,
+   "type": "decor"
+  },
+  {
+   "texture": "personnages/gentils/labo.png",
+   "x": 980,
+   "y": 1080,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/meurtu/debout.png",
+   "x": 2140,
+   "y": 1000,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/monstres/caspied_debout.png",
+   "x": 520,
+   "y": 1050,
+   "type": "personnage"
+  }
+ ]
+}
