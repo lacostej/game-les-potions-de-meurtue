@@ -100,7 +100,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - La **grande table à rayures orange et jaunes** (avec un pied jaune rond), sur laquelle on pose ses affaires ; au début, le **livre des potions** est dessus.
 - **Deux longues étagères** en bas, avec les **potions** dessus.
 - L'accès à l'**escalier** vers l'étage.
-- **À côté de la table** : le **rangement des ingrédients** (décidé ; Elena va le dessiner).
+- **À côté de la table** : le **rangement des ingrédients** (décidé ; Elena va le dessiner). Au début, il contient de quoi faire 2 potions de force et 2 potions de mort.
 
 **Étage** (dessiné par Elena)
 - Une **lampe** au plafond.
@@ -128,7 +128,9 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 ## 5. Le livre des potions
 
 - Meurtu a volé **presque toutes les pages**. Les **gentils** nous les rendent quand on leur rend leur chapeau (décidé). On ne peut fabriquer une potion que si on a sa page.
-- **Les pages du début** (décidé) : il reste **quelques pages** dans le livre, juste celles qu'il faut pour **battre les 2 monstres les plus proches de la maison**. Comme ça, on récupère les premiers chapeaux et l'histoire peut commencer. Lesquelles : voir « À résoudre ».
+- **Les pages du début** (décidé) : il reste **quelques pages** dans le livre, juste celles qu'il faut pour **battre les 2 monstres les plus proches de la maison**. Comme ça, on récupère les premiers chapeaux et l'histoire peut commencer.
+- **Les ingrédients du début** (décidé) : Meurtu a volé les pages, **pas les ingrédients**. Au début, le **rangement des ingrédients** de la maison contient **juste assez** pour fabriquer **2 potions de force et 2 potions de mort**. La première chose qu'on fait dans le jeu, c'est sa première potion à la maison.
+- Idée de pages du début : **forcho** (force) et **olionmeur** ★ (mort) (proposition). Il faudrait alors au départ : 4 cornes de chèvre, 2 carottes, 2 noisettes, 2 piments, 2 yeux d'araignée, 2 poils de monstre, 2 gouttes de lait pourri.
 - **Page 1** : la liste de toutes les potions avec leur nom, le symbole de leur catégorie et les symboles des ingrédients.
   - Si on a un ingrédient (dans le sac ou dans la maison), son symbole **s'allume en couleur**.
 - En choisissant une potion, on ouvre **sa page**, qui doit bien tout expliquer :
@@ -334,7 +336,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 1. **Les gentils et les chapeaux** :
    - **Quelles pages donne chaque gentil** ? Il y a 6 gentils et 25 potions. Idée : chaque gentil donne les pages d'une catégorie (mort, vie, force, vitesse, intelligence), et le 6ᵉ… ?
-   - **Les pages du début** : quels sont les **2 monstres les plus proches** de la maison (sur la carte : sans doute **Caspied**, forêt, et **Mailliau**, zone magique) ? Et quelles pages garder ? **Problème** : toutes les potions de mort ont besoin d'un ingrédient de monstre (œil d'araignée, poil ou dent), et les potions de force qu'on boit ont besoin de choses lointaines (corne de chèvre dans la montagne, piment dans le désert) ou d'ingrédients de monstre. Au début, on ne peut donc fabriquer **aucune** potion pour battre un monstre. Idées : quelques ingrédients déjà rangés dans la maison au début ; ou un coffre près de la maison ; ou changer une recette.
+   - **Les pages du début** : quels sont les **2 monstres les plus proches** de la maison (sur la carte : sans doute **Caspied**, forêt, et **Mailliau**, zone magique) ? Quelles pages garder (idée : forcho et olionmeur) ?
    - Combien de chapeaux sur les monstres, combien dans les coffres ? Les monstres portent-ils le chapeau sur leur dessin (l'ordinateur peut le poser sur leur tête) ?
    - **Noï** est dessiné **avec** son chapeau noir : faut-il un dessin de Noï sans chapeau ? Et des gentils **tristes** (dessins ou juste une petite larme) ?
    - Avant, on donnait de la **nourriture** aux gentils : c'est remplacé par le chapeau, ou on garde les deux ?
