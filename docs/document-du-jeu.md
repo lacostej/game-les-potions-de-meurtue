@@ -389,4 +389,4 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - [x] **Les objets du jeu** : gros rocher (forcho), mur de briques (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
 - [x] **Le chapeau noir** des gentils (haut-de-forme avec un ruban rouge)
 - [x] **Les animaux** : l'oiseau et le hibou (posés et qui volent), l'escargot
-- [x] **Le titre** « Les potions de Meur-tue », avec une potion, une étoile, une coccinelle et une tranche de pastèque
+- [x] **Le titre** « Les potions de Meur-tue », avec une potion, une étoile et deux petits personnages (une bête verte à taches et une tranche de pastèque)
