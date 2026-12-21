@@ -940,12 +940,12 @@
  },
  "personnages/gentils/ours.png": {
   "taille": [
-   137,
-   231
+   190,
+   320
   ],
   "pieds": [
-   68,
-   226
+   95,
+   315
   ],
   "type": "gentil"
  },
