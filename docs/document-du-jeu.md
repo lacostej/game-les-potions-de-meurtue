@@ -100,7 +100,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - La **grande table à rayures orange et jaunes** (avec un pied jaune rond), sur laquelle on pose ses affaires ; au début, le **livre des potions** est dessus.
 - **Deux longues étagères** en bas, avec les **potions** dessus.
 - L'accès à l'**escalier** vers l'étage.
-- **À côté de la table** : le **rangement des ingrédients** (décidé ; Elena va le dessiner). Au début, il contient de quoi faire 2 potions de force et 2 potions de mort.
+- **À côté de la table** : le **rangement des ingrédients** (décidé ; Elena va le dessiner).
 
 **Étage** (dessiné par Elena)
 - Une **lampe** au plafond.
@@ -121,6 +121,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 ## 4. Le sac et les ingrédients
 
+- **Les plantes repoussent** (décidé) : dans la forêt, le jardin, le pré… quand on ramasse une plante, elle repousse après un moment.
 - Le personnage a un **sac** pour transporter beaucoup de choses : objets, ingrédients, potions.
 - Chaque ingrédient a un **symbole**, le même partout : dans la nature, dans le sac et dans le livre.
 - Le monde contient les animaux, plantes, etc. nécessaires aux potions.
@@ -128,9 +129,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 ## 5. Le livre des potions
 
 - Meurtu a volé **presque toutes les pages**. Les **gentils** nous les rendent quand on leur rend leur chapeau (décidé). On ne peut fabriquer une potion que si on a sa page.
-- **Les pages du début** (décidé) : il reste **quelques pages** dans le livre, juste celles qu'il faut pour **battre les 2 monstres les plus proches de la maison**. Comme ça, on récupère les premiers chapeaux et l'histoire peut commencer.
-- **Les ingrédients du début** (décidé) : Meurtu a volé les pages, **pas les ingrédients**. Au début, le **rangement des ingrédients** de la maison contient **juste assez** pour fabriquer **2 potions de force et 2 potions de mort**. La première chose qu'on fait dans le jeu, c'est sa première potion à la maison.
-- Idée de pages du début : **forcho** (force) et **olionmeur** ★ (mort) (proposition). Il faudrait alors au départ : 4 cornes de chèvre, 2 carottes, 2 noisettes, 2 piments, 2 yeux d'araignée, 2 poils de monstre, 2 gouttes de lait pourri.
+- **Les pages du début** (décidé) : il reste **quelques pages** dans le livre, juste celles qu'il faut pour **battre les 2 monstres les plus proches de la maison**. Comme ça, on récupère les premiers chapeaux et l'histoire peut commencer. Ce sont les pages de **tapou** 💪 et **pikou** ☠️ (décidé). Leurs ingrédients se trouvent **tout autour de la maison** (jardin et forêt) et **repoussent** : on peut toujours les refaire, on n'est **jamais bloqué**. Le rangement des ingrédients commence **vide**.
 - **Page 1** : la liste de toutes les potions avec leur nom, le symbole de leur catégorie et les symboles des ingrédients.
   - Si on a un ingrédient (dans le sac ou dans la maison), son symbole **s'allume en couleur**.
 - En choisissant une potion, on ouvre **sa page**, qui doit bien tout expliquer :
@@ -168,13 +167,14 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
    - **🌍 Change le monde pour toujours** : on lance la potion sur un endroit, et il reste changé.
    - **⭐ Pour toujours, une seule fois** : on gagne un nouveau pouvoir.
 3. **Rien de grave ne doit arriver quand un effet s'arrête.**
-4. **On ne saute pas.**
+4. **On ne doit jamais être bloqué** (décidé) : par exemple, les ingrédients des potions du début repoussent toujours près de la maison.
+5. **On ne saute pas.**
 
 ### ☠️ Mort
 | Nom | Ingrédients | Comment | Effet |
 |---|---|---|---|
 | ★ olionmeur | œil d'araignée, corne de chèvre, poil de monstre, goutte de lait pourri | lancer ⚡ | Tue les petits monstres autour |
-| pikou | ortie piquante, piment, dent de monstre, champignon noir | lancer ⚡ | Attaque à distance : touche un monstre loin de toi |
+| pikou | ortie piquante, champignon noir, racine tordue, noisette | lancer ⚡ | Attaque à distance : touche un monstre loin de toi |
 | fumor | lait pourri, champignon noir, poil de monstre, bave d'escargot | lancer ⏳ 30 s | Nuage puant : les monstres s'enfuient |
 | collou | bave d'escargot, œil d'araignée, racine tordue, mousse de lune | lancer ⏳ 30 s | Flaque collante : les monstres restent coincés |
 | pétrok | dent de monstre, caillou brillant, plume de hibou, ortie piquante | lancer ⚡ | Le monstre devient caillou : tu gagnes ses points et un caillou brillant |
@@ -192,7 +192,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Nom | Ingrédients | Comment | Effet |
 |---|---|---|---|
 | forcho | corne de chèvre, carotte, noisette, piment | boire ⏳ 1 min | Pousser les gros rochers ronds (s'il en reste un, il ne bouge plus) |
-| tapou | dent de monstre, corne de chèvre, piment, racine tordue | boire ⏳ 1 min | Coups 2 fois plus forts |
+| tapou | carotte, fraise, noisette, racine tordue | boire ⏳ 1 min | Coups 2 fois plus forts |
 | costo | poil de monstre, carotte, miel, caillou brillant | boire ⭐ | Le sac devient plus grand pour toujours |
 | bouclo | caillou brillant, corne de chèvre, feuille argentée, poil de monstre | boire ⏳ 1 min | Bouclier : aucun cœur perdu |
 | kasso | caillou brillant, racine tordue, ortie piquante, champignon noir | lancer 🌍 | Casse les ronces, les murs et les rochers de Caibu qui bloquent un chemin |
@@ -320,7 +320,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 1. [x] **Choisir l'outil** : Godot 4.8 + version Web sur GitHub Pages (voir § 11).
 2. **Premier prototype jouable** : l'écran test avec la pastèque ou la feuille qui court, caméra au milieu, collisions (eau, maison, jardin, personnages — voir § 12), entrer dans la maison avec l'écran noir.
-3. **L'histoire et le déroulement** : l'**animation du début** (Meurtu vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtu).
+3. **L'histoire et le déroulement** : l'**animation du début** (Meurtu vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtu).
 4. **La carte** : plan en couleurs des zones (taille du monde), fabrication de la grande carte, placement des maisons, des gentils et des ingrédients, et la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes (clavier, manette, tablette ?).
 6. **Les potions, le sac et le livre** : ramasser, ranger dans la maison, fabriquer une potion, l'utiliser (boire ou lancer).
@@ -336,7 +336,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 1. **Les gentils et les chapeaux** :
    - **Quelles pages donne chaque gentil** ? Il y a 6 gentils et 25 potions. Idée : chaque gentil donne les pages d'une catégorie (mort, vie, force, vitesse, intelligence), et le 6ᵉ… ?
-   - **Les pages du début** : quels sont les **2 monstres les plus proches** de la maison (sur la carte : sans doute **Caspied**, forêt, et **Mailliau**, zone magique) ? Quelles pages garder (idée : forcho et olionmeur) ?
+   - **Les pages du début** : quels sont les **2 monstres les plus proches** de la maison (sur la carte : sans doute **Caspied**, forêt, et **Mailliau**, zone magique) ?
    - Combien de chapeaux sur les monstres, combien dans les coffres ? Les monstres portent-ils le chapeau sur leur dessin (l'ordinateur peut le poser sur leur tête) ?
    - **Noï** est dessiné **avec** son chapeau noir : faut-il un dessin de Noï sans chapeau ? Et des gentils **tristes** (dessins ou juste une petite larme) ?
    - Avant, on donnait de la **nourriture** aux gentils : c'est remplacé par le chapeau, ou on garde les deux ?
