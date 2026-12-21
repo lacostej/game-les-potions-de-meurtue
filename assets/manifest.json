@@ -918,12 +918,12 @@
  },
  "objets/nourriture/poisson_mort.png": {
   "taille": [
-   122,
-   97
+   128,
+   102
   ],
   "pieds": [
-   60,
-   91
+   64,
+   97
   ],
   "type": "nourriture"
  }

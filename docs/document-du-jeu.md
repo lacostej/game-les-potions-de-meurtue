@@ -294,17 +294,16 @@ On protège la nature : **on ne fait jamais de mal aux animaux**.
 
 ### C. Les dessins à faire (par ordre de priorité)
 
-1. [ ] **Repasser au feutre avec contour noir** : poisson mort
-2. [ ] **Les maisons des gentils** et la maison de l'ours, plus l'ours en couleur
-3. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
-4. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
-5. [ ] **Écran titre**
-6. [ ] Selon l'incohérence n° 5 : **cheminée**, **bibliothèque**, rangement des ingrédients
-7. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
-8. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
-9. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
-10. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
-11. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
+1. [ ] **Les maisons des gentils** et la maison de l'ours, plus l'ours en couleur
+2. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
+3. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
+4. [ ] **Écran titre**
+5. [ ] Selon l'incohérence n° 5 : **cheminée**, **bibliothèque**, rangement des ingrédients
+6. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
+7. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
+8. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
+9. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
+10. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
 
 ### D. Les dessins déjà faits
 
@@ -317,4 +316,4 @@ On protège la nature : **on ne fait jamais de mal aux animaux**.
 - [x] Les 6 zones du sol (herbe, eau, terre, montagne, magie, désert)
 - [x] Les 5 flacons de potions (mort, vie, force, vitesse, intelligence)
 - [x] **Les symboles des 24 ingrédients** : fleur bleue, trèfle à 4 feuilles, caillou (= caillou brillant), œil d'araignée, lait pourri, corne de chèvre, poil de monstre, miel, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, moustache de léopard, champignon lumineux, plume d'oiseau
-- [x] Décor et nourriture : arbre, arbuste à baies ; au crayon (à repasser) : poisson mort
+- [x] Décor et nourriture : arbre, arbuste à baies, poisson mort (au feutre)
