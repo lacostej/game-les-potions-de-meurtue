@@ -59,7 +59,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Sa **maison** : ronde et jaune avec des cornes rouges (dessinée sur la carte).
 
 ### Les petits monstres (créés par Meurtu)
-**Un monstre par zone** (décidé).
+**Un monstre par zone** (décidé). Quand on bat un monstre, il **revient** plus tard (Meurtu en laisse chaque nuit), mais **sans chapeau** : il refait des bêtises et laisse encore des ingrédients (décidé).
 
 | Nom | Zone | Description | Dessins |
 |---|---|---|---|
@@ -100,7 +100,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - La **grande table à rayures orange et jaunes** (avec un pied jaune rond), sur laquelle on pose ses affaires ; au début, le **livre des potions** est dessus.
 - **Deux longues étagères** en bas, avec les **potions** dessus.
 - L'accès à l'**escalier** vers l'étage.
-- **À côté de la table** : le **rangement des ingrédients** (décidé ; Elena va le dessiner).
+- **À côté de la table** : le **coffre à ingrédients**, où on range les ingrédients (décidé ; Elena l'a dessiné, photo à venir).
 
 **Étage** (dessiné par Elena)
 - Une **lampe** au plafond.
@@ -129,7 +129,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 ## 5. Le livre des potions
 
 - Meurtu a volé **presque toutes les pages**. Les **gentils** nous les rendent quand on leur rend leur chapeau (décidé). On ne peut fabriquer une potion que si on a sa page.
-- **Les pages du début** (décidé) : il reste **quelques pages** dans le livre, juste celles qu'il faut pour **battre les 2 monstres les plus proches de la maison** : **Caspied** (forêt) et **Mailliau** (zone magique) (décidé). Comme ça, on récupère les premiers chapeaux et l'histoire peut commencer. Ce sont les pages de **tapou** 💪 et **pikou** ☠️ (décidé). Leurs ingrédients se trouvent **tout autour de la maison** (jardin et forêt) et **repoussent** : on peut toujours les refaire, on n'est **jamais bloqué**. Le rangement des ingrédients commence **vide**.
+- **Les pages du début** (décidé) : il reste **quelques pages** dans le livre, juste celles qu'il faut pour **battre les 2 monstres les plus proches de la maison** : **Caspied** (forêt) et **Mailliau** (zone magique) (décidé). Comme ça, on récupère les premiers chapeaux et l'histoire peut commencer. Ce sont les pages de **tapou** 💪 et **pikou** ☠️ (décidé). Leurs ingrédients se trouvent **tout autour de la maison** (jardin et forêt) et **repoussent** : on peut toujours les refaire, on n'est **jamais bloqué**. Le coffre à ingrédients commence **vide**.
 - **Page 1** : la liste de toutes les potions avec leur nom, le symbole de leur catégorie et les symboles des ingrédients.
   - Si on a un ingrédient (dans le sac ou dans la maison), son symbole **s'allume en couleur**.
 - En choisissant une potion, on ouvre **sa page**, qui doit bien tout expliquer :
@@ -138,6 +138,15 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
   - **comment l'utiliser** : la boire ou la lancer (avec un symbole) ;
   - **la sorte d'effet** (⚡ ⏳ 🌍 ⭐, voir plus bas) et **combien de temps** il dure ;
   - **ce que fait la potion**, avec une phrase simple et un petit dessin.
+
+### Fabriquer une potion (décidé)
+1. Dans la maison, on **clique sur la table**.
+2. L'écran montre **le livre des potions à gauche**, **une fiole vide au milieu**, et **la grille des ingrédients à droite** (ceux du coffre et du sac).
+3. Dans le livre, on **choisit une recette** : sa page s'ouvre, avec les symboles des ingrédients qu'il faut.
+4. À droite, on **choisit les ingrédients** et on les **met dans la fiole**.
+5. Quand les **4 ingrédients** sont dans la fiole, **la potion est fabriquée**.
+
+- **Les fioles vides** : on en a **autant qu'on veut** (décidé).
 
 ## 6. Les potions
 
@@ -195,7 +204,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | tapou | carotte, fraise, noisette, racine tordue | boire ⏳ 1 min | Coups 2 fois plus forts |
 | costo | poil de monstre, carotte, miel, caillou brillant | boire ⭐ | Le sac devient plus grand pour toujours |
 | bouclo | caillou brillant, corne de chèvre, feuille argentée, poil de monstre | boire ⏳ 1 min | Bouclier : aucun cœur perdu |
-| kasso | caillou brillant, racine tordue, ortie piquante, champignon noir | lancer 🌍 | Casse les ronces, les murs et les rochers de Caibu qui bloquent un chemin |
+| kasso | caillou brillant, dent de monstre, ortie piquante, champignon noir | lancer 🌍 | Casse les ronces, les murs et les rochers de Caibu qui bloquent un chemin |
 
 ### ⚡ Vitesse
 | Nom | Ingrédients | Comment | Effet |
@@ -260,6 +269,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - On perd **un demi-cœur** en touchant un monstre.
 - **Pour tuer un monstre** (décidé) : il faut **boire une potion de force** 💪, puis **lancer une potion de mort** ☠️ sur lui. On gagne des **points**, et le monstre laisse **au hasard** un de ces ingrédients : œil d'araignée, poil de monstre ou dent de monstre (décidé).
 - **1000 points = 1 cœur en plus**.
+- **Quand on n'a plus de cœurs** (décidé) : on **se réveille dans son lit**, sans rien perdre. Comme ça, on n'est jamais bloqué.
 - Pour regagner des cœurs perdus : **manger** (poisson, baies…), **se soigner, dormir** (ou s'asseoir, proposition).
 
 ## 8. La nuit
@@ -323,7 +333,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 3. **L'histoire et le déroulement** : l'**animation du début** (Meurtu vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtu).
 4. **La carte** : plan en couleurs des zones (taille du monde), fabrication de la grande carte, placement des maisons, des gentils et des ingrédients, et la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes (clavier, manette, tablette ?).
-6. **Les potions, le sac et le livre** : ramasser, ranger dans la maison, fabriquer une potion, l'utiliser (boire ou lancer).
+6. **Les potions, le sac et le livre** : ramasser, ranger dans le coffre, fabriquer une potion à la table (voir § 5), l'utiliser (boire ou lancer).
 7. **Les combats et les monstres** : comment on tape, comment les monstres bougent, points et cœurs.
 8. **Le jour, la nuit et Meurtu** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtu casse, monstres de la nuit, réparation.
 9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.
@@ -339,14 +349,10 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
    - Combien de chapeaux sur les monstres, combien dans les coffres ? Les monstres portent-ils le chapeau sur leur dessin (l'ordinateur peut le poser sur leur tête) ?
    - **Noï** est dessiné **avec** son chapeau noir : faut-il un dessin de Noï sans chapeau ? Et des gentils **tristes** (dessins ou juste une petite larme) ?
    - Avant, on donnait de la **nourriture** aux gentils : c'est remplacé par le chapeau, ou on garde les deux ?
-2. **Plus de cœurs** : que se passe-t-il quand on n'a plus de cœurs ? Idée : on se réveille dans son lit, sans rien perdre (comme dans Stardew Valley, où on perd juste un peu d'objets). C'est important pour qu'on ne soit **jamais bloqué**.
-3. **Fabriquer une potion** : où et comment ? À la grande table, dans un **chaudron**, au four ? Que fait le joueur (choisir la page du livre, puis appuyer sur un bouton) ?
-4. **Les fioles** : il faut un flacon pour chaque potion. D'où viennent les **fioles vides** : on en a autant qu'on veut, on les trouve, on les fabrique ?
-5. **Les monstres reviennent-ils ?** Meurtu laisse des petits monstres chaque nuit. Une fois qu'on a battu Caspied, revient-il la nuit suivante ? Si oui, il n'a plus de chapeau, mais il refait des bêtises et laisse encore des ingrédients.
-6. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
-7. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
-8. **Battre un monstre** : n'importe quelle potion de force et n'importe quelle potion de mort, ou une paire précise ? Combien de temps après avoir bu la potion de force peut-on lancer la potion de mort (la force dure 1 min) ? Peut-on aussi taper un monstre sans potion (la potion tapou parle de « coups ») ? Et que fait une potion de mort lancée **sans** avoir bu de force (rien, ou seulement l'effet écrit, comme le nuage puant de fumor) ?
-9. *(Plus tard)* **Les chiffres du jeu** : combien de points pour un monstre battu ? Combien de choses dans le sac avant costo ? Combien de temps pour qu'une plante repousse ?
+2. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
+3. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
+4. **Battre un monstre** : n'importe quelle potion de force et n'importe quelle potion de mort, ou une paire précise ? Combien de temps après avoir bu la potion de force peut-on lancer la potion de mort (la force dure 1 min) ? Peut-on aussi taper un monstre sans potion (la potion tapou parle de « coups ») ? Et que fait une potion de mort lancée **sans** avoir bu de force (rien, ou seulement l'effet écrit, comme le nuage puant de fumor) ?
+5. *(Plus tard)* **Les chiffres du jeu** : combien de points pour un monstre battu ? Combien de choses dans le sac avant costo ? Combien de temps pour qu'une plante repousse ?
 
 ### C. Les dessins à faire (par ordre de priorité)
 
@@ -355,7 +361,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 3. [ ] **Les animaux** à qui on donne des baies : l'**oiseau** et le **hibou** (et peut-être les **escargots** du lac)
 4. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
 5. [ ] **Écran titre**
-6. [ ] **La maison** : le **rangement des ingrédients** (rez-de-chaussée, à côté de la table), la **cheminée** et la **bibliothèque** (étage, pour décorer)
+6. [ ] **La maison** : la **cheminée** et la **bibliothèque** (étage, pour décorer)
 7. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
 8. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
 9. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
@@ -369,7 +375,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - [x] Meurtu debout et qui court
 - [x] Joueur : la pastèque et la feuille (assis, debout, qui court)
 - [x] Monstres : Caspied (assis, debout, qui court) ; Mailliau, Scorpio, Goutu, Caibu (debout, qui court)
-- [x] Maison du joueur : extérieur, rez-de-chaussée, étage
+- [x] Maison du joueur : extérieur, rez-de-chaussée, étage ; le coffre à ingrédients (photo à venir)
 - [x] La grotte de l'ours et l'ours en couleur
 - [x] Carte du monde
 - [x] Les 6 zones du sol (herbe, eau, terre, montagne, magie, désert)
