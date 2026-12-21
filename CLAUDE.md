@@ -1,0 +1,25 @@
+# CLAUDE.md
+
+## Projet
+Jeu 2D vu du dessus imaginé par Elena (8 ans) et fabriqué avec son père (Jerome). Toutes les images viennent des dessins d'Elena : ne jamais générer d'images « à la place » des siennes. Le travail technique (détourage, mise à l'échelle, assemblage) est permis.
+
+## Décisions d'architecture
+- **Godot 4 + GDScript.** GDScript plutôt que C#, parce que l'export Web de Godot 4 ne gère pas encore C#.
+- **Web d'abord** : GitHub Pages, rendu Compatibility, export **sans threads**. GitHub Pages ne permet pas les en-têtes COOP/COEP, et ce mode marche aussi sur Safari et iPad.
+- **Caméra** : le personnage reste au milieu de l'écran (comme Among Us). Dans la maison, une pièce par écran avec la caméra fixe.
+- **Entrer dans un bâtiment** : transition en fondu au noir.
+- **Sprites** : un seul côté dessiné, `flip_h` pour l'autre. Poses : assis / debout / court (les monstres : debout / court). Courir = petit sautillement.
+- **Sol** : `fond.png` raccordable plus des motifs posés au hasard (voir `assets/README.md`).
+
+## Conventions
+- Noms de fichiers en minuscules, sans accents, avec `_` (ex. `joueur/feuille_court.png`).
+- Points d'appui et tailles des images dans `assets/manifest.json` ; utiliser le Y-sort.
+- Langue du projet : français.
+
+## Dépendances
+- Godot 4 (version fixée par `GODOT_VERSION` dans `.github/workflows/web.yml`).
+- CI : image Docker `barichello/godot-ci`, `actions/upload-pages-artifact`, `actions/deploy-pages`.
+
+## Problèmes connus / dette technique
+- Plusieurs dessins au crayon sont pâles (maison, Goutu, Mailliau, poisson mort, poil d'ours).
+- Multijoueur avec la caméra au milieu : pas encore décidé (écran partagé, caméra commune ou solo d'abord).
