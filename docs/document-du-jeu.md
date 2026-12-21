@@ -151,7 +151,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 |---|---|---|---|
 | ★ viau | fleur bleue, miel, trèfle à 4 feuilles, fraise | boire ⚡ | Rend 2 cœurs |
 | douçou | fraise, miel, carotte, noisette | boire ⚡ | Rend tous les cœurs |
-| florie | fleur bleue, goutte de rosée, feuille argentée, aile de papillon | lancer 🌍 | Répare les petites plantes et le jardin |
+| florie | fleur bleue, goutte de rosée, feuille argentée, moustache de léopard | lancer 🌍 | Répare les petites plantes et le jardin |
 | sylvo | racine tordue, mousse de lune, goutte de rosée, noisette | lancer 🌍 | Répare un grand arbre cassé |
 | gardou | trèfle à 4 feuilles, champignon lumineux, feuille argentée, plume d'oiseau | lancer ⏳ une nuit | Meurtu ne peut pas casser le jardin cette nuit |
 
@@ -167,10 +167,10 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 ### ⚡ Vitesse
 | Nom | Ingrédients | Comment | Effet |
 |---|---|---|---|
-| zoum | plume d'oiseau, aile de papillon, piment, fraise | boire ⏳ 1 min | Courir 2 fois plus vite |
+| zoum | plume d'oiseau, moustache de léopard, piment, fraise | boire ⏳ 1 min | Courir 2 fois plus vite |
 | poussou | plume d'oiseau, carotte, trèfle à 4 feuilles, goutte de rosée | lancer 🌍 | Les plantes du jardin poussent tout de suite |
 | lentor | bave d'escargot, mousse de lune, champignon noir, plume de hibou | lancer ⏳ 30 s | Les monstres deviennent tout lents |
-| tictac | champignon lumineux, aile de papillon, caillou brillant, mousse de lune | boire ⚡ | Retour direct à la maison (pratique avant la nuit) |
+| tictac | champignon lumineux, moustache de léopard, caillou brillant, mousse de lune | boire ⚡ | Retour direct à la maison (pratique avant la nuit) |
 | plouf | goutte de rosée, plume d'oiseau, bave d'escargot, fleur bleue | lancer 🌍 | Permet d'aller sur l'eau (chemin de nénuphars qui reste pour toujours — à confirmer, voir « À résoudre ») ; sert à combattre Goutu |
 
 ### 🧠 Intelligence
@@ -179,15 +179,28 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | lumio | champignon lumineux, goutte de rosée, fleur bleue, œil d'araignée | boire ⏳ jusqu'au matin | Une lumière autour de toi pour voir dans le noir |
 | malinou | plume de hibou, noisette, feuille argentée, trèfle à 4 feuilles | boire ⏳ 1 min | Les ingrédients et objets cachés brillent |
 | pista | œil d'araignée, mousse de lune, poil de monstre, champignon lumineux | boire ⏳ jusqu'au matin | On voit les traces de pas de Meurtu, qui mènent vers sa cachette |
-| bavardo | aile de papillon, miel, plume d'oiseau, fleur bleue | boire ⭐ | On comprend les animaux pour toujours ; ils donnent des indices |
+| bavardo | moustache de léopard, miel, plume d'oiseau, fleur bleue | boire ⭐ | On comprend les animaux pour toujours ; ils donnent des indices |
 | savora | plume de hibou, mousse de lune, caillou brillant, miel | boire ⭐ | On peut lire les livres difficiles de la bibliothèque pour toujours |
 
 ### Les ingrédients
-**Liste actuelle (24)** : œil d'araignée, corne de chèvre, poil de monstre, goutte de lait pourri, fleur bleue, miel, trèfle à 4 feuilles, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, caillou brillant, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, aile de papillon, champignon lumineux, plume d'oiseau.
+**Liste actuelle (24)** : œil d'araignée, corne de chèvre, poil de monstre, goutte de lait pourri, fleur bleue, miel, trèfle à 4 feuilles, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, caillou brillant, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, moustache de léopard, champignon lumineux, plume d'oiseau.
 
-**Nouveaux, dessinés par Elena, pas encore dans les recettes** : poil d'ours, poisson mort, moustache de léopard, baies de l'arbuste (voir « À résoudre »).
+Le **caillou brillant** est le caillou dessiné par Elena.
 
-*Elena peut rendre les ingrédients plus « imaginaires » (ex. fraise-étoile, carotte bleue). Le poil et la dent de monstre se gagnent en combattant.*
+**Nourriture (pas des ingrédients de potion)** : le **poisson mort** et les **baies de l'arbuste**. On les mange pour regagner de la vie, et les baies servent aussi à rendre service aux animaux.
+
+### Comment on obtient les ingrédients d'animaux (décidé)
+On protège la nature : **on ne fait jamais de mal aux animaux**.
+
+| Ingrédient | Comment on l'obtient |
+|---|---|
+| Moustache de léopard | On la **trouve par terre** |
+| Corne de chèvre | On la **trouve par terre** |
+| Plume d'oiseau, plume de hibou | **En échange d'un service** (ex. donner des baies à l'oiseau) |
+| Œil d'araignée | Sur les **monstres** qu'on bat |
+| Poil de monstre, dent de monstre | Sur les **monstres** qu'on bat |
+
+*Elena peut rendre les ingrédients plus « imaginaires » (ex. fraise-étoile, carotte bleue).*
 
 ## 7. Vie, points et combats
 
@@ -195,7 +208,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - On perd **un demi-cœur** en touchant un monstre.
 - On peut combattre et tuer les petits monstres : on gagne des **points**.
 - **1000 points = 1 cœur en plus**.
-- Pour regagner des cœurs perdus : **manger, se soigner, dormir** (ou s'asseoir, proposition).
+- Pour regagner des cœurs perdus : **manger** (poisson, baies…), **se soigner, dormir** (ou s'asseoir, proposition).
 
 ## 8. La nuit
 
@@ -268,28 +281,26 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 ### B. Les incohérences (par ordre de priorité)
 
-1. **Liste des ingrédients** : poil d'ours, poisson mort, moustache de léopard et baies de l'arbuste ne sont dans aucune recette. Les ajouter ou en remplacer d'autres (ex. poil d'ours à la place de poil de monstre) ? Le caillou d'Elena est-il le « caillou brillant » ?
-2. **Ingrédients d'animaux** : on protège la nature, donc on ne doit pas faire de mal aux animaux. Comment obtient-on poil d'ours, moustache de léopard, œil d'araignée, corne de chèvre, plumes… ? Idées : un animal les **donne** en échange d'un service, on les **trouve** par terre, les morceaux de monstres viennent des monstres de Meurtu.
-3. **D'où vient chaque ingrédient** : relier chaque ingrédient à une zone, un animal ou un gentil (miel → ours, poisson → plage, trèfle → montagne…).
-4. **Multijoueur et caméra au milieu** : avec plusieurs joueurs sur le même écran, la caméra ne peut pas suivre tout le monde. Choisir : écran partagé en deux, caméra entre les joueurs (qui doivent rester proches), ou un seul joueur d'abord. Et : une maison pour tous ou une chacun ?
-5. **La potion plouf** : chemin de nénuphars qui reste pour toujours là où on la lance, ou pouvoir de marcher **partout** sur l'eau ? Si c'est partout, il faut que ce soit un pouvoir ⭐ pour toujours (sinon on tomberait dans l'eau quand l'effet s'arrête).
-6. **Les monstres** : pour chacun (Caspied, Mailliau, Scorpio, Goutu, Caibu), quelle bêtise il fait, comment on le bat et ce qu'il laisse (ingrédient, points).
-7. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
-8. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
-9. **Les gentils** : où habite chacun (quelle zone) et quel indice donne-t-il ?
-10. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
-11. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
-12. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
+1. **D'où vient chaque ingrédient** : relier chaque ingrédient à une zone, un animal ou un gentil (miel → ours, poisson → plage, trèfle → montagne, moustache de léopard et corne de chèvre → où les trouve-t-on par terre ?, plumes → quel service pour quel oiseau ?).
+2. **Multijoueur et caméra au milieu** : avec plusieurs joueurs sur le même écran, la caméra ne peut pas suivre tout le monde. Choisir : écran partagé en deux, caméra entre les joueurs (qui doivent rester proches), ou un seul joueur d'abord. Et : une maison pour tous ou une chacun ?
+3. **La potion plouf** : chemin de nénuphars qui reste pour toujours là où on la lance, ou pouvoir de marcher **partout** sur l'eau ? Si c'est partout, il faut que ce soit un pouvoir ⭐ pour toujours (sinon on tomberait dans l'eau quand l'effet s'arrête).
+4. **Les monstres** : pour chacun (Caspied, Mailliau, Scorpio, Goutu, Caibu), quelle bêtise il fait, comment on le bat et ce qu'il laisse (ingrédient, points).
+5. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
+6. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
+7. **Les gentils** : où habite chacun (quelle zone) et quel indice donne-t-il ?
+8. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
+9. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
+10. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
 
 ### C. Les dessins à faire (par ordre de priorité)
 
-1. [ ] **Symboles des ingrédients qui manquent** (environ 18) : corne de chèvre, poil de monstre, miel, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, aile de papillon, champignon lumineux, plume d'oiseau (la liste changera selon l'incohérence n° 1)
-2. [ ] **Repasser au feutre avec contour noir** : poisson mort, poil d'ours
+1. [ ] **Symboles des ingrédients qui manquent** (environ 18) : corne de chèvre, poil de monstre, miel, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, moustache de léopard, champignon lumineux, plume d'oiseau 
+2. [ ] **Repasser au feutre avec contour noir** : poisson mort
 3. [ ] **Les maisons des gentils** et la maison de l'ours, plus l'ours en couleur
 4. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
 5. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
 6. [ ] **Écran titre**
-7. [ ] Selon l'incohérence n° 7 : **cheminée**, **bibliothèque**, rangement des ingrédients
+7. [ ] Selon l'incohérence n° 5 : **cheminée**, **bibliothèque**, rangement des ingrédients
 8. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
 9. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
 10. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
@@ -306,5 +317,5 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - [x] Carte du monde
 - [x] Les 6 zones du sol (herbe, eau, terre, montagne, magie, désert)
 - [x] Les 5 flacons de potions (mort, vie, force, vitesse, intelligence)
-- [x] Objets : arbre, arbuste à baies, fleur bleue, trèfle à 4 feuilles, caillou, œil d'araignée, lait pourri (colorié)
-- [x] Au crayon (à repasser) : poisson mort, poil d'ours
+- [x] Ingrédients : fleur bleue, trèfle à 4 feuilles, caillou (= caillou brillant), œil d'araignée, lait pourri (colorié)
+- [x] Décor et nourriture : arbre, arbuste à baies ; au crayon (à repasser) : poisson mort

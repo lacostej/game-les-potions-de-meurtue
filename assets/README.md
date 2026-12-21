@@ -13,6 +13,7 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 | `decor/` | Arbres, arbuste, maisons ; `decor/fleurs/` : petites fleurs |
 | `objets/ingredients/` | Icônes d'ingrédients (128 px max) |
 | `objets/potions/` | Les 5 flacons de catégorie (160 px max) |
+| `objets/nourriture/` | Ce qui se mange (poisson mort…) |
 | `sol/<zone>/` | `fond.png` (raccordable) et `motifs/*.png` (motifs à répartir au hasard) |
 | `interieur/` | `rez_de_chaussee.png`, `etage.png` (1600 px de large, une pièce par écran) |
 | `reference/` | `ecran_test.png` : maquette d'un écran autour de la maison |
@@ -41,5 +42,5 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 ## Limites connues
 
 - La maison du joueur et les monstres Goutu et Mailliau sont au crayon de couleur, donc plus pâles. Elena les refera peut-être au feutre.
-- Le poisson mort et le poil d'ours sont des esquisses au crayon, à refaire.
+- Le poisson mort est une esquisse au crayon, à refaire.
 - Les photos d'origine ne sont pas dans le dépôt (trop lourdes).
