@@ -46,7 +46,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Plana | Pot jaune avec une petite pousse | **À côté du jardin** de la maison du joueur |
 | Labo | Graine marron qui a germé, avec deux grandes feuilles | Dans la **forêt** |
 | Patata | Pomme de terre aux grands yeux | **Près du lac** |
-| Casrol | Casserole grise avec un manche et des petites pattes | *(à décider)* |
+| Casrol | Casserole grise avec un manche et des petites pattes | **Sur le chemin** |
 | Cascoutau | Cactus vert à taches | Dans le **désert** |
 | L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; il donne du **miel** contre des **baies** (il n'a pas de chapeau à récupérer) | Dans sa **grotte** (en bas à droite de la carte) |
 
@@ -335,7 +335,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 ### B. Les incohérences (par ordre de priorité)
 
 1. **Les gentils et les chapeaux** :
-   - **Où se trouve Casrol** ? Et **que donne chaque gentil** : quel indice (quelles pages du livre) ou quel ingrédient ?
+   - **Que donne chaque gentil** : quel indice (quelles pages du livre) ou quel ingrédient ?
    - Combien de chapeaux sur les monstres, combien dans les coffres ? Les monstres portent-ils le chapeau sur leur dessin (l'ordinateur peut le poser sur leur tête) ?
    - Les ingrédients des gentils doivent être **introuvables ailleurs**, mais les 24 ingrédients ont déjà tous un endroit. Faut-il de **nouveaux ingrédients**, ou en enlever de la nature ?
    - **Noï** est dessiné **avec** son chapeau noir : faut-il un dessin de Noï sans chapeau ? Et des gentils **tristes** (dessins ou juste une petite larme) ?
