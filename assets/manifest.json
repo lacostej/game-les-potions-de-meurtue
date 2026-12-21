@@ -955,5 +955,133 @@
    1100
   ],
   "type": "piece"
+ },
+ "decor/coffre.png": {
+  "taille": [
+   220,
+   108
+  ],
+  "type": "coffre",
+  "pieds": [
+   110,
+   103
+  ]
+ },
+ "objets/chapeau_noir.png": {
+  "taille": [
+   110,
+   82
+  ],
+  "type": "chapeau",
+  "pieds": [
+   55,
+   77
+  ]
+ },
+ "personnages/animaux/hibou.png": {
+  "taille": [
+   86,
+   150
+  ],
+  "type": "animal",
+  "pieds": [
+   43,
+   145
+  ]
+ },
+ "personnages/animaux/hibou_vole.png": {
+  "taille": [
+   128,
+   150
+  ],
+  "type": "animal",
+  "pieds": [
+   64,
+   145
+  ]
+ },
+ "personnages/animaux/oiseau.png": {
+  "taille": [
+   149,
+   130
+  ],
+  "type": "animal",
+  "pieds": [
+   74,
+   125
+  ]
+ },
+ "personnages/animaux/oiseau_vole.png": {
+  "taille": [
+   134,
+   130
+  ],
+  "type": "animal",
+  "pieds": [
+   67,
+   125
+  ]
+ },
+ "personnages/animaux/escargot.png": {
+  "taille": [
+   83,
+   70
+  ],
+  "type": "animal",
+  "pieds": [
+   41,
+   65
+  ]
+ },
+ "decor/obstacles/rocher.png": {
+  "taille": [
+   214,
+   170
+  ],
+  "type": "obstacle",
+  "pieds": [
+   107,
+   165
+  ]
+ },
+ "decor/obstacles/mur.png": {
+  "taille": [
+   188,
+   200
+  ],
+  "type": "obstacle",
+  "pieds": [
+   94,
+   195
+  ]
+ },
+ "decor/nenuphar.png": {
+  "taille": [
+   130,
+   169
+  ],
+  "type": "nenuphar",
+  "pieds": [
+   65,
+   84
+  ]
+ },
+ "decor/tronc.png": {
+  "taille": [
+   240,
+   146
+  ],
+  "type": "siege",
+  "pieds": [
+   120,
+   141
+  ]
+ },
+ "ecrans/titre.png": {
+  "taille": [
+   1600,
+   726
+  ],
+  "type": "ecran"
  }
 }
