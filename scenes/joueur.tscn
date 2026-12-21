@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" path="res://scripts/joueur.gd" id="1"]
 
-[sub_resource type="CircleShape2D" id="pieds"]
-radius = 22.0
+[sub_resource type="CapsuleShape2D" id="pieds"]
+radius = 26.0
+height = 140.0
 
 [node name="Joueur" type="CharacterBody2D"]
 motion_mode = 1
@@ -14,6 +15,7 @@ centered = false
 
 [node name="Pieds" type="CollisionShape2D" parent="."]
 position = Vector2(0, -14)
+rotation = 1.5707964
 shape = SubResource("pieds")
 
 [node name="Camera" type="Camera2D" parent="."]

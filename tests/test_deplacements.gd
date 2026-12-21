@@ -55,6 +55,25 @@ func _physics_process(_delta: float) -> bool:
 			Input.action_release("gauche")
 		760:
 			verifier(j.sprite.texture.resource_path.ends_with("_debout.png"), "pose « debout » à l'arrêt")
+			# Caspied : on arrive par le bas en visant ses pieds.
+			var c = main.tri.get_node("caspied_debout")
+			j.global_position = c.global_position + Vector2(0, 220)
+			Input.action_press("haut")
+		900:
+			Input.action_release("haut")
+			var c = main.tri.get_node("caspied_debout")
+			var ecart: float = c.global_position.y - j.global_position.y
+			verifier(ecart < -40.0, "on ne peut pas marcher sur Caspied par le bas (écart des pieds=%d)" % ecart)
+			# Puis par le côté, à hauteur de ses pieds.
+			j.global_position = c.global_position + Vector2(-300, 0)
+			Input.action_press("droite")
+		1040:
+			Input.action_release("droite")
+			var c = main.tri.get_node("caspied_debout")
+			var w: float = c.get_node("Sprite").texture.get_width()
+			var dx: float = c.global_position.x - j.global_position.x
+			verifier(dx > w * 0.6, "on ne peut pas traverser Caspied par le côté (écart=%d)" % dx)
+		1050:
 			print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 			quit(1 if echecs > 0 else 0)
 	return false
