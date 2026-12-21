@@ -275,6 +275,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 ## 8. La nuit
 
 - **Durée** (décidé) : le **jour** dure **15 minutes**, la **nuit** dure **10 minutes**. Une journée complète fait donc 25 minutes.
+- Le soir, le monde **s'assombrit doucement** pendant 2 minutes ; à la fin de la nuit, il s'éclaircit pendant 2 minutes. Une petite **horloge** (soleil ou lune) en haut à droite montre le temps qui reste (provisoire, en attendant le dessin d'Elena).
 - **Il fait sombre la nuit** (la potion lumio éclaire autour du personnage).
 - Meurtu vient la nuit et casse la nature ; on répare avec les potions.
 - Idée : la nature abîmée **devient grise** et retrouve ses couleurs quand on la répare (proposition, testée sur l'écran test).
@@ -289,7 +290,9 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
   - le **pré aux fleurs** ;
   - en bas à gauche : la **montagne** enneigée, avec une rivière jusqu'à un **lac** et des trèfles à 4 feuilles ;
   - en bas à droite : la **maison de l'ours** (« du miel s'il te plaît »).
-- La **zone magique** se trouve à côté de la maison du joueur ou dans la forêt (choix d'Elena). Comme Mailliau est un des 2 monstres les plus proches, plutôt **à côté de la maison** (à confirmer).
+- Le **désert** est entre la montagne et le pré aux fleurs (décidé, d'après la tache brune de la carte).
+- La **zone magique** se trouve à côté de la maison du joueur ou dans la forêt (choix d'Elena). Comme Mailliau est un des 2 monstres les plus proches, plutôt **à côté de la maison** (à confirmer ; dans le jeu, elle est pour l'instant juste en dessous de la maison).
+- **Le monde du jeu** (premier essai, à tester) : **6 × 8 écrans**. La carte d'Elena donne seulement la place des grandes zones. Il faut environ 35 secondes pour le traverser à pied de gauche à droite.
 - Au début, la carte du jeu ne montre **que la maison** ; elle se révèle au fur et à mesure qu'on découvre le monde. Idée : le dessin d'Elena couvert de nuages qui disparaissent (proposition).
 
 ## 10. Comment on fabrique les images (décidé)
@@ -325,7 +328,9 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 ## 13. Le mode test (décidé)
 
 - Pour tester facilement, le jeu a un **mode test** (« godmode »). Il n'existe que si on ouvre la version Web avec **`?godmode=true`** à la fin de l'adresse (ou quand Jerome lance le jeu depuis Godot).
-- **F1** ouvre le menu de test : donner des pages du livre et des ingrédients, remplir ou vider les cœurs, mettre le jour ou la nuit, accélérer le temps, aller dans la maison, **traverser tout**, **vue de loin**, recommencer une partie.
+- **F1** ouvre le menu de test : donner des pages du livre et des ingrédients, remplir ou vider les cœurs, mettre le jour ou la nuit, accélérer le temps, aller dans la maison, **traverser tout**, **vue de loin**, **aller à un lieu** (maison, forêt, plage, lac…), recommencer une partie.
+- **M** ouvre la **carte** : tout le monde sur un écran, avec le nom des lieux et un rond rouge pour le joueur. **Un clic** emmène le joueur à cet endroit.
+- Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
 
@@ -338,7 +343,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 1. [x] **Choisir l'outil** : Godot 4.8 + version Web sur GitHub Pages (voir § 11).
 2. **Premier prototype jouable** : l'écran test avec la pastèque ou la feuille qui court, caméra au milieu, collisions (eau, maison, jardin, personnages — voir § 12), entrer dans la maison avec l'écran noir.
 3. **L'histoire et le déroulement** : l'**animation du début** (Meurtu vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtu).
-4. **La carte** : plan en couleurs des zones (taille du monde), fabrication de la grande carte, placement des maisons, des gentils et des ingrédients, et la carte avec les nuages.
+4. **La carte** : premier essai fait (6 × 8 écrans, zones, chemin, rivière, maisons, gentils, monstres, animaux ; voir § 9) — **à tester avec Elena**. Reste : les ingrédients à ramasser, les bords entre les zones, la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes (clavier, manette, tablette ?).
 6. **Les potions, le sac et le livre** : ramasser, ranger dans le coffre, fabriquer une potion à la table (voir § 5), l'utiliser (boire ou lancer).
 7. **Les combats et les monstres** : comment on tape, comment les monstres bougent, points et cœurs.

@@ -9,6 +9,7 @@ const RECETTES := "res://data/potions.json"
 const DUREE_JOUR := 15.0 * 60.0   ## en secondes (document du jeu § 8)
 const DUREE_NUIT := 10.0 * 60.0
 const COEURS_DEPART := 4.0
+const CREPUSCULE := 60.0          ## le soir et le matin, la lumière change pendant 2 × 60 s
 
 var recettes: Dictionary          ## nom de la potion -> recette (data/potions.json)
 var noms_ingredients: Dictionary  ## identifiant -> nom affiché
@@ -64,6 +65,21 @@ func nouvelle_partie() -> void:
 
 func est_la_nuit() -> bool:
 	return heure >= DUREE_JOUR
+
+
+## La lumière : 1 en plein jour, 0 en pleine nuit. Elle baisse doucement
+## pendant les 2 dernières minutes du jour, et remonte pendant les 2 dernières
+## minutes de la nuit : le jour commence (heure 0) en pleine lumière.
+func clarte() -> float:
+	var fondu := 2.0 * CREPUSCULE
+	if heure < DUREE_JOUR - fondu:
+		return 1.0
+	if heure < DUREE_JOUR:
+		return (DUREE_JOUR - heure) / fondu
+	var fin_nuit := DUREE_JOUR + DUREE_NUIT
+	if heure > fin_nuit - fondu:
+		return 1.0 - (fin_nuit - heure) / fondu
+	return 0.0
 
 
 func ajouter_ingredient(id: String, nombre := 1) -> void:

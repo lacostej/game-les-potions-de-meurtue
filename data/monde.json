@@ -1,0 +1,586 @@
+{
+ "_info": "Le monde entier : 6 × 8 écrans de 1920×1080. Placement des zones d'après la carte d'Elena (voir docs/document-du-jeu.md § 9). Formes : rect [x0,y0,x1,y1] ou ellipse [cx,cy,rx,ry]. sol = un dossier de assets/sol (null = herbe). onde = bords irréguliers (pixels).",
+ "taille": [
+  11520,
+  8640
+ ],
+ "fond": "herbe",
+ "graine": 7,
+ "depart": [
+  10426,
+  4660
+ ],
+ "porte": [
+  10386,
+  4500
+ ],
+ "zones": [
+  {
+   "nom": "meurtu",
+   "sol": "terre",
+   "rect": [
+    0,
+    0,
+    2880,
+    3280
+   ],
+   "onde": 90
+  },
+  {
+   "nom": "plage",
+   "sol": "desert",
+   "rect": [
+    5184,
+    1050,
+    11520,
+    2420
+   ],
+   "onde": 90
+  },
+  {
+   "nom": "mer",
+   "sol": "eau",
+   "bloque": true,
+   "rect": [
+    5184,
+    0,
+    11520,
+    1100
+   ],
+   "onde": 70
+  },
+  {
+   "nom": "foret",
+   "sol": null,
+   "rect": [
+    3110,
+    2585,
+    9562,
+    4321
+   ]
+  },
+  {
+   "nom": "pre",
+   "sol": null,
+   "rect": [
+    4416,
+    5015,
+    6624,
+    6269
+   ]
+  },
+  {
+   "nom": "desert",
+   "sol": "desert",
+   "ellipse": [
+    3283,
+    6269,
+    960,
+    964
+   ],
+   "onde": 80
+  },
+  {
+   "nom": "montagne",
+   "sol": "montagne",
+   "rect": [
+    0,
+    5594,
+    2112,
+    8640
+   ],
+   "onde": 90
+  },
+  {
+   "nom": "ours",
+   "sol": "montagne",
+   "rect": [
+    7680,
+    6173,
+    9600,
+    8102
+   ],
+   "onde": 90
+  },
+  {
+   "nom": "magie",
+   "sol": "magie",
+   "rect": [
+    9754,
+    5112,
+    11520,
+    6655
+   ],
+   "onde": 90
+  },
+  {
+   "nom": "lac",
+   "sol": "eau",
+   "bloque": true,
+   "ellipse": [
+    5376,
+    7813,
+    1190,
+    637
+   ],
+   "onde": 60
+  },
+  {
+   "nom": "jardin",
+   "sol": "terre",
+   "bloque": true,
+   "rect": [
+    10793,
+    4320,
+    11113,
+    4520
+   ]
+  }
+ ],
+ "chemins": [
+  {
+   "nom": "chemin",
+   "sol": "terre",
+   "largeur": 240,
+   "points": [
+    [
+     1440,
+     1960
+    ],
+    [
+     1440,
+     4760
+    ],
+    [
+     10386,
+     4760
+    ],
+    [
+     10386,
+     4560
+    ]
+   ]
+  },
+  {
+   "nom": "riviere",
+   "sol": "eau",
+   "bloque": true,
+   "largeur": 180,
+   "points": [
+    [
+     1900,
+     7650
+    ],
+    [
+     2600,
+     7900
+    ],
+    [
+     3168,
+     7948
+    ],
+    [
+     3700,
+     7900
+    ],
+    [
+     4300,
+     7830
+    ]
+   ]
+  }
+ ],
+ "remplir": [
+  {
+   "zone": "foret",
+   "textures": [
+    "decor/arbre_1.png",
+    "decor/arbre_2.png",
+    "decor/arbre_3.png"
+   ],
+   "nombre": 110,
+   "ecart": 260,
+   "flip": true
+  },
+  {
+   "zone": "foret",
+   "textures": [
+    "decor/arbuste.png"
+   ],
+   "nombre": 15,
+   "ecart": 220
+  },
+  {
+   "zone": "meurtu",
+   "textures": [
+    "decor/arbre_3.png"
+   ],
+   "nombre": 10,
+   "ecart": 300,
+   "flip": true
+  },
+  {
+   "zone": "herbe",
+   "textures": [
+    "decor/arbre_1.png",
+    "decor/arbre_2.png",
+    "decor/arbre_3.png"
+   ],
+   "nombre": 30,
+   "ecart": 400,
+   "flip": true
+  },
+  {
+   "zone": "herbe",
+   "textures": [
+    "decor/arbuste.png"
+   ],
+   "nombre": 30,
+   "ecart": 350
+  },
+  {
+   "zone": "pre",
+   "textures": [
+    "decor/fleurs/fleur_00.png",
+    "decor/fleurs/fleur_01.png",
+    "decor/fleurs/fleur_02.png",
+    "decor/fleurs/fleur_03.png",
+    "decor/fleurs/fleur_04.png",
+    "decor/fleurs/fleur_05.png",
+    "decor/fleurs/fleur_06.png",
+    "decor/fleurs/fleur_07.png",
+    "decor/fleurs/fleur_08.png",
+    "decor/fleurs/fleur_09.png",
+    "decor/fleurs/fleur_10.png",
+    "decor/fleurs/fleur_11.png",
+    "decor/fleurs/fleur_12.png",
+    "decor/fleurs/fleur_13.png",
+    "decor/fleurs/fleur_14.png"
+   ],
+   "nombre": 90,
+   "ecart": 80
+  }
+ ],
+ "lieux": {
+  "Maison": [
+   10426,
+   4700
+  ],
+  "Maison de Meurtu": [
+   1440,
+   2150
+  ],
+  "Forêt": [
+   6300,
+   3500
+  ],
+  "Plage": [
+   8300,
+   1800
+  ],
+  "Pré": [
+   5500,
+   5700
+  ],
+  "Désert": [
+   3283,
+   6400
+  ],
+  "Montagne": [
+   1100,
+   7300
+  ],
+  "Lac": [
+   5376,
+   7050
+  ],
+  "Grotte de l'ours": [
+   8640,
+   7650
+  ],
+  "Zone magique": [
+   10600,
+   6200
+  ]
+ },
+ "objets": [
+  {
+   "texture": "decor/maison_joueur.png",
+   "x": 10483,
+   "y": 4500,
+   "type": "batiment",
+   "bloque": [
+    -174,
+    -90,
+    349,
+    90
+   ]
+  },
+  {
+   "texture": "decor/maison_meurtu.png",
+   "x": 1440,
+   "y": 1900,
+   "type": "batiment"
+  },
+  {
+   "texture": "decor/maison_ours.png",
+   "x": 8640,
+   "y": 7400,
+   "type": "batiment"
+  },
+  {
+   "texture": "personnages/gentils/noi.png",
+   "x": 4300,
+   "y": 3050,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/gentils/labo.png",
+   "x": 7600,
+   "y": 3700,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/gentils/plana.png",
+   "x": 10950,
+   "y": 4750,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/gentils/patata.png",
+   "x": 4000,
+   "y": 7300,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/gentils/casrol.png",
+   "x": 6000,
+   "y": 4600,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/gentils/cascoutau.png",
+   "x": 2900,
+   "y": 6000,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/gentils/ours.png",
+   "x": 9300,
+   "y": 7500,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/monstres/caspied_debout.png",
+   "x": 5200,
+   "y": 3400,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/monstres/mailliau_debout.png",
+   "x": 10600,
+   "y": 5900,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/monstres/scorpio_debout.png",
+   "x": 3600,
+   "y": 6600,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/monstres/goutu_debout.png",
+   "x": 6700,
+   "y": 7500,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/monstres/caibu_debout.png",
+   "x": 900,
+   "y": 6800,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/animaux/oiseau.png",
+   "x": 5800,
+   "y": 5300,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/animaux/hibou.png",
+   "x": 8200,
+   "y": 3100,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/animaux/escargot.png",
+   "x": 4000,
+   "y": 8000,
+   "type": "personnage"
+  },
+  {
+   "texture": "personnages/animaux/escargot.png",
+   "x": 6700,
+   "y": 8150,
+   "type": "personnage",
+   "flip": true
+  },
+  {
+   "texture": "decor/obstacles/rocher.png",
+   "x": 1500,
+   "y": 6300,
+   "type": "batiment"
+  },
+  {
+   "texture": "decor/obstacles/mur.png",
+   "x": 2600,
+   "y": 3000,
+   "type": "batiment"
+  },
+  {
+   "texture": "decor/coffre.png",
+   "x": 3700,
+   "y": 2900,
+   "type": "batiment"
+  },
+  {
+   "texture": "decor/tronc.png",
+   "x": 9900,
+   "y": 5000,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/nenuphar.png",
+   "x": 5200,
+   "y": 7700,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/nenuphar.png",
+   "x": 5500,
+   "y": 7900,
+   "type": "decor",
+   "flip": true
+  },
+  {
+   "texture": "decor/nenuphar.png",
+   "x": 5000,
+   "y": 7950,
+   "type": "decor"
+  },
+  {
+   "texture": "objets/nourriture/poisson_mort.png",
+   "x": 7500,
+   "y": 1900,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_03.png",
+   "x": 10826,
+   "y": 4383,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_02.png",
+   "x": 10874,
+   "y": 4384,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_07.png",
+   "x": 10931,
+   "y": 4384,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_01.png",
+   "x": 10982,
+   "y": 4375,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_14.png",
+   "x": 11032,
+   "y": 4379,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_08.png",
+   "x": 11080,
+   "y": 4378,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_11.png",
+   "x": 10824,
+   "y": 4441,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_13.png",
+   "x": 10877,
+   "y": 4440,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_06.png",
+   "x": 10931,
+   "y": 4435,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_03.png",
+   "x": 10983,
+   "y": 4435,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_13.png",
+   "x": 11033,
+   "y": 4439,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_11.png",
+   "x": 11077,
+   "y": 4443,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_12.png",
+   "x": 10818,
+   "y": 4493,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_12.png",
+   "x": 10878,
+   "y": 4491,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_04.png",
+   "x": 10933,
+   "y": 4491,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_13.png",
+   "x": 10977,
+   "y": 4498,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_09.png",
+   "x": 11036,
+   "y": 4497,
+   "type": "decor"
+  },
+  {
+   "texture": "decor/fleurs/fleur_11.png",
+   "x": 11089,
+   "y": 4497,
+   "type": "decor"
+  }
+ ]
+}
