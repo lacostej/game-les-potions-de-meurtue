@@ -30,10 +30,14 @@
 
 ### Les gentils
 Ils n'ont **pas de maison** (décidé) : ils se trouvent dehors, dans le monde.
-Si on leur **donne de la nourriture**, ils donnent un **indice** ou un **ingrédient** (décidé).
-Exemple : « Si tu vas chez l'ours tu trouveras le miel. »
-Idée : Noï, qui ressemble à une noix, donne une noisette (proposition).
 Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
+
+**Les chapeaux volés** (décidé) :
+- Tous les gentils avaient **le même chapeau noir** sur la tête. **Meurtu le leur a volé** : c'est l'**animation du début** du jeu.
+- Depuis, les gentils sont **tristes**.
+- Quand on les retrouve, on leur **rend leur chapeau**, et ils nous donnent :
+  - soit un **indice**, par exemple des **pages manquantes du livre des potions** ;
+  - soit un **ingrédient qu'on ne trouve nulle part ailleurs**.
 
 | Nom | Description |
 |---|---|
@@ -43,12 +47,13 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Patata | Pomme de terre aux grands yeux |
 | Casrol | Casserole grise avec un manche et des petites pattes |
 | Cascoutau | Cactus vert à taches, habite dans le **désert** |
-| L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; il donne du **miel** contre des **baies** |
+| L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; il donne du **miel** contre des **baies** (il n'a pas de chapeau à récupérer) |
 
 ### Le méchant : Meurtu (« tu meurs »)
 - Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
 - Dessins : **debout** et **qui court** (faits). Il **ne s'assoit pas**.
-- **Vole des potions** (dessin : il tient une potion volée).
+- **Vole les chapeaux noirs des gentils** au début du jeu (voir « Les gentils »).
+- **Vole des potions** (dessin : il tient une potion volée) : **la nuit**, sur les **étagères** de la maison, **seulement si on n'est pas à la maison** (décidé).
 - On ne sait pas où il est et on ne le voit pas au début.
 - Il vient **la nuit** : il casse le jardin, la forêt, et laisse des **petits monstres** qui font aussi des bêtises.
 - Il **ne casse pas la maison si on y est**, seulement si on n'y est pas.
@@ -123,6 +128,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 ## 5. Le livre des potions
 
+- Au début, **des pages manquent** : les gentils les rendent quand on leur rend leur chapeau (décidé).
 - **Page 1** : la liste de toutes les potions avec leur nom, le symbole de leur catégorie et les symboles des ingrédients.
   - Si on a un ingrédient (dans le sac ou dans la maison), son symbole **s'allume en couleur**.
 - En choisissant une potion, on ouvre **sa page**, qui doit bien tout expliquer :
@@ -243,7 +249,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 | **Zone magique** | feuille argentée ; **la nuit** : mousse de lune | La mousse de lune n'apparaît que **la nuit** |
 | **Maison de l'ours** | miel | Contre des baies |
 | **Monstres battus** | œil d'araignée, poil de monstre, dent de monstre | Un des trois, **au hasard** |
-| **Gentils** | un ingrédient ou un indice | Contre de la nourriture |
+| **Gentils** | un ingrédient **qu'on ne trouve nulle part ailleurs**, ou un indice | Quand on leur **rend leur chapeau** |
 
 *Elena peut rendre les ingrédients plus « imaginaires » (ex. fraise-étoile, carotte bleue).*
 
@@ -313,7 +319,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 1. [x] **Choisir l'outil** : Godot 4.8 + version Web sur GitHub Pages (voir § 11).
 2. **Premier prototype jouable** : l'écran test avec la pastèque ou la feuille qui court, caméra au milieu, collisions (eau, maison, jardin, personnages — voir § 12), entrer dans la maison avec l'écran noir.
-3. **L'histoire et le déroulement** : le début (réveil dans le lit, livre des potions), les missions et indices des gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtu).
+3. **L'histoire et le déroulement** : l'**animation du début** (Meurtu vole les chapeaux des gentils), le réveil dans le lit, le livre des potions avec des pages manquantes, les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtu).
 4. **La carte** : plan en couleurs des zones (taille du monde), fabrication de la grande carte, placement des maisons, des gentils et des ingrédients, et la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes (clavier, manette, tablette ?).
 6. **Les potions, le sac et le livre** : ramasser, ranger dans la maison, fabriquer une potion, l'utiliser (boire ou lancer).
@@ -327,23 +333,28 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### B. Les incohérences (par ordre de priorité)
 
-1. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
-2. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
-3. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
-4. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
-5. **Battre un monstre** : n'importe quelle potion de force et n'importe quelle potion de mort, ou une paire précise ? Combien de temps après avoir bu la potion de force peut-on lancer la potion de mort (la force dure 1 min) ? Peut-on aussi taper un monstre sans potion (la potion tapou parle de « coups ») ? Et que fait une potion de mort lancée **sans** avoir bu de force (rien, ou seulement l'effet écrit, comme le nuage puant de fumor) ?
+1. **Les gentils et les chapeaux** :
+   - **Où retrouve-t-on les chapeaux** volés par Meurtu (chez lui, par terre, sur les monstres…) ?
+   - **Où se trouve chaque gentil**, et **que donne-t-il** : quel indice (quelles pages du livre) ou quel ingrédient ?
+   - Les ingrédients des gentils doivent être **introuvables ailleurs**, mais les 24 ingrédients ont déjà tous un endroit. Faut-il de **nouveaux ingrédients**, ou en enlever de la nature ?
+   - **Noï** est dessiné **avec** son chapeau noir : faut-il un dessin de Noï sans chapeau ? Et des gentils **tristes** (dessins ou juste une petite larme) ?
+   - Avant, on donnait de la **nourriture** aux gentils : c'est remplacé par le chapeau, ou on garde les deux ?
+2. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
+3. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
+4. **Battre un monstre** : n'importe quelle potion de force et n'importe quelle potion de mort, ou une paire précise ? Combien de temps après avoir bu la potion de force peut-on lancer la potion de mort (la force dure 1 min) ? Peut-on aussi taper un monstre sans potion (la potion tapou parle de « coups ») ? Et que fait une potion de mort lancée **sans** avoir bu de force (rien, ou seulement l'effet écrit, comme le nuage puant de fumor) ?
 
 ### C. Les dessins à faire (par ordre de priorité)
 
 1. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
-2. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
-3. [ ] **Écran titre**
-4. [ ] **La maison** : le **rangement des ingrédients** (rez-de-chaussée, à côté de la table), la **cheminée** et la **bibliothèque** (étage, pour décorer)
-5. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
-6. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
-7. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
-8. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
-9. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
+2. [ ] **Le chapeau noir** des gentils (un seul dessin, le même pour tous)
+3. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
+4. [ ] **Écran titre**
+5. [ ] **La maison** : le **rangement des ingrédients** (rez-de-chaussée, à côté de la table), la **cheminée** et la **bibliothèque** (étage, pour décorer)
+6. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
+7. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
+8. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
+9. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
+10. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
 
 ### D. Les dessins déjà faits
 
