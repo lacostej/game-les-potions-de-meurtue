@@ -337,7 +337,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 1. **Les gentils et les chapeaux** :
    - **Quelles pages donne chaque gentil** ? Il y a 6 gentils et 25 potions. Idée : chaque gentil donne les pages d'une catégorie (mort, vie, force, vitesse, intelligence), et le 6ᵉ… ?
-   - **Les pages du début** : quels sont les **2 monstres les plus proches** de la maison (sur la carte : sans doute **Caspied**, forêt, et **Mailliau**, zone magique) ? 
+   - **Les pages du début** : quels sont les **2 monstres les plus proches** de la maison (sur la carte : sans doute **Caspied**, forêt, et **Mailliau**, zone magique) ?
    - Combien de chapeaux sur les monstres, combien dans les coffres ? Les monstres portent-ils le chapeau sur leur dessin (l'ordinateur peut le poser sur leur tête) ?
    - **Noï** est dessiné **avec** son chapeau noir : faut-il un dessin de Noï sans chapeau ? Et des gentils **tristes** (dessins ou juste une petite larme) ?
    - Avant, on donnait de la **nourriture** aux gentils : c'est remplacé par le chapeau, ou on garde les deux ?
