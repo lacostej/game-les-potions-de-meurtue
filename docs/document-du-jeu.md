@@ -29,8 +29,10 @@
 - Le joueur **écrit le nom** de son personnage.
 
 ### Les gentils
-Ils n'ont **pas de maison** (décidé) : ils se trouvent dehors, dans le monde, et donnent des **indices** pour avancer.
+Ils n'ont **pas de maison** (décidé) : ils se trouvent dehors, dans le monde.
+Si on leur **donne de la nourriture**, ils donnent un **indice** ou un **ingrédient** (décidé).
 Exemple : « Si tu vas chez l'ours tu trouveras le miel. »
+Idée : Noï, qui ressemble à une noix, donne une noisette (proposition).
 Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 | Nom | Description |
@@ -41,7 +43,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Patata | Pomme de terre aux grands yeux |
 | Casrol | Casserole grise avec un manche et des petites pattes |
 | Cascoutau | Cactus vert à taches, habite dans le **désert** |
-| L'ours | Le seul à avoir une **maison** ; on lui demande du miel |
+| L'ours | Le seul à avoir une **maison** ; il donne du **miel** contre des **baies** |
 
 ### Le méchant : Meurtu (« tu meurs »)
 - Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
@@ -197,8 +199,27 @@ On protège la nature : **on ne fait jamais de mal aux animaux**.
 | Moustache de léopard | On la **trouve par terre**, dans le **désert** |
 | Corne de chèvre | On la **trouve par terre**, dans la **montagne** |
 | Plume d'oiseau, plume de hibou | On **donne des baies** à l'oiseau et au hibou, et ils donnent une plume |
+| Miel | On **donne des baies** à l'ours |
 | Œil d'araignée | Sur les **monstres** qu'on bat |
 | Poil de monstre, dent de monstre | Sur les **monstres** qu'on bat |
+
+### Où trouver les ingrédients (décidé)
+Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller partout.
+
+| Endroit | Ingrédients | Comment |
+|---|---|---|
+| **Jardin du joueur** | carotte, fraise | On les **plante** et on attend qu'elles poussent (la potion poussou les fait pousser tout de suite) |
+| **Maison du joueur** | lait pourri | Du lait laissé trop longtemps dans le **frigo** pourrit |
+| **Pré aux fleurs** | fleur bleue, goutte de rosée | La rosée se trouve **le matin**, sur les fleurs |
+| **Forêt** | noisette, racine tordue, ortie piquante, champignon noir | Le champignon noir pousse plutôt du côté sombre, vers la maison de Meurtu |
+| **Forêt, la nuit** | champignon lumineux | Il ne brille et ne se voit que **la nuit** |
+| **Lac et rivière** | bave d'escargot | Les escargots vivent au bord de l'eau ; on ramasse la bave qu'ils laissent |
+| **Montagne** | caillou brillant, trèfle à 4 feuilles, corne de chèvre | Trouvés par terre |
+| **Désert** | piment, moustache de léopard | Trouvés par terre |
+| **Zone magique** | feuille argentée ; **la nuit** : mousse de lune | La mousse de lune n'apparaît que **la nuit** |
+| **Maison de l'ours** | miel | Contre des baies |
+| **Monstres battus** | œil d'araignée, poil de monstre, dent de monstre | |
+| **Gentils** | un ingrédient ou un indice | Contre de la nourriture |
 
 *Elena peut rendre les ingrédients plus « imaginaires » (ex. fraise-étoile, carotte bleue).*
 
@@ -281,13 +302,13 @@ On protège la nature : **on ne fait jamais de mal aux animaux**.
 
 ### B. Les incohérences (par ordre de priorité)
 
-1. **D'où vient chaque ingrédient** : relier chaque ingrédient à une zone, un animal ou un gentil. Déjà décidé : moustache de léopard → désert, corne de chèvre → montagne, plumes → baies données à l'oiseau et au hibou ; idées : miel → ours, poisson → plage, trèfle → montagne. Il reste les autres ingrédients.
+1. **La plage** : il n'y a encore aucun ingrédient, seulement le poisson (nourriture). On y met quelque chose (le caillou brillant, un coquillage…) ?
 2. **Multijoueur et caméra au milieu** : avec plusieurs joueurs sur le même écran, la caméra ne peut pas suivre tout le monde. Choisir : écran partagé en deux, caméra entre les joueurs (qui doivent rester proches), ou un seul joueur d'abord. Et : une maison pour tous ou une chacun ?
 3. **La potion plouf** : chemin de nénuphars qui reste pour toujours là où on la lance, ou pouvoir de marcher **partout** sur l'eau ? Si c'est partout, il faut que ce soit un pouvoir ⭐ pour toujours (sinon on tomberait dans l'eau quand l'effet s'arrête).
 4. **Les monstres** : pour chacun (Caspied, Mailliau, Scorpio, Goutu, Caibu), quelle bêtise il fait, comment on le bat et ce qu'il laisse (ingrédient, points).
 5. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage, utiles pour la potion savora) : on les ajoute ou on les enlève ?
 6. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
-7. **Les gentils** : où se trouve chacun (quelle zone) et quel indice donne-t-il ?
+7. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
 8. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
 9. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
 10. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
