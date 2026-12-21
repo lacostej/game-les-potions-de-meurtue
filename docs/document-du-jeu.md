@@ -241,7 +241,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 | **Désert** | piment, moustache de léopard | Trouvés par terre |
 | **Zone magique** | feuille argentée ; **la nuit** : mousse de lune | La mousse de lune n'apparaît que **la nuit** |
 | **Maison de l'ours** | miel | Contre des baies |
-| **Monstres battus** | œil d'araignée, poil de monstre, dent de monstre | |
+| **Monstres battus** | œil d'araignée, poil de monstre, dent de monstre | Un des trois, **au hasard** |
 | **Gentils** | un ingrédient ou un indice | Contre de la nourriture |
 
 *Elena peut rendre les ingrédients plus « imaginaires » (ex. fraise-étoile, carotte bleue).*
@@ -250,7 +250,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 - **4 petits cœurs** au départ (comme Zelda).
 - On perd **un demi-cœur** en touchant un monstre.
-- **Pour tuer un monstre** (décidé) : il faut **boire une potion de force** 💪, puis **lancer une potion de mort** ☠️ sur lui. On gagne des **points**.
+- **Pour tuer un monstre** (décidé) : il faut **boire une potion de force** 💪, puis **lancer une potion de mort** ☠️ sur lui. On gagne des **points**, et le monstre laisse **au hasard** un de ces ingrédients : œil d'araignée, poil de monstre ou dent de monstre (décidé).
 - **1000 points = 1 cœur en plus**.
 - Pour regagner des cœurs perdus : **manger** (poisson, baies…), **se soigner, dormir** (ou s'asseoir, proposition).
 
@@ -325,21 +325,20 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### B. Les incohérences (par ordre de priorité)
 
-1. **Les monstres** : les bêtises, comment on les bat (force bue + mort lancée, voir § 7) et comment on répare sont décidés. Il reste : **ce que chacun laisse** quand on le bat (ingrédient, points).
-2. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage) : on les ajoute ou on les enlève ? (La potion savora ne sert plus à lire les livres de la bibliothèque.)
-3. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
-4. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
-5. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
-6. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
-7. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
-8. **Battre un monstre** : n'importe quelle potion de force et n'importe quelle potion de mort, ou une paire précise ? Combien de temps après avoir bu la potion de force peut-on lancer la potion de mort (la force dure 1 min) ? Peut-on aussi taper un monstre sans potion (la potion tapou parle de « coups ») ? Et que fait une potion de mort lancée **sans** avoir bu de force (rien, ou seulement l'effet écrit, comme le nuage puant de fumor) ?
+1. **La maison** : où range-t-on les **ingrédients** ? Le dessin montre des étagères à potions, pas de tiroirs à ingrédients. Et la **cheminée** et la **bibliothèque** (prévues à l'étage) : on les ajoute ou on les enlève ? (La potion savora ne sert plus à lire les livres de la bibliothèque.)
+2. **Meurtu vole des potions** : quand et comment ? Proposition : la nuit, sur les étagères, seulement si on n'est pas à la maison.
+3. **Les gentils** : où se trouve chacun (quelle zone), quelle nourriture il aime, et quel indice ou ingrédient il donne ?
+4. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
+5. **Le rythme jour/nuit** : combien de temps dure une journée (dans Stardew Valley, environ 15 minutes) ?
+6. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
+7. **Battre un monstre** : n'importe quelle potion de force et n'importe quelle potion de mort, ou une paire précise ? Combien de temps après avoir bu la potion de force peut-on lancer la potion de mort (la force dure 1 min) ? Peut-on aussi taper un monstre sans potion (la potion tapou parle de « coups ») ? Et que fait une potion de mort lancée **sans** avoir bu de force (rien, ou seulement l'effet écrit, comme le nuage puant de fumor) ?
 
 ### C. Les dessins à faire (par ordre de priorité)
 
 1. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
 2. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
 3. [ ] **Écran titre**
-4. [ ] Selon l'incohérence n° 2 : **cheminée**, **bibliothèque**, rangement des ingrédients
+4. [ ] Selon l'incohérence n° 1 : **cheminée**, **bibliothèque**, rangement des ingrédients
 5. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
 6. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
 7. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
