@@ -100,7 +100,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - La **grande table à rayures orange et jaunes** (avec un pied jaune rond), sur laquelle on pose ses affaires ; au début, le **livre des potions** est dessus.
 - **Deux longues étagères** en bas, avec les **potions** dessus.
 - L'accès à l'**escalier** vers l'étage.
-- **À côté de la table** : le **coffre à ingrédients**, où on range les ingrédients (décidé ; Elena l'a dessiné, photo à venir).
+- **À côté de la table** : le **coffre à ingrédients**, où on range les ingrédients (décidé). C'est le **poké-coffre** d'Elena (rouge et blanc, avec un bouton jaune). Le même dessin sert peut-être aussi pour les **coffres du monde** où sont cachés des chapeaux (à confirmer).
 
 **Étage** (dessiné par Elena)
 - Une **lampe** au plafond.
@@ -363,18 +363,15 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### C. Les dessins à faire (par ordre de priorité)
 
-1. [ ] **Les objets utiles au jeu** : gros rocher rond (forcho), ronces ou mur (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
-2. [ ] **Le chapeau noir** des gentils (un seul dessin, le même pour tous) et **un coffre**
-3. [ ] **Les animaux** à qui on donne des baies : l'**oiseau** et le **hibou** (et peut-être les **escargots** du lac)
-4. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœurs, symboles « boire » et « lancer », symboles des 4 sortes d'effets
-5. [ ] **Écran titre**
-6. [ ] **La maison** : la **cheminée** et la **bibliothèque** (étage, pour décorer)
-7. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
-8. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
-9. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
-10. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
-11. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
-12. [ ] *(Plus tard)* **La maison de Meurtu** en grand (pour la fin du jeu ; pour l'instant elle n'est que sur la carte)
+1. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœur et demi-cœur, symboles « boire » et « lancer », symboles des 4 sortes d'effets, une **fiole vide** (milieu de l'écran de la table)
+2. [ ] **La maison** : la **cheminée** et la **bibliothèque** (étage, pour décorer)
+3. [ ] *(À décider)* Un **fond** pour l'écran titre, ou le titre seul suffit
+4. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
+5. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
+6. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
+7. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
+8. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
+9. [ ] *(Plus tard)* **La maison de Meurtu** en grand (pour la fin du jeu ; pour l'instant elle n'est que sur la carte)
 
 ### D. Les dessins déjà faits
 
@@ -382,10 +379,14 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - [x] Meurtu debout et qui court
 - [x] Joueur : la pastèque et la feuille (assis, debout, qui court)
 - [x] Monstres : Caspied (assis, debout, qui court) ; Mailliau, Scorpio, Goutu, Caibu (debout, qui court)
-- [x] Maison du joueur : extérieur, rez-de-chaussée, étage ; le coffre à ingrédients (photo à venir)
+- [x] Maison du joueur : extérieur, rez-de-chaussée, étage ; le **poké-coffre** (coffre à ingrédients)
 - [x] La grotte de l'ours et l'ours en couleur
 - [x] Carte du monde
 - [x] Les 6 zones du sol (herbe, eau, terre, montagne, magie, désert)
 - [x] Les 5 flacons de potions (mort, vie, force, vitesse, intelligence)
 - [x] **Les symboles des 24 ingrédients** : fleur bleue, trèfle à 4 feuilles, caillou (= caillou brillant), œil d'araignée, lait pourri, corne de chèvre, poil de monstre, miel, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, moustache de léopard, champignon lumineux, plume d'oiseau
 - [x] Décor et nourriture : arbre, arbuste à baies, poisson mort (au feutre)
+- [x] **Les objets du jeu** : gros rocher (forcho), mur de briques (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
+- [x] **Le chapeau noir** des gentils (haut-de-forme avec un ruban rouge)
+- [x] **Les animaux** : l'oiseau et le hibou (posés et qui volent), l'escargot
+- [x] **Le titre** « Les potions de Meur-tue », avec une potion, une étoile et deux petits personnages (une bête verte à taches et une tranche de pastèque)
