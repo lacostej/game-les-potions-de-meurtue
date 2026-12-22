@@ -370,7 +370,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### C. Les dessins à faire (par ordre de priorité)
 
-1. [ ] **L'interface** : livre des potions (pages intérieures : page liste et page potion ; la **page de garde** est faite), sac, cœur et demi-cœur, symboles « boire » et « lancer », symboles des 4 sortes d'effets, une **fiole vide** (milieu de l'écran de la table)
+1. [ ] **L'interface** : symboles « boire » et « lancer », symboles des 4 sortes d'effets (le livre, le sac, les cœurs et la fiole vide sont faits)
 2. [ ] *(À décider)* Un **fond** pour l'écran titre, ou le titre seul suffit
 3. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
 4. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
@@ -394,6 +394,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - [x] Décor et nourriture : arbre, arbuste à baies, poisson mort (au feutre)
 - [x] **Les lettres d'Elena** : majuscules, minuscules (le **w** est le W majuscule en petit, décidé), chiffres, accents (´ ` ^, et le tréma fait avec deux points), signes (! ? : . , ' - + × ÷ %) et la **palette** de 12 couleurs. On peut écrire n'importe quel texte avec, dans n'importe quelle couleur de la palette (les lettres avec accent sont composées : lettre + accent).
 - [x] **La page de garde** du livre des potions (cadre à spirales et flacon de mort jaune)
+- [x] **Le livre ouvert** (deux pages blanches), **le sac**, **la fiole vide** (bouchon rayé), **les cœurs** : plein, demi (à moitié vide) et vide (juste le contour)
 - [x] **Les objets du jeu** : gros rocher (forcho), mur de briques (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
 - [x] **Le chapeau noir** des gentils (haut-de-forme avec un ruban rouge)
 - [x] **Les animaux** : l'oiseau et le hibou (posés et qui volent), l'escargot
