@@ -65,5 +65,16 @@ func _tester() -> void:
 	verifier(Input.is_action_pressed("boire"), "bouton X : « boire »")
 	t._toucher(3, t._positions["X"], false)
 	verifier(not Input.is_action_pressed("boire"), "on lâche X")
+	# Sur un écran plus large (téléphone) ou plus haut (tablette), les commandes restent dans les coins.
+	for taille in [Vector2i(2400, 1080), Vector2i(1920, 1440)]:
+		root.content_scale_size = Vector2i(1920, 1080)
+		root.size = taille
+		await process_frame
+		await process_frame
+		var vue: Vector2 = t.get_viewport().get_visible_rect().size
+		var a: Vector2 = t._positions["A"]
+		var bas_droite: bool = vue.x - a.x < 250.0 and vue.y - t._positions["B"].y < 250.0
+		var bas_gauche: bool = t.centre_joystick.x < 300.0 and vue.y - t.centre_joystick.y < 300.0
+		verifier(bas_droite and bas_gauche, "écran %s : joystick en bas à gauche, boutons en bas à droite" % [vue])
 	print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 	quit(1 if echecs > 0 else 0)

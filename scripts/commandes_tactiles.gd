@@ -11,6 +11,7 @@ const RAYON_JOYSTICK := 120.0
 const RAYON_BOULE := 52.0
 const RAYON_BOUTON := 62.0
 const ZONE_MORTE := 0.2
+const MARGE := 50.0                ## distance aux bords de l'écran
 const BOUTONS := {"A": "agir", "B": "retour", "X": "boire", "Y": "lancer"}
 const COULEURS := {"A": "vert", "B": "rouge", "X": "bleu", "Y": "jaune"}
 
@@ -20,6 +21,8 @@ var _doigt_joystick := -2          ## quel doigt tient le joystick (-1 = la sour
 var _doigts_boutons := {}          ## doigt -> action
 var _dessin: Control
 var _positions := {}               ## "A" -> centre à l'écran
+var _lettres := {}                 ## "A" -> le texte de la lettre
+var _taille_ecran := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -30,21 +33,36 @@ func _ready() -> void:
 	_dessin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_dessin.draw.connect(_dessiner)
 	add_child(_dessin)
-	var b := Vector2(1700, 860)    # le centre du losange
-	_positions = {"A": b + Vector2(110, 0), "B": b + Vector2(0, 110),
-		"X": b + Vector2(0, -110), "Y": b + Vector2(-110, 0)}
-	for nom in _positions:
+	for nom in BOUTONS:
 		var t = preload("res://scripts/texte_elena.gd").new()
 		t.couleurs = PackedStringArray([COULEURS[nom]])
 		t.taille = 60.0
 		t.contour = 5.0
 		t.texte = nom
-		t.position = _positions[nom] - t.size / 2.0 + Vector2(0, 8)
 		add_child(t)
+		_lettres[nom] = t
+	_placer()
 	visibility_changed.connect(_tout_relacher)
 
 
+## Le joystick en bas à gauche et le losange en bas à droite, collés aux coins
+## de l'écran, quelle que soit sa forme (téléphone très large, tablette plus carrée…).
+func _placer() -> void:
+	var vue := get_viewport().get_visible_rect().size
+	_taille_ecran = vue
+	centre_joystick = Vector2(MARGE + RAYON_JOYSTICK * 1.25, vue.y - MARGE - RAYON_JOYSTICK * 1.25)
+	var b := Vector2(vue.x - MARGE - 110.0 - RAYON_BOUTON, vue.y - MARGE - 110.0 - RAYON_BOUTON)
+	_positions = {"A": b + Vector2(110, 0), "B": b + Vector2(0, 110),
+		"X": b + Vector2(0, -110), "Y": b + Vector2(-110, 0)}
+	for nom in _lettres:
+		_lettres[nom].position = _positions[nom] - _lettres[nom].size / 2.0 + Vector2(0, 8)
+	if _dessin:
+		_dessin.queue_redraw()
+
+
 func _process(_delta: float) -> void:
+	if get_viewport().get_visible_rect().size != _taille_ecran:
+		_placer()
 	# Pendant la pause ou à la table, on cache les commandes (ces écrans ont leurs propres boutons).
 	var cache := get_tree().paused
 	for enfant in get_children():
