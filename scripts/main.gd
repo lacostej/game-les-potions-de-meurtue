@@ -9,6 +9,7 @@ const EcranPause := preload("res://scripts/ecran_pause.gd")
 const CommandesTactiles := preload("res://scripts/commandes_tactiles.gd")
 const TexteElena := preload("res://scripts/texte_elena.gd")
 const IngredientsMonde := preload("res://scripts/ingredients_monde.gd")
+const Potions := preload("res://scripts/potions.gd")
 ## Le poké-coffre du rez-de-chaussée, à côté de la table (ses pieds, dans le dessin de la pièce).
 const COFFRE := Vector2(1490, 1090)
 ## La table du rez-de-chaussée, dans le dessin de la pièce : un clic dessus ouvre l'écran de la table.
@@ -32,6 +33,7 @@ var aide: Label
 var bandeau: Label          # l'état de la partie, en mode test
 var nuit: CanvasModulate    # assombrit le monde le soir
 var ingredients_monde       # les ingrédients à ramasser (scripts/ingredients_monde.gd)
+var potions                 # boire et lancer les potions (scripts/potions.gd)
 var _sac_nombre             # le nombre affiché à côté du sac
 var _en_transition := false
 var _dans_maison := false
@@ -65,6 +67,8 @@ func _ready() -> void:
 	if donnees.has("ingredients"):
 		ingredients_monde = IngredientsMonde.new(self)
 		add_child(ingredients_monde)
+	potions = Potions.new(self)
+	add_child(potions)
 	_creer_carte()
 
 
@@ -134,6 +138,8 @@ func _creer_commandes() -> void:
 		"lancer": [[KEY_C], JOY_BUTTON_Y],
 		"pause": [[KEY_P, KEY_ESCAPE], JOY_BUTTON_START],
 		"plein_ecran": [[KEY_F11], -1],
+		"potion_precedente": [[], JOY_BUTTON_LEFT_SHOULDER],
+		"potion_suivante": [[], JOY_BUTTON_RIGHT_SHOULDER],
 	}
 	for action in boutons:
 		if InputMap.has_action(action):
@@ -209,7 +215,11 @@ func _creer_monde() -> void:
 		var l: Array = donnees["lieux"][nom]
 		_places.append(Vector2(l[0], l[1]))
 	for o in donnees["objets"]:
-		tri.add_child(_creer_objet(o))
+		var obj := _creer_objet(o)
+		if cle_objet(obj) in Partie.obstacles_casses:
+			obj.free()     # cassé par kasso
+			continue
+		tri.add_child(obj)
 		_places.append(Vector2(o["x"], o["y"]))
 	_remplir()
 
@@ -352,6 +362,13 @@ func _loin_des_objets(p: Vector2, ecart: float) -> bool:
 		if p.distance_squared_to(q) < ecart * ecart:
 			return false
 	return true
+
+
+## Le nom unique d'un objet du monde (pour se souvenir de ceux que kasso a cassés).
+func cle_objet(o: Node2D) -> String:
+	var s := o.get_node_or_null("Sprite") as Sprite2D
+	var nom: String = s.texture.resource_path.get_file().get_basename() if s and s.texture else String(o.name)
+	return "%s@%d,%d" % [nom, roundi(o.position.x), roundi(o.position.y)]
 
 
 func _creer_objet(o: Dictionary) -> Node2D:
@@ -587,22 +604,20 @@ func _creer_fondu() -> void:
 	_montrer_sac()
 
 	# Les boutons pause et plein écran, en haut à droite (sous l'horloge).
-	var boutons := HBoxContainer.new()
-	boutons.name = "BoutonsHaut"
-	boutons.add_theme_constant_override("separation", 30)
-	boutons.position = Vector2(get_viewport_rect().size.x - 420, 100)
-	hud.add_child(boutons)
+	var x_bouton: float = get_viewport_rect().size.x - 420.0
 	for b in [["Pause", mettre_en_pause], ["Plein écran", basculer_plein_ecran]]:
 		var t = TexteElena.new()
 		t.couleurs = PackedStringArray(["jaune"])
 		t.taille = 30.0
 		t.contour = 3.0
 		t.texte = b[0]
+		t.position = Vector2(x_bouton, 100)
+		x_bouton += t.size.x + 30.0
 		t.mouse_filter = Control.MOUSE_FILTER_STOP
 		t.gui_input.connect(func(ev: InputEvent) -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 				b[1].call())
-		boutons.add_child(t)
+		hud.add_child(t)
 
 	# Le joystick et les boutons X Y A B, sur tablette et téléphone.
 	var tactile := CommandesTactiles.new()

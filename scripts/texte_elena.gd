@@ -197,8 +197,9 @@ func _refaire() -> void:
 			k += 1
 			_poser_lettre(m, x, ligne_ecriture, s * _echelle_lettre(m[2]), nom_couleur)
 			x += _avance(c, s)
-	custom_minimum_size = Vector2(largeur_totale, nombre_de_lignes * hauteur_ligne)
-	size = custom_minimum_size
+	# Pas de custom_minimum_size : Godot ne le met à jour qu'à l'image suivante,
+	# et la taille ne pourrait plus rétrécir quand le texte change.
+	size = Vector2(largeur_totale, nombre_de_lignes * hauteur_ligne)
 
 
 func _poser_lettre(m: Array, x: float, ligne_ecriture: float, s: float, nom_couleur: String) -> void:

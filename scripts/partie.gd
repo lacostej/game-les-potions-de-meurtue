@@ -28,6 +28,10 @@ var heure: float = 0.0            ## secondes depuis le début du jour (0 = mati
 var vitesse_temps: float = 1.0    ## le mode test peut accélérer le temps
 var temps: float = 0.0            ## secondes de jeu depuis le début de la partie (ne revient jamais à 0)
 var ramasses: Dictionary = {}     ## ingrédient ramassé dans le monde -> temps où il repousse
+var potion_choisie := ""          ## la potion qu'on va boire (X) ou lancer (Y)
+var effets: Dictionary = {}       ## potion en cours d'effet -> temps de fin
+var pouvoirs: Array[String] = []  ## les effets « pour toujours » (costo, bavardo)
+var obstacles_casses: Array[String] = []   ## murs et rochers cassés par kasso
 
 
 func _ready() -> void:
@@ -65,6 +69,10 @@ func nouvelle_partie() -> void:
 	vitesse_temps = 1.0
 	temps = 0.0
 	ramasses.clear()
+	potion_choisie = ""
+	effets.clear()
+	pouvoirs.clear()
+	obstacles_casses.clear()
 	change.emit()
 
 
@@ -119,6 +127,50 @@ func vider_sac_dans_coffre() -> int:
 	return n
 
 
+## Une potion fait-elle encore effet ?
+func a_effet(nom: String) -> bool:
+	return effets.has(nom) and temps < effets[nom]
+
+
+## Combien de secondes dure l'effet d'une potion (« 1 min », « 30 s », « jusqu'au matin »).
+func duree_en_secondes(nom: String) -> float:
+	var d: String = recettes[nom]["duree"]
+	if d.ends_with("min"):
+		return float(d.to_int()) * 60.0
+	if d.ends_with("s"):
+		return float(d.to_int())
+	if d != "":
+		# « jusqu'au matin », « une nuit » : jusqu'au prochain matin
+		return DUREE_JOUR + DUREE_NUIT - heure
+	return 0.0
+
+
+## Prend une fiole de la potion ; renvoie false s'il n'y en a plus.
+func prendre_potion(nom: String) -> bool:
+	if potions.get(nom, 0) < 1:
+		return false
+	potions[nom] -= 1
+	if potions[nom] == 0:
+		potions.erase(nom)
+		if potion_choisie == nom:
+			potion_choisie = potions.keys()[0] if potions.size() > 0 else ""
+	change.emit()
+	return true
+
+
+func ajouter_potion(nom: String, nombre := 1) -> void:
+	potions[nom] = potions.get(nom, 0) + nombre
+	if potion_choisie == "":
+		potion_choisie = nom
+	change.emit()
+
+
+func choisir_potion(nom: String) -> void:
+	if potions.get(nom, 0) > 0:
+		potion_choisie = nom
+		change.emit()
+
+
 ## Les ingrédients disponibles (sac + coffre), comme à la table.
 func combien(id: String) -> int:
 	return sac.get(id, 0) + coffre.get(id, 0)
@@ -142,13 +194,12 @@ func fabriquer(nom: String) -> bool:
 		dans[id] -= 1
 		if dans[id] == 0:
 			dans.erase(id)
-	potions[nom] = potions.get(nom, 0) + 1
-	change.emit()
+	ajouter_potion(nom)
 	return true
 
 
 func perdre_coeur(combien_de_coeurs := 0.5) -> void:
-	if Godmode.actif and Godmode.invincible:
+	if (Godmode.actif and Godmode.invincible) or a_effet("bouclo"):
 		return
 	coeurs = maxf(coeurs - combien_de_coeurs, 0.0)
 	change.emit()

@@ -44,6 +44,10 @@ func _initialize() -> void:
 	t.largeur_max = 0.0
 	t.texte = "ab\ncd"
 	verifier(t.nombre_de_lignes == 2, "\\n fait une nouvelle ligne")
+	t.texte = "un texte assez long pour être large"
+	var large: float = t.size.x
+	t.texte = "court"
+	verifier(t.size.x < large / 2.0, "la taille rétrécit quand le texte devient plus court")
 	t.couleurs = PackedStringArray(["rose", "bleu"])
 	t.texte = "ab"
 	var m0: ShaderMaterial = t.get_child(0).material

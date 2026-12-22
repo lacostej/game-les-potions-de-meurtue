@@ -1,0 +1,286 @@
+extends Node
+## Utiliser les potions (document du jeu § 6) :
+## - la rangée de potions en bas de l'écran : on choisit la potion (clic, doigt,
+##   touches 1 à 9, ou LB / RB à la manette) ;
+## - X la boit, Y la lance (chaque potion se boit ou se lance, comme dans le livre) ;
+## - les effets : tout de suite, pendant un moment (avec le temps qui reste affiché),
+##   ou pour toujours. Les cœurs s'affichent en haut à gauche.
+
+const TexteElena := preload("res://scripts/texte_elena.gd")
+const COULEUR_CATEGORIE := {"mort": "orange", "vie": "bleu_nuit", "force": "violet",
+	"vitesse": "bleu", "intelligence": "rose"}
+const PORTEE_LANCER := 420.0        ## jusqu'où on lance une potion (pixels)
+const RAYON_EFFET := 260.0          ## la taille de la tache quand elle se casse
+const CASE := 104.0                 ## une case de la rangée de potions
+
+var main
+var lumiere: PointLight2D           ## lumio : une lumière autour du joueur
+var _rangee: HBoxContainer
+var _coeurs: HBoxContainer
+var _effets_texte
+var _message
+var _message_fin := 0.0
+
+
+func _init(le_main) -> void:
+	main = le_main
+	name = "Potions"
+
+
+func _ready() -> void:
+	var hud: CanvasLayer = main.get_node("Affichage")
+	_coeurs = HBoxContainer.new()
+	_coeurs.position = Vector2(20, 186)
+	_coeurs.add_theme_constant_override("separation", 4)
+	hud.add_child(_coeurs)
+	_rangee = HBoxContainer.new()
+	_rangee.name = "RangeePotions"
+	_rangee.add_theme_constant_override("separation", 10)
+	hud.add_child(_rangee)
+	_effets_texte = _texte("", ["jaune"], 30.0, 3.0)
+	hud.add_child(_effets_texte)
+	_message = _texte("", ["jaune"], 40.0, 4.0)
+	_message.centre = true
+	_message.largeur_max = 1200.0
+	hud.add_child(_message)
+
+	lumiere = PointLight2D.new()
+	lumiere.name = "Lumio"
+	var g := GradientTexture2D.new()
+	g.fill = GradientTexture2D.FILL_RADIAL
+	g.fill_from = Vector2(0.5, 0.5)
+	g.fill_to = Vector2(1.0, 0.5)
+	g.width = 256
+	g.height = 256
+	g.gradient = Gradient.new()
+	g.gradient.set_color(0, Color(1, 0.95, 0.75, 1))
+	g.gradient.set_color(1, Color(1, 0.95, 0.75, 0))
+	lumiere.texture = g
+	lumiere.texture_scale = 5.0
+	lumiere.energy = 1.2
+	lumiere.enabled = false
+	main.joueur.add_child(lumiere)
+
+	Partie.change.connect(_rafraichir)
+	_rafraichir()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("boire"):
+		utiliser("boire")
+	elif event.is_action_pressed("lancer"):
+		utiliser("lancer")
+	elif event.is_action_pressed("potion_suivante"):
+		_changer_de_potion(1)
+	elif event.is_action_pressed("potion_precedente"):
+		_changer_de_potion(-1)
+	elif event is InputEventKey and event.pressed and not event.echo \
+			and event.physical_keycode >= KEY_1 and event.physical_keycode <= KEY_9:
+		var noms := _noms()
+		var i: int = event.physical_keycode - KEY_1
+		if i < noms.size():
+			Partie.choisir_potion(noms[i])
+
+
+func _process(_delta: float) -> void:
+	# Les effets qui durent.
+	main.joueur.vitesse_bonus = 2.0 if Partie.a_effet("zoum") else 1.0
+	lumiere.enabled = Partie.a_effet("lumio")
+	var brille := Partie.a_effet("malinou")
+	if main.ingredients_monde:
+		for p in main.ingredients_monde.pieces:
+			p["noeud"].modulate = Color(1.6, 1.6, 1.1) if brille and fmod(Partie.temps, 0.8) < 0.4 else Color.WHITE
+	var t := ""
+	for nom in Partie.effets:
+		if Partie.a_effet(nom):
+			var reste := int(Partie.effets[nom] - Partie.temps)
+			t += "%s %d:%02d   " % [nom, reste / 60, reste % 60]
+	_effets_texte.texte = t.strip_edges()
+	_effets_texte.position = Vector2((1920 - _effets_texte.size.x) / 2.0, 860)
+	if _message.texte != "" and Partie.temps > _message_fin and not get_tree().paused:
+		_message.texte = ""
+	_rangee.position = Vector2((1920 - _rangee.size.x) / 2.0, 920)
+
+
+# ---------------------------------------------------------------- boire, lancer
+
+## X (boire) ou Y (lancer) : utilise la potion choisie. Renvoie le message affiché.
+func utiliser(geste: String) -> String:
+	var nom := Partie.potion_choisie
+	if nom == "" or Partie.potions.get(nom, 0) < 1:
+		return dire("Tu n'as pas de potion. Fabrique-en à la table !")
+	var r: Dictionary = Partie.recettes[nom]
+	if r["usage"] != geste:
+		return dire("%s se %s : bouton %s !" % [nom, "boit" if r["usage"] == "boire" else "lance",
+			"X" if r["usage"] == "boire" else "Y"])
+	Partie.prendre_potion(nom)
+	if geste == "boire":
+		return dire(_boire(nom))
+	_lancer(nom)
+	return dire("")
+
+
+func _boire(nom: String) -> String:
+	match nom:
+		"viau":
+			Partie.coeurs = minf(Partie.coeurs + 2.0, Partie.coeurs_max)
+			Partie.change.emit()
+			return "+2 cœurs !"
+		"douçou":
+			Partie.coeurs = Partie.coeurs_max
+			Partie.change.emit()
+			return "Tous tes cœurs !"
+		"tictac":
+			main.aller_a(Vector2(main.donnees["depart"][0], main.donnees["depart"][1]))
+			return "Hop, à la maison !"
+		"costo", "bavardo":
+			if nom not in Partie.pouvoirs:
+				Partie.pouvoirs.append(nom)
+			return {"costo": "Ton sac est plus grand pour toujours !",
+				"bavardo": "Tu comprends les animaux pour toujours !"}[nom]
+	# Les potions qui durent un moment : zoum, lumio, tapou, forcho, bouclo, malinou, pista.
+	Partie.effets[nom] = Partie.temps + Partie.duree_en_secondes(nom)
+	Partie.change.emit()
+	return Partie.recettes[nom]["texte"] + " !"
+
+
+## Lancer : la fiole vole devant le joueur, puis se casse et fait son effet.
+func _lancer(nom: String) -> void:
+	var r: Dictionary = Partie.recettes[nom]
+	var depart: Vector2 = main.joueur.global_position + Vector2(0, -60)
+	var arrivee: Vector2 = main.joueur.global_position + main.joueur.regard * PORTEE_LANCER
+	var fiole := Sprite2D.new()
+	fiole.texture = load("res://assets/objets/potions/%s.png" % r["categorie"])
+	fiole.scale = Vector2.ONE * (70.0 / fiole.texture.get_height())
+	fiole.z_index = 40
+	fiole.global_position = depart
+	main.monde.add_child(fiole)
+	var tw := fiole.create_tween()
+	tw.tween_method(func(t: float) -> void:
+		fiole.global_position = depart.lerp(arrivee, t) + Vector2(0, -sin(t * PI) * 140.0)
+		fiole.rotation = t * TAU * 1.5, 0.0, 1.0, 0.55)
+	tw.tween_callback(func() -> void:
+		fiole.queue_free()
+		_tache(arrivee, COULEUR_CATEGORIE[r["categorie"]])
+		dire(_effet_lance(nom, arrivee)))
+
+
+func _effet_lance(nom: String, ou: Vector2) -> String:
+	match nom:
+		"kasso":
+			var casses := 0
+			for o in main.tri.get_children():
+				var s := o.get_node_or_null("Sprite") as Sprite2D
+				if s and s.texture and "/obstacles/" in s.texture.resource_path \
+						and o.global_position.distance_to(ou) < RAYON_EFFET:
+					Partie.obstacles_casses.append(main.cle_objet(o))
+					o.queue_free()
+					casses += 1
+			return "Crac ! Le chemin est libre." if casses > 0 else "Kasso casse les murs et les rochers : vise-les !"
+		"gardou":
+			Partie.effets[nom] = Partie.temps + Partie.duree_en_secondes(nom)
+			Partie.change.emit()
+			return "Meurtue ne pourra pas casser le jardin cette nuit."
+	# Les autres agiront sur les monstres et la nature quand ils seront dans le jeu.
+	return "Splash !"
+
+
+## La tache de la potion qui se casse : un rond de sa couleur qui grandit et s'efface.
+func _tache(ou: Vector2, nom_couleur: String) -> void:
+	var rgb: Array = TexteElena.donnees()["palette"][nom_couleur]
+	var rond := Polygon2D.new()
+	var pts := PackedVector2Array()
+	for k in 32:
+		pts.append(Vector2.from_angle(TAU * k / 32) * Vector2(1.0, 0.55))
+	rond.polygon = pts
+	rond.color = Color8(rgb[0], rgb[1], rgb[2], 170)
+	rond.global_position = ou
+	rond.scale = Vector2.ONE * 20.0
+	main.monde.add_child(rond)
+	var tw := rond.create_tween()
+	tw.tween_property(rond, "scale", Vector2.ONE * RAYON_EFFET, 0.35)
+	tw.tween_property(rond, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(rond.queue_free)
+
+
+func dire(t: String) -> String:
+	_message.texte = t
+	_message.position = Vector2((1920 - _message.size.x) / 2.0, 780)
+	_message_fin = Partie.temps + 3.0
+	return t
+
+
+# ---------------------------------------------------------------- affichage
+
+func _noms() -> Array:
+	var noms: Array = Partie.potions.keys()
+	noms.sort()
+	return noms
+
+
+func _changer_de_potion(sens: int) -> void:
+	var noms := _noms()
+	if noms.is_empty():
+		return
+	var i := noms.find(Partie.potion_choisie)
+	Partie.choisir_potion(noms[(i + sens + noms.size()) % noms.size()])
+
+
+func _rafraichir() -> void:
+	# Les cœurs : pleins, à moitié, vides.
+	for c in _coeurs.get_children():
+		c.queue_free()
+	for i in int(ceil(Partie.coeurs_max)):
+		var reste := Partie.coeurs - i
+		var quoi := "plein" if reste >= 1.0 else ("demi" if reste >= 0.5 else "vide")
+		var c := TextureRect.new()
+		c.texture = load("res://assets/interface/coeur_%s.png" % quoi)
+		c.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		c.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		c.custom_minimum_size = Vector2(48, 40)
+		_coeurs.add_child(c)
+	# La rangée de potions.
+	for c in _rangee.get_children():
+		_rangee.remove_child(c)
+		c.queue_free()
+	for nom in _noms():
+		var r: Dictionary = Partie.recettes[nom]
+		var case := Panel.new()
+		case.custom_minimum_size = Vector2(CASE, CASE + 26)
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color(1, 1, 1, 0.92) if nom == Partie.potion_choisie else Color(1, 1, 1, 0.7)
+		style.border_color = Color(1.0, 0.85, 0.1)
+		style.set_border_width_all(5 if nom == Partie.potion_choisie else 0)
+		style.set_corner_radius_all(14)
+		case.add_theme_stylebox_override("panel", style)
+		var f := TextureRect.new()
+		f.texture = load("res://assets/objets/potions/%s.png" % r["categorie"])
+		f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		f.position = Vector2(8, 6)
+		f.size = Vector2(CASE - 16, 62)
+		f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		case.add_child(f)
+		var n = _texte("×%d" % Partie.potions[nom], ["noir"], 22.0)
+		n.position = Vector2(CASE - n.size.x - 6, 46)
+		case.add_child(n)
+		var t = _texte(nom, [COULEUR_CATEGORIE[r["categorie"]]], 22.0)
+		if t.size.x > CASE - 8:
+			t.taille = 22.0 * (CASE - 8) / t.size.x
+		t.position = Vector2((CASE - t.size.x) / 2.0, 80)
+		case.add_child(t)
+		case.mouse_filter = Control.MOUSE_FILTER_STOP
+		case.gui_input.connect(func(ev: InputEvent) -> void:
+			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+				Partie.choisir_potion(nom))
+		_rangee.add_child(case)
+	_rangee.size = Vector2.ZERO
+
+
+func _texte(t: String, couleurs: Array, taille: float, contour := 0.0):
+	var n = TexteElena.new()
+	n.couleurs = PackedStringArray(couleurs)
+	n.taille = taille
+	n.contour = contour
+	n.texte = t
+	return n
