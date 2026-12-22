@@ -217,6 +217,12 @@ func plein_ecran() -> void:
 		get_tree().current_scene.basculer_plein_ecran()
 
 
+func tout_repousse() -> void:
+	var im = get_tree().current_scene.get("ingredients_monde")
+	if im:
+		im.tout_faire_repousser()
+
+
 func donner_tapou() -> void:
 	for id in Partie.recettes["tapou"]["ingredients"]:
 		Partie.ajouter_ingredient(id, 2)
@@ -320,7 +326,7 @@ func _creer_menu() -> void:
 		["Aller", [["Dans la maison", aller_dans_la_maison], ["Dehors", aller_dehors], ["Carte (M)", basculer_carte]]],
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
-		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou]]],
+		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],
 		["Commandes", [["Joystick et boutons X Y A B", basculer_tactile], ["Pause", mettre_pause], ["Plein écran", plein_ecran]]],
 		["Lettres", [["Essai des lettres d'Elena", basculer_essai_lettres]]],
 	]:

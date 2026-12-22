@@ -122,7 +122,9 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 ## 4. Le sac et les ingrédients
 
 - **Les plantes repoussent** (décidé) : dans la forêt, le jardin, le pré… quand on ramasse une plante, elle repousse après un moment.
-- Le personnage a un **sac** pour transporter beaucoup de choses : objets, ingrédients, potions.
+- Le personnage a un **sac** pour transporter beaucoup de choses : objets, ingrédients, potions. Le sac et ce qu'il contient s'affichent en haut à gauche.
+- **Ramasser** (fait) : les ingrédients sont posés par terre dans leur zone (voir « Où trouver les ingrédients »). Tout près, un **A** apparaît au-dessus ; le bouton **A** met l'ingrédient dans le sac (« +1 »). Il **repousse après un moment** (90 s pour l'instant). Le champignon lumineux et la mousse de lune n'apparaissent que **la nuit**, la goutte de rosée seulement **le matin** (les 3 premières minutes du jour).
+- **Le coffre** (fait) : le poké-coffre est à côté de la table ; le bouton **A** devant lui y vide tout le sac. À la table, on utilise les ingrédients du coffre et du sac.
 - Chaque ingrédient a un **symbole**, le même partout : dans la nature, dans le sac et dans le livre.
 - Le monde contient les animaux, plantes, etc. nécessaires aux potions.
 
@@ -333,7 +335,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **M** ouvre la **carte** : tout le monde sur un écran, avec le nom des lieux et un rond rouge pour le joueur. **Un clic** emmène le joueur à cet endroit.
 - **Essai des lettres d'Elena** : une page qui montre des textes écrits avec ses lettres.
 - **Commandes** : afficher le joystick et les boutons X Y A B sur PC, pause, plein écran.
-- **Table** : ouvrir l'écran de la table, et donner les ingrédients de tapou. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
+- **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
@@ -349,7 +351,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 3. **L'histoire et le déroulement** : l'**animation du début** (Meurtue vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtue).
 4. **La carte** : premier essai fait (6 × 8 écrans, zones, chemin, rivière, maisons, gentils, monstres, animaux ; voir § 9) — **à tester avec Elena**. Reste : les ingrédients à ramasser, les bords entre les zones, la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes : clavier, manette, et sur tablette ou téléphone un **joystick visible** à l'écran et les boutons **X, Y, A, B** (décidé). Les boutons : **A** agir (ramasser, parler, entrer, s'asseoir), **B** retour (fermer, se relever), **X** boire, **Y** lancer (décidé). On **ramasse avec A** (décidé). Au clavier : Espace ou E, Échap, X, C ; pause P ou Échap ; plein écran F11 (fait).
-6. **Les potions, le sac et le livre** : l'écran de la table est fait (voir § 5) ; reste : ramasser, ranger dans le coffre, utiliser une potion (boire ou lancer).
+6. **Les potions, le sac et le livre** : l'écran de la table, ramasser et ranger dans le coffre sont faits (voir § 4 et § 5) ; reste : utiliser une potion (boire ou lancer), le lait pourri du frigo (quand l'étage sera jouable), le miel de l'ours et les plumes (contre des baies), les ingrédients des monstres.
 7. **Les combats et les monstres** : comment on tape, comment les monstres bougent, points et cœurs.
 8. **Le jour, la nuit et Meurtue** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtue casse, monstres de la nuit, réparation.
 9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.

@@ -582,5 +582,124 @@
    "y": 4497,
    "type": "decor"
   }
+ ],
+ "ingredients_info": "Ingrédients à ramasser (bouton A), d'après le document du jeu (§ 6, « Où trouver les ingrédients »). zone = une zone du monde (ou rect [x0,y0,x1,y1]) ; bord = au bord de la zone (pour l'eau) ; quand = nuit ou matin ; repousse = secondes de jeu avant qu'il repousse.",
+ "ingredients": [
+  {
+   "id": "carotte",
+   "rect": [
+    10650,
+    4560,
+    11250,
+    4700
+   ],
+   "nombre": 3,
+   "repousse": 90
+  },
+  {
+   "id": "fraise",
+   "rect": [
+    10650,
+    4560,
+    11250,
+    4700
+   ],
+   "nombre": 3,
+   "repousse": 90
+  },
+  {
+   "id": "fleur_bleue",
+   "zone": "pre",
+   "nombre": 6,
+   "repousse": 90
+  },
+  {
+   "id": "goutte_rosee",
+   "zone": "pre",
+   "nombre": 5,
+   "quand": "matin",
+   "repousse": 90
+  },
+  {
+   "id": "noisette",
+   "zone": "foret",
+   "nombre": 8,
+   "repousse": 90
+  },
+  {
+   "id": "racine_tordue",
+   "zone": "foret",
+   "nombre": 6,
+   "repousse": 90
+  },
+  {
+   "id": "ortie",
+   "zone": "foret",
+   "nombre": 6,
+   "repousse": 90
+  },
+  {
+   "id": "champignon_noir",
+   "zone": "foret",
+   "nombre": 5,
+   "repousse": 90
+  },
+  {
+   "id": "champignon_lumineux",
+   "zone": "foret",
+   "nombre": 5,
+   "quand": "nuit",
+   "repousse": 90
+  },
+  {
+   "id": "bave_escargot",
+   "zone": "lac",
+   "bord": true,
+   "nombre": 5,
+   "repousse": 90
+  },
+  {
+   "id": "caillou",
+   "zone": "plage",
+   "nombre": 6,
+   "repousse": 90
+  },
+  {
+   "id": "trefle",
+   "zone": "montagne",
+   "nombre": 5,
+   "repousse": 90
+  },
+  {
+   "id": "corne_chevre",
+   "zone": "montagne",
+   "nombre": 4,
+   "repousse": 90
+  },
+  {
+   "id": "piment",
+   "zone": "desert",
+   "nombre": 5,
+   "repousse": 90
+  },
+  {
+   "id": "moustache_leopard",
+   "zone": "desert",
+   "nombre": 4,
+   "repousse": 90
+  },
+  {
+   "id": "feuille_argentee",
+   "zone": "magie",
+   "nombre": 5,
+   "repousse": 90
+  },
+  {
+   "id": "mousse_lune",
+   "zone": "magie",
+   "nombre": 4,
+   "quand": "nuit",
+   "repousse": 90
+  }
  ]
 }
