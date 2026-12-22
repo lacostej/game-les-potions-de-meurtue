@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dki22iranesrv"
-path="res://.godot/imported/maison_meurtu.png-176128f4c0d668e61d67106992fc37d3.ctex"
+uid="uid://cba1bd8taexwa"
+path="res://.godot/imported/court.png-c0e813f738dacca8883fae566ab44d81.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decor/maison_meurtu.png"
-dest_files=["res://.godot/imported/maison_meurtu.png-176128f4c0d668e61d67106992fc37d3.ctex"]
+source_file="res://assets/personnages/meurtue/court.png"
+dest_files=["res://.godot/imported/court.png-c0e813f738dacca8883fae566ab44d81.ctex"]
 
 [params]
 

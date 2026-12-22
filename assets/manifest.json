@@ -65,7 +65,7 @@
   ],
   "type": "joueur"
  },
- "personnages/meurtu/debout.png": {
+ "personnages/meurtue/debout.png": {
   "taille": [
    256,
    246
@@ -76,7 +76,7 @@
   ],
   "type": "mechant"
  },
- "personnages/meurtu/court.png": {
+ "personnages/meurtue/court.png": {
   "taille": [
    242,
    272
@@ -321,15 +321,15 @@
  "decor/maison_joueur.png": {
   "taille": [
    388,
-   528
+   553
   ],
   "pieds": [
    193,
-   523
+   548
   ],
   "type": "batiment"
  },
- "decor/maison_meurtu.png": {
+ "decor/maison_meurtue.png": {
   "taille": [
    369,
    488
@@ -1083,5 +1083,27 @@
    726
   ],
   "type": "ecran"
+ },
+ "interieur/meubles/bibliotheque.png": {
+  "taille": [
+   388,
+   300
+  ],
+  "pieds": [
+   194,
+   295
+  ],
+  "type": "meuble"
+ },
+ "interieur/meubles/cheminee.png": {
+  "taille": [
+   185,
+   380
+  ],
+  "pieds": [
+   92,
+   375
+  ],
+  "type": "meuble"
  }
 }

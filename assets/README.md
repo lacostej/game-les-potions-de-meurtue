@@ -7,7 +7,7 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 | Dossier | Contenu |
 |---|---|
 | `personnages/joueur/` | La pastèque et la feuille : `assis`, `debout`, `court` |
-| `personnages/meurtu/` | Meurtu : `debout`, `court` |
+| `personnages/meurtue/` | Meurtue : `debout`, `court` |
 | `personnages/monstres/` | Caspied (forêt), Mailliau (magie), Scorpio (désert), Goutu (eau), Caibu (montagne) |
 | `personnages/gentils/` | Noï, Plana, Labo, Patata, Casrol, Cascoutau, l'ours |
 | `personnages/animaux/` | Oiseau et hibou (posés et `_vole`), escargot |
@@ -18,7 +18,7 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 | `objets/chapeau_noir.png` | Le chapeau des gentils (à poser sur les têtes) |
 | `ecrans/titre.png` | Le titre et ses petits dessins (1600 px de large) |
 | `sol/<zone>/` | `fond.png` (raccordable) et `motifs/*.png` (motifs à répartir au hasard) |
-| `interieur/` | `rez_de_chaussee.png`, `etage.png`, `grotte_ours.png` (1600 px de large, une pièce par écran) |
+| `interieur/` | `rez_de_chaussee.png`, `etage.png`, `grotte_ours.png` (1600 px de large, une pièce par écran) ; `interieur/meubles/` : la cheminée (380 px de haut) et la bibliothèque (300 px), pour l'étage |
 | `reference/` | `ecran_test.png` : maquette d'un écran autour de la maison |
 | `manifest.json` | Taille et point d'appui de chaque image |
 
@@ -31,7 +31,7 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
   |---|---|
   | joueur debout | 200 px |
   | monstres | 170 px |
-  | Meurtu | 240 px |
+  | Meurtue | 240 px |
   | gentils | 180 px |
   | animaux | 70–150 px |
   | rocher, mur | 170–200 px |
@@ -47,6 +47,7 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 ## Limites connues
 
 - La grotte de l'ours : l'intérieur de l'entrée est transparent (on voit le sol du jeu). Le gris derrière les rayures vient du sol `montagne` d'Elena ; une fine bande blanche reste sous les petites piques. L'intérieur `grotte_ours.png` est assemblé à partir du dessin (fond gris de la montagne, lit, étagère avec le miel) ; l'ours est à placer à part.
+- La cheminée verte d'Elena est posée sur le toit de `decor/maison_joueur.png` (à la place de l'orange) ; l'image a grandi vers le haut, les pieds n'ont pas bougé.
 - Le hibou et l'oiseau posés ont été redressés (les dessins étaient penchés) ; le nénuphar a son point d'appui au milieu (il est posé à plat sur l'eau).
 - La maison du joueur et les monstres Goutu et Mailliau sont au crayon de couleur, donc plus pâles. Elena les refera peut-être au feutre.
 - Les photos d'origine ne sont pas dans le dépôt (trop lourdes).

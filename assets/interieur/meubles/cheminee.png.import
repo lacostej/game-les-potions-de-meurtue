@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hsm4jusxhyuk"
-path="res://.godot/imported/debout.png-88a42b1e5ee91ef1917a1a763119f03e.ctex"
+uid="uid://brnq2d8g7ssqo"
+path="res://.godot/imported/cheminee.png-471e5c5df92e297e094825826a0dfa73.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/personnages/meurtu/debout.png"
-dest_files=["res://.godot/imported/debout.png-88a42b1e5ee91ef1917a1a763119f03e.ctex"]
+source_file="res://assets/interieur/meubles/cheminee.png"
+dest_files=["res://.godot/imported/cheminee.png-471e5c5df92e297e094825826a0dfa73.ctex"]
 
 [params]
 

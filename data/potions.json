@@ -179,7 +179,7 @@
    "usage": "lancer",
    "effet": "un_moment",
    "duree": "une nuit",
-   "texte": "Meurtu ne peut pas casser le jardin cette nuit"
+   "texte": "Meurtue ne peut pas casser le jardin cette nuit"
   },
   {
    "nom": "forcho",
@@ -374,7 +374,7 @@
    "usage": "boire",
    "effet": "un_moment",
    "duree": "jusqu'au matin",
-   "texte": "On voit les traces de pas de Meurtu, qui mènent vers sa cachette"
+   "texte": "On voit les traces de pas de Meurtue, qui mènent vers sa cachette"
   },
   {
    "nom": "bavardo",
