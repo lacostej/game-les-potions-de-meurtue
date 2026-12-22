@@ -1002,12 +1002,12 @@
  },
  "personnages/animaux/oiseau.png": {
   "taille": [
-   149,
+   114,
    130
   ],
   "type": "animal",
   "pieds": [
-   74,
+   57,
    125
   ]
  },
