@@ -300,6 +300,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Elena dessine tout ce qui se voit** ; ses vrais dessins sont plus jolis que ceux faits par ordinateur.
 - **Claude s'occupe de la technique** : détourer, nettoyer, faire le miroir, faire des variantes de couleur, mettre à la même taille, assembler.
 - Détourage : garder le **feutre qui dépasse** autour des traits noirs, et les **traits de mouvement** derrière les pieds des personnages qui courent.
+- **Les textes** : écrits avec les **lettres d'Elena** (`assets/lettres/`), recoloriées avec sa palette ; un contour noir aide pour les couleurs claires (proposition).
 - **Le sol** : 6 zones coloriées par Elena — **herbe, eau, terre, montagne, magie, désert**. Le fond et les petits motifs sont séparés, puis les motifs sont répartis au hasard : rien ne se répète.
 - **Les objets du décor** (arbres, fleurs, buissons…) sont répétés, retournés et changés de taille pour remplir le monde.
 - Conseils photo : feuille à plat, lumière du jour, sans ombre, prise bien au-dessus, contours noirs bien marqués, un peu de blanc entre chaque dessin.
@@ -368,14 +369,15 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### C. Les dessins à faire (par ordre de priorité)
 
-1. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœur et demi-cœur, symboles « boire » et « lancer », symboles des 4 sortes d'effets, une **fiole vide** (milieu de l'écran de la table)
-2. [ ] *(À décider)* Un **fond** pour l'écran titre, ou le titre seul suffit
-3. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
-4. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
-5. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
-6. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
-7. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
-8. [ ] *(Plus tard)* **La maison de Meurtue** en grand (pour la fin du jeu ; pour l'instant elle n'est que sur la carte)
+1. [ ] **L'interface** : livre des potions (pages intérieures : page liste et page potion ; la **page de garde** est faite), sac, cœur et demi-cœur, symboles « boire » et « lancer », symboles des 4 sortes d'effets, une **fiole vide** (milieu de l'écran de la table)
+2. [ ] Le **w** minuscule (il manque dans les lettres ; en attendant, c'est le W majuscule en petit)
+3. [ ] *(À décider)* Un **fond** pour l'écran titre, ou le titre seul suffit
+4. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
+5. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
+6. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
+7. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
+8. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
+9. [ ] *(Plus tard)* **La maison de Meurtue** en grand (pour la fin du jeu ; pour l'instant elle n'est que sur la carte)
 
 ### D. Les dessins déjà faits
 
@@ -390,6 +392,8 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - [x] Les 5 flacons de potions (mort, vie, force, vitesse, intelligence)
 - [x] **Les symboles des 24 ingrédients** : fleur bleue, trèfle à 4 feuilles, caillou (= caillou brillant), œil d'araignée, lait pourri, corne de chèvre, poil de monstre, miel, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, moustache de léopard, champignon lumineux, plume d'oiseau
 - [x] Décor et nourriture : arbre, arbuste à baies, poisson mort (au feutre)
+- [x] **Les lettres d'Elena** : majuscules, minuscules (sauf le **w**), chiffres, accents (´ ` ^), signes (! ? : . , ' - + × ÷ %) et la **palette** de 12 couleurs. On peut écrire n'importe quel texte avec, dans n'importe quelle couleur de la palette (les lettres avec accent sont composées : lettre + accent).
+- [x] **La page de garde** du livre des potions (cadre à spirales et flacon de mort jaune)
 - [x] **Les objets du jeu** : gros rocher (forcho), mur de briques (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
 - [x] **Le chapeau noir** des gentils (haut-de-forme avec un ruban rouge)
 - [x] **Les animaux** : l'oiseau et le hibou (posés et qui volent), l'escargot

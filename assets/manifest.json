@@ -1105,5 +1105,12 @@
    375
   ],
   "type": "meuble"
+ },
+ "interface/livre_page_de_garde.png": {
+  "taille": [
+   941,
+   1200
+  ],
+  "type": "interface"
  }
 }
