@@ -1,0 +1,515 @@
+{
+ "_info": "Les lettres d'Elena. hauteur_majuscule = hauteur d'une majuscule en pixels ; pour chaque caractère, 'ligne' = position de la ligne d'écriture (pixels depuis le haut de l'image). Les lettres avec accent (é, è, ê, à, ç, ë, ï…) sont composées : lettre + accent. Le w minuscule est le W majuscule en petit ; le tréma est fait avec deux points d'Elena.",
+ "hauteur_majuscule": 200,
+ "hauteur_minuscule": 116,
+ "espace": 70,
+ "interlettre": 12,
+ "glyphes": {
+  "A": {
+   "fichier": "maj_a.png",
+   "ligne": 167,
+   "largeur": 208,
+   "hauteur": 171
+  },
+  "B": {
+   "fichier": "maj_b.png",
+   "ligne": 245,
+   "largeur": 176,
+   "hauteur": 249
+  },
+  "C": {
+   "fichier": "maj_c.png",
+   "ligne": 181,
+   "largeur": 163,
+   "hauteur": 185
+  },
+  "D": {
+   "fichier": "maj_d.png",
+   "ligne": 203,
+   "largeur": 174,
+   "hauteur": 207
+  },
+  "E": {
+   "fichier": "maj_e.png",
+   "ligne": 225,
+   "largeur": 193,
+   "hauteur": 229
+  },
+  "F": {
+   "fichier": "maj_f.png",
+   "ligne": 214,
+   "largeur": 169,
+   "hauteur": 218
+  },
+  "G": {
+   "fichier": "maj_g.png",
+   "ligne": 180,
+   "largeur": 160,
+   "hauteur": 184
+  },
+  "H": {
+   "fichier": "maj_h.png",
+   "ligne": 189,
+   "largeur": 151,
+   "hauteur": 193
+  },
+  "I": {
+   "fichier": "maj_i.png",
+   "ligne": 218,
+   "largeur": 74,
+   "hauteur": 222
+  },
+  "J": {
+   "fichier": "maj_j.png",
+   "ligne": 179,
+   "largeur": 202,
+   "hauteur": 183
+  },
+  "K": {
+   "fichier": "maj_k.png",
+   "ligne": 258,
+   "largeur": 229,
+   "hauteur": 262
+  },
+  "L": {
+   "fichier": "maj_l.png",
+   "ligne": 204,
+   "largeur": 166,
+   "hauteur": 208
+  },
+  "M": {
+   "fichier": "maj_m.png",
+   "ligne": 206,
+   "largeur": 207,
+   "hauteur": 210
+  },
+  "N": {
+   "fichier": "maj_n.png",
+   "ligne": 207,
+   "largeur": 223,
+   "hauteur": 211
+  },
+  "O": {
+   "fichier": "maj_o.png",
+   "ligne": 191,
+   "largeur": 200,
+   "hauteur": 195
+  },
+  "P": {
+   "fichier": "maj_p.png",
+   "ligne": 197,
+   "largeur": 153,
+   "hauteur": 201
+  },
+  "Q": {
+   "fichier": "maj_q.png",
+   "ligne": 201,
+   "largeur": 208,
+   "hauteur": 205
+  },
+  "R": {
+   "fichier": "maj_r.png",
+   "ligne": 192,
+   "largeur": 172,
+   "hauteur": 196
+  },
+  "S": {
+   "fichier": "maj_s.png",
+   "ligne": 189,
+   "largeur": 134,
+   "hauteur": 193
+  },
+  "T": {
+   "fichier": "maj_t.png",
+   "ligne": 183,
+   "largeur": 173,
+   "hauteur": 187
+  },
+  "U": {
+   "fichier": "maj_u.png",
+   "ligne": 164,
+   "largeur": 187,
+   "hauteur": 168
+  },
+  "V": {
+   "fichier": "maj_v.png",
+   "ligne": 178,
+   "largeur": 224,
+   "hauteur": 182
+  },
+  "W": {
+   "fichier": "maj_w.png",
+   "ligne": 213,
+   "largeur": 383,
+   "hauteur": 217
+  },
+  "X": {
+   "fichier": "maj_x.png",
+   "ligne": 229,
+   "largeur": 218,
+   "hauteur": 233
+  },
+  "Y": {
+   "fichier": "maj_y.png",
+   "ligne": 280,
+   "largeur": 247,
+   "hauteur": 284
+  },
+  "Z": {
+   "fichier": "maj_z.png",
+   "ligne": 275,
+   "largeur": 264,
+   "hauteur": 279
+  },
+  "a": {
+   "fichier": "min_a.png",
+   "ligne": 129,
+   "largeur": 115,
+   "hauteur": 133
+  },
+  "b": {
+   "fichier": "min_b.png",
+   "ligne": 250,
+   "largeur": 123,
+   "hauteur": 254
+  },
+  "c": {
+   "fichier": "min_c.png",
+   "ligne": 122,
+   "largeur": 117,
+   "hauteur": 126
+  },
+  "d": {
+   "fichier": "min_d.png",
+   "ligne": 205,
+   "largeur": 113,
+   "hauteur": 209
+  },
+  "e": {
+   "fichier": "min_e.png",
+   "ligne": 119,
+   "largeur": 119,
+   "hauteur": 123
+  },
+  "f": {
+   "fichier": "min_f.png",
+   "ligne": 212,
+   "largeur": 145,
+   "hauteur": 216
+  },
+  "g": {
+   "fichier": "min_g.png",
+   "ligne": 120,
+   "largeur": 121,
+   "hauteur": 226
+  },
+  "h": {
+   "fichier": "min_h.png",
+   "ligne": 227,
+   "largeur": 145,
+   "hauteur": 231
+  },
+  "i": {
+   "fichier": "min_i.png",
+   "ligne": 176,
+   "largeur": 55,
+   "hauteur": 180
+  },
+  "k": {
+   "fichier": "min_k.png",
+   "ligne": 206,
+   "largeur": 111,
+   "hauteur": 210
+  },
+  "l": {
+   "fichier": "min_l.png",
+   "ligne": 211,
+   "largeur": 33,
+   "hauteur": 215
+  },
+  "m": {
+   "fichier": "min_m.png",
+   "ligne": 132,
+   "largeur": 179,
+   "hauteur": 136
+  },
+  "n": {
+   "fichier": "min_n.png",
+   "ligne": 118,
+   "largeur": 106,
+   "hauteur": 122
+  },
+  "o": {
+   "fichier": "min_o.png",
+   "ligne": 117,
+   "largeur": 131,
+   "hauteur": 121
+  },
+  "p": {
+   "fichier": "min_p.png",
+   "ligne": 120,
+   "largeur": 122,
+   "hauteur": 241
+  },
+  "q": {
+   "fichier": "min_q.png",
+   "ligne": 120,
+   "largeur": 116,
+   "hauteur": 250
+  },
+  "r": {
+   "fichier": "min_r.png",
+   "ligne": 134,
+   "largeur": 72,
+   "hauteur": 138
+  },
+  "s": {
+   "fichier": "min_s.png",
+   "ligne": 139,
+   "largeur": 104,
+   "hauteur": 143
+  },
+  "t": {
+   "fichier": "min_t.png",
+   "ligne": 171,
+   "largeur": 120,
+   "hauteur": 175
+  },
+  "u": {
+   "fichier": "min_u.png",
+   "ligne": 111,
+   "largeur": 109,
+   "hauteur": 115
+  },
+  "v": {
+   "fichier": "min_v.png",
+   "ligne": 111,
+   "largeur": 120,
+   "hauteur": 115
+  },
+  "x": {
+   "fichier": "min_x.png",
+   "ligne": 127,
+   "largeur": 121,
+   "hauteur": 131
+  },
+  "y": {
+   "fichier": "min_y.png",
+   "ligne": 120,
+   "largeur": 133,
+   "hauteur": 199
+  },
+  "z": {
+   "fichier": "min_z.png",
+   "ligne": 115,
+   "largeur": 104,
+   "hauteur": 119
+  },
+  "j": {
+   "fichier": "min_j.png",
+   "ligne": 124,
+   "largeur": 111,
+   "hauteur": 238
+  },
+  "0": {
+   "fichier": "chiffre_0.png",
+   "ligne": 209,
+   "largeur": 180,
+   "hauteur": 213
+  },
+  "1": {
+   "fichier": "chiffre_1.png",
+   "ligne": 212,
+   "largeur": 187,
+   "hauteur": 216
+  },
+  "2": {
+   "fichier": "chiffre_2.png",
+   "ligne": 239,
+   "largeur": 219,
+   "hauteur": 243
+  },
+  "3": {
+   "fichier": "chiffre_3.png",
+   "ligne": 254,
+   "largeur": 170,
+   "hauteur": 258
+  },
+  "4": {
+   "fichier": "chiffre_4.png",
+   "ligne": 236,
+   "largeur": 131,
+   "hauteur": 240
+  },
+  "5": {
+   "fichier": "chiffre_5.png",
+   "ligne": 205,
+   "largeur": 148,
+   "hauteur": 209
+  },
+  "6": {
+   "fichier": "chiffre_6.png",
+   "ligne": 190,
+   "largeur": 124,
+   "hauteur": 194
+  },
+  "7": {
+   "fichier": "chiffre_7.png",
+   "ligne": 204,
+   "largeur": 156,
+   "hauteur": 208
+  },
+  "8": {
+   "fichier": "chiffre_8.png",
+   "ligne": 183,
+   "largeur": 139,
+   "hauteur": 187
+  },
+  "9": {
+   "fichier": "chiffre_9.png",
+   "ligne": 193,
+   "largeur": 114,
+   "hauteur": 197
+  },
+  "%": {
+   "fichier": "signe_pourcent.png",
+   "ligne": 132,
+   "largeur": 145,
+   "hauteur": 136
+  },
+  "!": {
+   "fichier": "signe_exclamation.png",
+   "ligne": 230,
+   "largeur": 57,
+   "hauteur": 234
+  },
+  "?": {
+   "fichier": "signe_interrogation.png",
+   "ligne": 242,
+   "largeur": 123,
+   "hauteur": 246
+  },
+  ":": {
+   "fichier": "signe_deux_points.png",
+   "ligne": 102,
+   "largeur": 61,
+   "hauteur": 106
+  },
+  ".": {
+   "fichier": "signe_point.png",
+   "ligne": 44,
+   "largeur": 47,
+   "hauteur": 48
+  },
+  ",": {
+   "fichier": "signe_virgule.png",
+   "ligne": 40,
+   "largeur": 87,
+   "hauteur": 97
+  },
+  "'": {
+   "fichier": "signe_apostrophe.png",
+   "ligne": 204,
+   "largeur": 112,
+   "hauteur": 87
+  },
+  "-": {
+   "fichier": "signe_tiret.png",
+   "ligne": 82,
+   "largeur": 133,
+   "hauteur": 47
+  },
+  "+": {
+   "fichier": "signe_plus.png",
+   "ligne": 156,
+   "largeur": 155,
+   "hauteur": 133
+  },
+  "×": {
+   "fichier": "signe_fois.png",
+   "ligne": 160,
+   "largeur": 155,
+   "hauteur": 139
+  },
+  "÷": {
+   "fichier": "signe_divise.png",
+   "ligne": 177,
+   "largeur": 179,
+   "hauteur": 174
+  },
+  "w": {
+   "fichier": "min_w.png",
+   "ligne": 123,
+   "largeur": 222,
+   "hauteur": 126
+  }
+ },
+ "accents": {
+  "aigu": "accent_aigu.png",
+  "grave": "accent_grave.png",
+  "circonflexe": "accent_circonflexe.png",
+  "trema": "accent_trema.png"
+ },
+ "palette": {
+  "bleu": [
+   24,
+   99,
+   159
+  ],
+  "vert": [
+   98,
+   158,
+   38
+  ],
+  "marron": [
+   61,
+   56,
+   63
+  ],
+  "rouge": [
+   208,
+   58,
+   79
+  ],
+  "jaune": [
+   241,
+   215,
+   13
+  ],
+  "orange": [
+   196,
+   75,
+   68
+  ],
+  "vert_fonce": [
+   43,
+   72,
+   69
+  ],
+  "bleu_nuit": [
+   48,
+   50,
+   82
+  ],
+  "violet": [
+   56,
+   51,
+   77
+  ],
+  "rose": [
+   234,
+   49,
+   123
+  ],
+  "gris": [
+   146,
+   151,
+   157
+  ],
+  "noir": [
+   59,
+   58,
+   66
+  ]
+ }
+}
