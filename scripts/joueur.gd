@@ -10,6 +10,8 @@ var personnage := "feuille"        # "feuille" ou "pasteque"
 var _textures := {}
 var _pieds := {}
 var _temps := 0.0
+var vitesse_bonus := 1.0           # la potion zoum : 2 fois plus vite
+var regard := Vector2.RIGHT        # la dernière direction (pour lancer une potion)
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var camera: Camera2D = $Camera
@@ -36,7 +38,9 @@ func _montrer(pose: String) -> void:
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("gauche", "droite", "haut", "bas")
-	velocity = direction * VITESSE
+	velocity = direction * VITESSE * vitesse_bonus
+	if direction != Vector2.ZERO:
+		regard = direction.normalized()
 	move_and_slide()
 
 	if direction.x != 0.0:

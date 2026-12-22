@@ -25,9 +25,19 @@ func _ready() -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			reprendre_le_jeu())
 	add_child(reprendre)
+	var credits = _texte("Crédits", ["rose"], 44.0, 4.0)
+	credits.position = Vector2((1920 - credits.size.x) / 2.0, 680)
+	credits.mouse_filter = Control.MOUSE_FILTER_STOP
+	credits.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	credits.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			add_child(load("res://scripts/ecran_credits.gd").new()))
+	add_child(credits)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if get_node_or_null("EcranCredits"):
+		return
 	if event.is_action_pressed("pause") or event.is_action_pressed("retour"):
 		get_viewport().set_input_as_handled()
 		reprendre_le_jeu()

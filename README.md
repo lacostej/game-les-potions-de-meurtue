@@ -18,7 +18,7 @@ On protège la nature contre **Meurtue**, une boule de poils au nez en petit pai
 
 - **Flèches** ou **ZQSD** (WASD sur un clavier QWERTY), ou la manette : se déplacer
 - **Tab** : changer de personnage (la feuille ou la pastèque)
-- **A** (Espace ou E) : agir : ramasser un ingrédient (un « A » apparaît tout près), vider le sac dans le coffre, ouvrir la table… ; **B** (Échap) : retour ; **X** (touche X) : boire ; **Y** (touche C) : lancer
+- **A** (Espace ou E) : agir : ramasser un ingrédient (un « A » apparaît tout près), vider le sac dans le coffre, ouvrir la table… ; **B** (Échap) : retour ; **X** (touche X) : boire ; **Y** (touche C) : lancer la potion choisie (rangée en bas : clic, touches 1 à 9, LB / RB)
 - **P** ou **Échap** : pause ; **F11** : plein écran (ou les boutons en haut à droite)
 - Sur tablette : joystick en bas à gauche, boutons X Y A B en bas à droite
 - Marcher dans la porte de la maison pour entrer ; redescendre en bas de la pièce pour sortir
@@ -45,6 +45,7 @@ godot --headless --path . --script res://tests/test_texte_elena.gd
 godot --headless --path . --script res://tests/test_table.gd
 godot --headless --path . --script res://tests/test_commandes.gd
 godot --headless --path . --script res://tests/test_ramasser.gd
+godot --headless --path . --script res://tests/test_potions.gd
 ```
 
 Captures d'écran (pour vérifier à l'œil, il faut un écran ou `xvfb-run`) :

@@ -217,6 +217,21 @@ func plein_ecran() -> void:
 		get_tree().current_scene.basculer_plein_ecran()
 
 
+func donner_potions() -> void:
+	for nom in Partie.recettes:
+		Partie.ajouter_potion(nom, 3)
+
+
+func finir_effets() -> void:
+	Partie.effets.clear()
+	Partie.change.emit()
+
+
+func montrer_credits() -> void:
+	_menu.visible = false
+	get_tree().root.add_child(load("res://scripts/ecran_credits.gd").new())
+
+
 func tout_repousse() -> void:
 	var im = get_tree().current_scene.get("ingredients_monde")
 	if im:
@@ -327,6 +342,7 @@ func _creer_menu() -> void:
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],
+		["Potions", [["3 de chaque potion", donner_potions], ["Plus d'effets", finir_effets], ["Crédits", montrer_credits]]],
 		["Commandes", [["Joystick et boutons X Y A B", basculer_tactile], ["Pause", mettre_pause], ["Plein écran", plein_ecran]]],
 		["Lettres", [["Essai des lettres d'Elena", basculer_essai_lettres]]],
 	]:
