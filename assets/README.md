@@ -22,6 +22,7 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 | `interface/livre_page_de_garde.png` | La page de garde du livre des potions (1200 px de haut, sans le titre) |
 | `objets/chapeau_noir.png` | Le chapeau des gentils (à poser sur les têtes) |
 | `ecrans/titre.png` | Le titre et ses petits dessins (1600 px de large) |
+| `ecrans/chargement.png` | L'écran de chargement (1920×1080, fond noir) : le titre d'Elena et « Par Elena » (réglé dans `project.godot`, `boot_splash`) |
 | `sol/<zone>/` | `fond.png` (raccordable) et `motifs/*.png` (motifs à répartir au hasard) |
 | `interieur/` | `rez_de_chaussee.png`, `etage.png`, `grotte_ours.png` (1600 px de large, une pièce par écran) ; `interieur/meubles/` : la cheminée (380 px de haut) et la bibliothèque (300 px), pour l'étage |
 | `reference/` | `ecran_test.png` : maquette d'un écran autour de la maison |
