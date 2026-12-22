@@ -353,7 +353,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 8. **Le jour, la nuit et Meurtue** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtue casse, monstres de la nuit, réparation.
 9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.
 10. **La musique et les sons** : une musique par zone ? La nuit ? Sons des potions, des pas, des portes… Elena pourrait enregistrer des sons ou des petites mélodies.
-11. **Les écrans** : écran titre, choix du personnage et du nom, **pause** : un mode pause pour arrêter le jeu et le reprendre (décidé).
+11. **Les écrans** : écran titre, choix du personnage et du nom, **pause** : un mode pause pour arrêter le jeu et le reprendre (décidé). Un moyen de passer en **plein écran** et d'en sortir (décidé).
 12. **La sauvegarde** : pouvoir arrêter et reprendre la partie.
 13. **Tester avec Elena** à chaque étape.
 
@@ -372,7 +372,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 ### C. Les dessins à faire (par ordre de priorité)
 
 1. [ ] **L'interface** : symboles « boire » et « lancer », symboles des 4 sortes d'effets (le livre, le sac, les cœurs et la fiole vide sont faits)
-2. [ ] **Les commandes à l'écran** (tablette, téléphone) : le **joystick** (un rond et sa boule), les 4 boutons **X, Y, A, B**, et le bouton **pause**
+2. [ ] **Les commandes à l'écran** (tablette, téléphone) : le **joystick** (un rond et sa boule), les 4 boutons **X, Y, A, B**, le bouton **pause** et le bouton **plein écran**
 3. [ ] *(À décider)* Un **fond** pour l'écran titre, ou le titre seul suffit
 4. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
 5. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
