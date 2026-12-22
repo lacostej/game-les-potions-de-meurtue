@@ -352,7 +352,7 @@ Une page de crédits, depuis la pause :
 - **Moteur de jeu** : Godot Engine
 - **Modèle** : Anthropic, grâce au dur labeur de l'humanité pendant des milliers d'années.
 
-**L'écran de chargement** (pendant que le jeu se télécharge, à la place du logo de Godot) : fond noir, le titre dessiné par Elena (« Les potions de Meur-tue » et ses petits dessins) et « Par Elena » écrit avec ses lettres.
+**L'écran de chargement** (pendant que le jeu se télécharge, à la place du logo de Godot) : fond noir, le titre dessiné par Elena (« Les potions de Meurtue », en un seul mot : le tiret de son dessin est enlevé, et ses petits dessins) et « Par Elena » écrit avec ses lettres.
 
 ---
 
@@ -417,4 +417,4 @@ Une page de crédits, depuis la pause :
 - [x] **Les objets du jeu** : gros rocher (forcho), mur de briques (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
 - [x] **Le chapeau noir** des gentils (haut-de-forme avec un ruban rouge)
 - [x] **Les animaux** : l'oiseau et le hibou (posés et qui volent), l'escargot
-- [x] **Le titre** « Les potions de Meur-tue », avec une potion, une étoile et les deux personnages du joueur (la feuille et la pastèque)
+- [x] **Le titre** « Les potions de Meurtue », avec une potion, une étoile et les deux personnages du joueur (la feuille et la pastèque)

@@ -53,6 +53,7 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 ## Limites connues
 
 - La grotte de l'ours : l'intérieur de l'entrée est transparent (on voit le sol du jeu). Le gris derrière les rayures vient du sol `montagne` d'Elena ; une fine bande blanche reste sous les petites piques. L'intérieur `grotte_ours.png` est assemblé à partir du dessin (fond gris de la montagne, lit, étagère avec le miel) ; l'ours est à placer à part.
+- Dans `ecrans/titre.png`, le tiret de « MEUR-TUE » est enlevé et « TUE » rapproché : le titre s'écrit **Meurtue**, en un seul mot.
 - La cheminée verte d'Elena est posée sur le toit de `decor/maison_joueur.png` (à la place de l'orange) ; l'image a grandi vers le haut, les pieds n'ont pas bougé.
 - Le hibou et l'oiseau posés ont été redressés (les dessins étaient penchés) ; le nénuphar a son point d'appui au milieu (il est posé à plat sur l'eau).
 - La maison du joueur et les monstres Goutu et Mailliau sont au crayon de couleur, donc plus pâles. Elena les refera peut-être au feutre.
