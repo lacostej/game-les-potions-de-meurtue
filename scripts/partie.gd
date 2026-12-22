@@ -26,6 +26,8 @@ var coeurs_max: float = COEURS_DEPART
 var points: int = 0
 var heure: float = 0.0            ## secondes depuis le début du jour (0 = matin)
 var vitesse_temps: float = 1.0    ## le mode test peut accélérer le temps
+var temps: float = 0.0            ## secondes de jeu depuis le début de la partie (ne revient jamais à 0)
+var ramasses: Dictionary = {}     ## ingrédient ramassé dans le monde -> temps où il repousse
 
 
 func _ready() -> void:
@@ -42,6 +44,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	heure = fmod(heure + delta * vitesse_temps, DUREE_JOUR + DUREE_NUIT)
+	temps += delta * vitesse_temps
 
 
 ## Le début du jeu : livre presque vide (pages de tapou et pikou), coffre vide.
@@ -60,6 +63,8 @@ func nouvelle_partie() -> void:
 	points = 0
 	heure = 0.0
 	vitesse_temps = 1.0
+	temps = 0.0
+	ramasses.clear()
 	change.emit()
 
 
@@ -91,6 +96,27 @@ func donner_page(nom: String) -> void:
 	if nom in recettes and nom not in pages:
 		pages.append(nom)
 		change.emit()
+
+
+## Ramasser un ingrédient dans le monde : il va dans le sac et repousse plus tard.
+func ramasser(cle: String, id: String, repousse_dans: float) -> void:
+	ramasses[cle] = temps + repousse_dans
+	ajouter_ingredient(id)
+
+
+func est_ramasse(cle: String) -> bool:
+	return ramasses.has(cle) and temps < ramasses[cle]
+
+
+## Au coffre : tout le sac passe dans le coffre. Renvoie combien d'ingrédients.
+func vider_sac_dans_coffre() -> int:
+	var n := 0
+	for id in sac:
+		coffre[id] = coffre.get(id, 0) + sac[id]
+		n += sac[id]
+	sac.clear()
+	change.emit()
+	return n
 
 
 ## Les ingrédients disponibles (sac + coffre), comme à la table.

@@ -8,6 +8,9 @@ const EcranTable := preload("res://scripts/ecran_table.gd")
 const EcranPause := preload("res://scripts/ecran_pause.gd")
 const CommandesTactiles := preload("res://scripts/commandes_tactiles.gd")
 const TexteElena := preload("res://scripts/texte_elena.gd")
+const IngredientsMonde := preload("res://scripts/ingredients_monde.gd")
+## Le poké-coffre du rez-de-chaussée, à côté de la table (ses pieds, dans le dessin de la pièce).
+const COFFRE := Vector2(1490, 1090)
 ## La table du rez-de-chaussée, dans le dessin de la pièce : un clic dessus ouvre l'écran de la table.
 const TABLE := Rect2(190, 480, 1240, 630)
 const MANIFEST := "res://assets/manifest.json"
@@ -28,6 +31,8 @@ var fondu: ColorRect
 var aide: Label
 var bandeau: Label          # l'état de la partie, en mode test
 var nuit: CanvasModulate    # assombrit le monde le soir
+var ingredients_monde       # les ingrédients à ramasser (scripts/ingredients_monde.gd)
+var _sac_nombre             # le nombre affiché à côté du sac
 var _en_transition := false
 var _dans_maison := false
 
@@ -57,6 +62,9 @@ func _ready() -> void:
 	_creer_interieur()
 	_creer_joueur("feuille")
 	_placer_joueur_dehors(Vector2(donnees["depart"][0], donnees["depart"][1]))
+	if donnees.has("ingredients"):
+		ingredients_monde = IngredientsMonde.new(self)
+		add_child(ingredients_monde)
 	_creer_carte()
 
 
@@ -450,6 +458,12 @@ func _creer_interieur() -> void:
 	var t := piece.texture.get_size()
 
 	var e := 100.0
+	var coffre := Sprite2D.new()
+	coffre.name = "Coffre"
+	coffre.texture = load("res://assets/decor/coffre.png")
+	coffre.position = COFFRE
+	coffre.offset = Vector2(0, -coffre.texture.get_height() / 2.0)
+	interieur.add_child(coffre)
 	interieur.add_child(_obstacle_rect("MurHaut", Rect2(0, -e, t.x, e + 120)))   # le haut du dessin
 	interieur.add_child(_obstacle_rect("MurBas", Rect2(0, t.y, t.x, e)))
 	interieur.add_child(_obstacle_rect("MurGauche", Rect2(-e, 0, e, t.y)))
@@ -555,6 +569,23 @@ func _creer_fondu() -> void:
 	if Godmode.actif:
 		aide.text += "  •  M : carte"
 
+	# Le sac et ce qu'il contient, en haut à gauche.
+	var sac := TextureRect.new()
+	sac.texture = load("res://assets/interface/sac.png")
+	sac.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	sac.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	sac.position = Vector2(20, 100)
+	sac.size = Vector2(70, 72)
+	hud.add_child(sac)
+	_sac_nombre = TexteElena.new()
+	_sac_nombre.couleurs = PackedStringArray(["jaune"])
+	_sac_nombre.taille = 40.0
+	_sac_nombre.contour = 4.0
+	_sac_nombre.position = Vector2(96, 112)
+	hud.add_child(_sac_nombre)
+	Partie.change.connect(_montrer_sac)
+	_montrer_sac()
+
 	# Les boutons pause et plein écran, en haut à droite (sous l'horloge).
 	var boutons := HBoxContainer.new()
 	boutons.name = "BoutonsHaut"
@@ -594,6 +625,13 @@ func _fondu_clair() -> void:
 	_en_transition = false
 
 
+func _montrer_sac() -> void:
+	var n := 0
+	for id in Partie.sac:
+		n += Partie.sac[id]
+	_sac_nombre.texte = "×%d" % n
+
+
 # ---------------------------------------------------------------- mode test
 
 func _texte_bandeau() -> String:
@@ -613,7 +651,15 @@ func _total(d: Dictionary) -> int:
 ## Bouton A : faire l'action de l'endroit où on est (pour l'instant : la table).
 ## Plus tard : ramasser, parler aux gentils, s'asseoir…
 func agir() -> void:
-	if _dans_maison and TABLE.grow(160).has_point(joueur.position):
+	if not _dans_maison:
+		if ingredients_monde:
+			ingredients_monde.ramasser_le_plus_proche()
+		return
+	if joueur.position.distance_to(COFFRE) < 230.0:
+		var n: int = Partie.vider_sac_dans_coffre()
+		if ingredients_monde:
+			ingredients_monde._bulle("Rien dans le sac" if n == 0 else "+%d dans le coffre" % n, interieur.to_global(COFFRE) - Vector2(140, 0))
+	elif TABLE.grow(160).has_point(joueur.position):
 		ouvrir_table()
 
 
