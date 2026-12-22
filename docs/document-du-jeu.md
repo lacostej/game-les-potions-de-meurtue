@@ -91,7 +91,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 ### La maison du joueur
 
 **Extérieur** (dessiné par Elena)
-- Toit vert clair à vagues noires, avec une petite tour à droite et une cheminée orange qui fume.
+- Toit vert clair à vagues noires, avec une petite tour à droite. Sur la tour, la **cheminée verte** qui fume (dessinée par Elena au feutre ; elle remplace la petite cheminée orange du dessin au crayon).
 - Murs roses, fenêtre bleue, petite fenêtre ronde sur le côté.
 - Porte verte arrondie ; devant, un **petit pot jaune avec une pousse** (décoration).
 
@@ -110,7 +110,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Un **four** (avec une casserole dessus).
 - Un **frigo** et un **congélateur** (armoire bleue « F » et « C »).
 - Une **table orange avec 2 chaises**.
-- Une **cheminée** (verte, avec de la fumée grise) et une **bibliothèque** (avec les livres « Potions », « Cool », « Bien », « Cuisine »…), pour **décorer** (décidé ; dessinées par Elena). Elles seront placées quand on pourra monter à l'étage, plutôt sur le mur vide à gauche (proposition).
+- Une **bibliothèque** (avec les livres « Potions », « Cool », « Bien »…), pour **décorer** (décidé ; dessinée par Elena). Elle sera placée quand on pourra monter à l'étage, plutôt sur le mur vide à gauche (proposition).
 
 **Début du jeu** : on apparaît à l'étage, dans le lit. On descend et on trouve le livre des potions sur la table : Meurtu a volé presque toutes les pages, il n'en reste que quelques-unes.
 
@@ -383,7 +383,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - [x] Meurtu debout et qui court
 - [x] Joueur : la pastèque et la feuille (assis, debout, qui court)
 - [x] Monstres : Caspied (assis, debout, qui court) ; Mailliau, Scorpio, Goutu, Caibu (debout, qui court)
-- [x] Maison du joueur : extérieur, rez-de-chaussée, étage ; le **poké-coffre** (coffre à ingrédients) ; la **cheminée** verte et la **bibliothèque**
+- [x] Maison du joueur : extérieur, rez-de-chaussée, étage ; le **poké-coffre** (coffre à ingrédients) ; la **cheminée** verte (sur le toit) et la **bibliothèque** (à l'étage)
 - [x] La grotte de l'ours et l'ours en couleur
 - [x] Carte du monde
 - [x] Les 6 zones du sol (herbe, eau, terre, montagne, magie, désert)

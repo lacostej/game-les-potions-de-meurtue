@@ -321,11 +321,11 @@
  "decor/maison_joueur.png": {
   "taille": [
    388,
-   528
+   553
   ],
   "pieds": [
    193,
-   523
+   548
   ],
   "type": "batiment"
  },
@@ -1092,17 +1092,6 @@
   "pieds": [
    194,
    295
-  ],
-  "type": "meuble"
- },
- "interieur/meubles/cheminee.png": {
-  "taille": [
-   242,
-   330
-  ],
-  "pieds": [
-   121,
-   325
   ],
   "type": "meuble"
  }
