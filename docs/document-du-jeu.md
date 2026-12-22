@@ -332,6 +332,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **F1** ouvre le menu de test : donner des pages du livre et des ingrédients, remplir ou vider les cœurs, mettre le jour ou la nuit, accélérer le temps, aller dans la maison, **traverser tout**, **vue de loin**, **aller à un lieu** (maison, forêt, plage, lac…), recommencer une partie.
 - **M** ouvre la **carte** : tout le monde sur un écran, avec le nom des lieux et un rond rouge pour le joueur. **Un clic** emmène le joueur à cet endroit.
 - **Essai des lettres d'Elena** : une page qui montre des textes écrits avec ses lettres.
+- **Commandes** : afficher le joystick et les boutons X Y A B sur PC, pause, plein écran.
 - **Table** : ouvrir l'écran de la table, et donner les ingrédients de tapou. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
@@ -347,7 +348,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 2. **Premier prototype jouable** : l'écran test avec la pastèque ou la feuille qui court, caméra au milieu, collisions (eau, maison, jardin, personnages — voir § 12), entrer dans la maison avec l'écran noir.
 3. **L'histoire et le déroulement** : l'**animation du début** (Meurtue vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtue).
 4. **La carte** : premier essai fait (6 × 8 écrans, zones, chemin, rivière, maisons, gentils, monstres, animaux ; voir § 9) — **à tester avec Elena**. Reste : les ingrédients à ramasser, les bords entre les zones, la carte avec les nuages.
-5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes : clavier, manette, et sur tablette ou téléphone un **joystick visible** à l'écran et les boutons **X, Y, A, B** (décidé).
+5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes : clavier, manette, et sur tablette ou téléphone un **joystick visible** à l'écran et les boutons **X, Y, A, B** (décidé). Les boutons : **A** agir (ramasser, parler, entrer, s'asseoir), **B** retour (fermer, se relever), **X** boire, **Y** lancer (décidé). On **ramasse avec A** (décidé). Au clavier : Espace ou E, Échap, X, C ; pause P ou Échap ; plein écran F11 (fait).
 6. **Les potions, le sac et le livre** : l'écran de la table est fait (voir § 5) ; reste : ramasser, ranger dans le coffre, utiliser une potion (boire ou lancer).
 7. **Les combats et les monstres** : comment on tape, comment les monstres bougent, points et cœurs.
 8. **Le jour, la nuit et Meurtue** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtue casse, monstres de la nuit, réparation.

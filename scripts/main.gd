@@ -5,6 +5,9 @@ extends Node2D
 const Sol := preload("res://scripts/sol.gd")
 const Horloge := preload("res://scripts/horloge.gd")
 const EcranTable := preload("res://scripts/ecran_table.gd")
+const EcranPause := preload("res://scripts/ecran_pause.gd")
+const CommandesTactiles := preload("res://scripts/commandes_tactiles.gd")
+const TexteElena := preload("res://scripts/texte_elena.gd")
 ## La table du rez-de-chaussée, dans le dessin de la pièce : un clic dessus ouvre l'écran de la table.
 const TABLE := Rect2(190, 480, 1240, 630)
 const MANIFEST := "res://assets/manifest.json"
@@ -114,9 +117,40 @@ func _creer_commandes() -> void:
 		joy.axis = axes[action][0]
 		joy.axis_value = axes[action][1]
 		InputMap.action_add_event(action, joy)
+	# Les boutons (document du jeu § À résoudre A.5) : A agir, B retour, X boire, Y lancer,
+	# pause, plein écran. Sur tablette, les mêmes boutons sont à l'écran (commandes_tactiles.gd).
+	var boutons := {
+		"agir": [[KEY_SPACE, KEY_E], JOY_BUTTON_A],
+		"retour": [[KEY_ESCAPE], JOY_BUTTON_B],
+		"boire": [[KEY_X], JOY_BUTTON_X],
+		"lancer": [[KEY_C], JOY_BUTTON_Y],
+		"pause": [[KEY_P, KEY_ESCAPE], JOY_BUTTON_START],
+		"plein_ecran": [[KEY_F11], -1],
+	}
+	for action in boutons:
+		if InputMap.has_action(action):
+			continue
+		InputMap.add_action(action)
+		for code in boutons[action][0]:
+			var ev := InputEventKey.new()
+			ev.physical_keycode = code
+			InputMap.action_add_event(action, ev)
+		if boutons[action][1] >= 0:
+			var b := InputEventJoypadButton.new()
+			b.button_index = boutons[action][1]
+			InputMap.action_add_event(action, b)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		mettre_en_pause()
+		return
+	if event.is_action_pressed("plein_ecran"):
+		basculer_plein_ecran()
+		return
+	if event.is_action_pressed("agir"):
+		agir()
+		return
 	# Touche Tab : changer de personnage (pour tester avec Elena).
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
 		var autre := "pasteque" if joueur.personnage == "feuille" else "feuille"
@@ -521,6 +555,30 @@ func _creer_fondu() -> void:
 	if Godmode.actif:
 		aide.text += "  •  M : carte"
 
+	# Les boutons pause et plein écran, en haut à droite (sous l'horloge).
+	var boutons := HBoxContainer.new()
+	boutons.name = "BoutonsHaut"
+	boutons.add_theme_constant_override("separation", 30)
+	boutons.position = Vector2(get_viewport_rect().size.x - 420, 100)
+	hud.add_child(boutons)
+	for b in [["Pause", mettre_en_pause], ["Plein écran", basculer_plein_ecran]]:
+		var t = TexteElena.new()
+		t.couleurs = PackedStringArray(["jaune"])
+		t.taille = 30.0
+		t.contour = 3.0
+		t.texte = b[0]
+		t.mouse_filter = Control.MOUSE_FILTER_STOP
+		t.gui_input.connect(func(ev: InputEvent) -> void:
+			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+				b[1].call())
+		boutons.add_child(t)
+
+	# Le joystick et les boutons X Y A B, sur tablette et téléphone.
+	var tactile := CommandesTactiles.new()
+	tactile.name = "CommandesTactiles"
+	tactile.visible = DisplayServer.is_touchscreen_available()
+	add_child(tactile)
+
 
 func _fondu_noir() -> void:
 	_en_transition = true
@@ -550,6 +608,29 @@ func _total(d: Dictionary) -> int:
 	for k in d:
 		n += d[k]
 	return n
+
+
+## Bouton A : faire l'action de l'endroit où on est (pour l'instant : la table).
+## Plus tard : ramasser, parler aux gentils, s'asseoir…
+func agir() -> void:
+	if _dans_maison and TABLE.grow(160).has_point(joueur.position):
+		ouvrir_table()
+
+
+func mettre_en_pause() -> void:
+	if get_tree().paused:
+		return
+	add_child(EcranPause.new())
+
+
+## Plein écran : on y entre et on en sort avec le même bouton (ou F11).
+## Sur le Web, le navigateur ne l'accepte qu'après un clic ou une touche.
+func basculer_plein_ecran() -> void:
+	var mode := DisplayServer.window_get_mode()
+	if mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 
 ## L'écran de la table (fabriquer les potions). Le jeu est en pause pendant ce temps.
