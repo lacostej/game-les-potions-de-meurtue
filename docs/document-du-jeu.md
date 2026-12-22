@@ -343,13 +343,16 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
 
-## 14. Les crédits (décidé)
+## 14. Les crédits et l'écran de chargement (décidé)
 
 Une page de crédits, depuis la pause :
 - **Concept du jeu** : Elena
 - **Test** : Elena et Pappa (il n'y a pas encore de « & » dans les lettres d'Elena)
 - **Remplissage, codage et média** : Claude
+- **Moteur de jeu** : Godot Engine
 - **Modèle** : Anthropic, grâce au dur labeur de l'humanité pendant des milliers d'années.
+
+**L'écran de chargement** (pendant que le jeu se télécharge, à la place du logo de Godot) : fond noir, le titre dessiné par Elena (« Les potions de Meurtue », en un seul mot : le tiret de son dessin est enlevé, et ses petits dessins) et « Par Elena » écrit avec ses lettres.
 
 ---
 
@@ -414,4 +417,4 @@ Une page de crédits, depuis la pause :
 - [x] **Les objets du jeu** : gros rocher (forcho), mur de briques (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
 - [x] **Le chapeau noir** des gentils (haut-de-forme avec un ruban rouge)
 - [x] **Les animaux** : l'oiseau et le hibou (posés et qui volent), l'escargot
-- [x] **Le titre** « Les potions de Meur-tue », avec une potion, une étoile et les deux personnages du joueur (la feuille et la pastèque)
+- [x] **Le titre** « Les potions de Meurtue », avec une potion, une étoile et les deux personnages du joueur (la feuille et la pastèque)
