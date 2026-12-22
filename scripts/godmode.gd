@@ -200,6 +200,23 @@ func _ouvrir_table_au_demarrage() -> void:
 	ouvrir_table()
 
 
+func basculer_tactile() -> void:
+	var t := get_tree().current_scene.get_node_or_null("CommandesTactiles")
+	if t:
+		t.visible = not t.visible
+
+
+func mettre_pause() -> void:
+	_menu.visible = false
+	if get_tree().current_scene.has_method("mettre_en_pause"):
+		get_tree().current_scene.mettre_en_pause()
+
+
+func plein_ecran() -> void:
+	if get_tree().current_scene.has_method("basculer_plein_ecran"):
+		get_tree().current_scene.basculer_plein_ecran()
+
+
 func donner_tapou() -> void:
 	for id in Partie.recettes["tapou"]["ingredients"]:
 		Partie.ajouter_ingredient(id, 2)
@@ -304,6 +321,7 @@ func _creer_menu() -> void:
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou]]],
+		["Commandes", [["Joystick et boutons X Y A B", basculer_tactile], ["Pause", mettre_pause], ["Plein écran", plein_ecran]]],
 		["Lettres", [["Essai des lettres d'Elena", basculer_essai_lettres]]],
 	]:
 		var rang := HBoxContainer.new()

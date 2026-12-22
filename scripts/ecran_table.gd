@@ -46,7 +46,8 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+	if (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE) \
+			or event.is_action_pressed("retour"):
 		get_viewport().set_input_as_handled()
 		if _livre.visible:
 			fermer_livre()
