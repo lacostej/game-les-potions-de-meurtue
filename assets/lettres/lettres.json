@@ -1,5 +1,5 @@
 {
- "_info": "Les lettres d'Elena. hauteur_majuscule = hauteur d'une majuscule en pixels ; pour chaque caractère, 'ligne' = position de la ligne d'écriture (pixels depuis le haut de l'image). Les lettres avec accent (é, è, ê, à, ç…) sont composées : lettre + accent.",
+ "_info": "Les lettres d'Elena. hauteur_majuscule = hauteur d'une majuscule en pixels ; pour chaque caractère, 'ligne' = position de la ligne d'écriture (pixels depuis le haut de l'image). Les lettres avec accent (é, è, ê, à, ç, ë, ï…) sont composées : lettre + accent. Le w minuscule est le W majuscule en petit ; le tréma est fait avec deux points d'Elena.",
  "hauteur_majuscule": 200,
  "hauteur_minuscule": 116,
  "espace": 70,
@@ -401,12 +401,6 @@
    "largeur": 47,
    "hauteur": 48
   },
-  "@": {
-   "fichier": "signe_arobase.png",
-   "ligne": 112,
-   "largeur": 145,
-   "hauteur": 116
-  },
   ",": {
    "fichier": "signe_virgule.png",
    "ligne": 40,
@@ -442,12 +436,19 @@
    "ligne": 177,
    "largeur": 179,
    "hauteur": 174
+  },
+  "w": {
+   "fichier": "min_w.png",
+   "ligne": 123,
+   "largeur": 222,
+   "hauteur": 126
   }
  },
  "accents": {
   "aigu": "accent_aigu.png",
   "grave": "accent_grave.png",
-  "circonflexe": "accent_circonflexe.png"
+  "circonflexe": "accent_circonflexe.png",
+  "trema": "accent_trema.png"
  },
  "palette": {
   "bleu": [

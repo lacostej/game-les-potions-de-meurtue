@@ -7,6 +7,8 @@ AC={k:cv2.imread(f"{D}/{v}",-1) for k,v in P['accents'].items()}
 ref=np.median(np.vstack([cv2.cvtColor(im[...,:3],cv2.COLOR_BGR2LAB)[im[...,3]>200] for im in IM.values()]),0)
 COMPO={'é':('e','aigu'),'è':('e','grave'),'ê':('e','circonflexe'),'à':('a','grave'),'â':('a','circonflexe'),'ù':('u','grave'),
  'û':('u','circonflexe'),'ô':('o','circonflexe'),'î':('i','circonflexe'),'ç':('c','cedille'),
+ 'ä':('a','trema'),'ë':('e','trema'),'ï':('i','trema'),'ö':('o','trema'),'ü':('u','trema'),'ÿ':('y','trema'),
+ 'Ë':('E','trema'),'Ï':('I','trema'),'Ü':('U','trema'),
  'É':('E','aigu'),'È':('E','grave'),'Ê':('E','circonflexe'),'À':('A','grave'),'Ç':('C','cedille')}
 def couleur(im,nom):
     r,g,b=pal[nom]; t=cv2.cvtColor(np.uint8([[[b,g,r]]]),cv2.COLOR_BGR2LAB)[0,0].astype(np.float32)
@@ -26,15 +28,13 @@ def glyphe(c):
             a=IM[','].copy(); s=0.6; a=cv2.resize(a,None,fx=s,fy=s,interpolation=cv2.INTER_AREA)
             h,w=im.shape[:2]; ah,aw=a.shape[:2]; H=max(h,y1+ah-6)
             can=np.zeros((H,max(w,aw),4),np.uint8); poser(can,im,0,0); poser(can,a,max(0,(x0+x1)//2-aw//2),y1-6); return can,ligne
-        a=AC[acc]; s=min(1.0,0.55*lw/a.shape[1]) if base.islower() else min(1.0,0.7*lw/a.shape[1])
+        a=AC[acc]; cible=max(0.55*lw,0.5*P['hauteur_minuscule']) if base.islower() else max(0.7*lw,0.5*P['hauteur_majuscule'])
+        s=min(1.0,cible/a.shape[1])
         a=cv2.resize(a,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); ah,aw=a.shape[:2]
-        if base=='i': im=im.copy(); im[:y0+int((y1-y0)*0.28),:,3]=0; x0,y0,x1,y1=encre(im)   # on enlève le point du i
+        if base in ('i','I'): im=im.copy(); im[:y0+int((y1-y0)*0.28),:,3]=0; x0,y0,x1,y1=encre(im)   # on enlève le point du i
         gap=8; top=ah+gap-y0; top=max(0,top); h,w=im.shape[:2]
         can=np.zeros((h+top,max(w,aw),4),np.uint8); poser(can,im,0,top); poser(can,a,max(0,(x0+x1)//2-aw//2),top+y0-gap-ah)
         return can,ligne+top
-    if c=='w' and 'w' not in IM:     # pas encore de w minuscule : le W majuscule en petit
-        im=IM['W']; s=P['hauteur_minuscule']/P['hauteur_majuscule']; im=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_AREA)
-        return im,im.shape[0]-3
     g=P['glyphes'][c]; return IM[c],g['ligne']
 def contour(im,ep):
     k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*ep+1,2*ep+1)); A=np.pad(im,((ep,ep),(ep,ep),(0,0)))
