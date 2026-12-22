@@ -4,6 +4,9 @@ extends Node2D
 
 const Sol := preload("res://scripts/sol.gd")
 const Horloge := preload("res://scripts/horloge.gd")
+const EcranTable := preload("res://scripts/ecran_table.gd")
+## La table du rez-de-chaussée, dans le dessin de la pièce : un clic dessus ouvre l'écran de la table.
+const TABLE := Rect2(190, 480, 1240, 630)
 const MANIFEST := "res://assets/manifest.json"
 const DUREE_FONDU := 0.35
 const COULEUR_NUIT := Color(0.32, 0.36, 0.62)   ## la teinte du monde en pleine nuit
@@ -39,6 +42,7 @@ var _marqueur: Polygon2D
 
 func _ready() -> void:
 	_creer_commandes()
+	_surveiller_la_fenetre()
 	manifest = _lire_json(MANIFEST)
 	donnees = _lire_json(fichier_donnees)
 	_rng.seed = int(donnees.get("graine", 1))
@@ -61,6 +65,35 @@ func _process(_delta: float) -> void:
 
 
 # ---------------------------------------------------------------- commandes
+
+const DEPLACEMENTS := ["gauche", "droite", "haut", "bas"]
+var _js_relacher   # garde le rappel JavaScript en vie (version Web)
+
+
+## Quand la fenêtre perd le clavier (autre onglet, autre fenêtre), le navigateur
+## n'envoie pas « touche relâchée » : sans ça, le personnage continuerait à marcher
+## tout seul. On relâche donc toutes les touches de déplacement.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT \
+			or what == NOTIFICATION_APPLICATION_PAUSED:
+		relacher_les_touches()
+
+
+func relacher_les_touches() -> void:
+	for action in DEPLACEMENTS:
+		if InputMap.has_action(action):
+			Input.action_release(action)
+
+
+func _surveiller_la_fenetre() -> void:
+	if not OS.has_feature("web"):
+		return
+	_js_relacher = JavaScriptBridge.create_callback(func(_args: Array) -> void: relacher_les_touches())
+	var fenetre = JavaScriptBridge.get_interface("window")
+	var document = JavaScriptBridge.get_interface("document")
+	fenetre.addEventListener("blur", _js_relacher)
+	document.addEventListener("visibilitychange", _js_relacher)
+
 
 func _creer_commandes() -> void:
 	# Flèches + touches de position WASD (= ZQSD sur un clavier AZERTY) + manette.
@@ -88,6 +121,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
 		var autre := "pasteque" if joueur.personnage == "feuille" else "feuille"
 		joueur.choisir(autre, manifest)
+	# Dans la maison : un clic sur la table ouvre l'écran pour fabriquer les potions.
+	if _dans_maison and event is InputEventMouseButton and event.pressed \
+			and event.button_index == MOUSE_BUTTON_LEFT and TABLE.has_point(interieur.get_local_mouse_position()):
+		ouvrir_table()
+		return
 	# Mode test : M ouvre la carte ; sur la carte, un clic y emmène le joueur.
 	if not Godmode.actif:
 		return
@@ -512,6 +550,15 @@ func _total(d: Dictionary) -> int:
 	for k in d:
 		n += d[k]
 	return n
+
+
+## L'écran de la table (fabriquer les potions). Le jeu est en pause pendant ce temps.
+func ouvrir_table() -> void:
+	if get_node_or_null("EcranTable"):
+		return
+	var e := EcranTable.new()
+	e.name = "EcranTable"
+	add_child(e)
 
 
 func _creer_carte() -> void:

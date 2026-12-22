@@ -74,6 +74,11 @@ func _physics_process(_delta: float) -> bool:
 			var w: float = c.get_node("Sprite").texture.get_width()
 			var dx: float = c.global_position.x - j.global_position.x
 			verifier(dx > w * 0.6, "on ne peut pas traverser Caspied par le côté (écart=%d)" % dx)
+		1045:
+			# Bug : changer d'onglet pendant qu'on marche ; la touche reste « enfoncée ».
+			Input.action_press("droite")
+			main.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+			verifier(not Input.is_action_pressed("droite"), "en quittant la fenêtre, les touches sont relâchées")
 		1050:
 			print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 			quit(1 if echecs > 0 else 0)
