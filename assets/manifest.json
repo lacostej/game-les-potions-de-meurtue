@@ -1094,5 +1094,16 @@
    295
   ],
   "type": "meuble"
+ },
+ "interieur/meubles/cheminee.png": {
+  "taille": [
+   185,
+   380
+  ],
+  "pieds": [
+   92,
+   375
+  ],
+  "type": "meuble"
  }
 }
