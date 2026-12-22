@@ -1112,5 +1112,47 @@
    1200
   ],
   "type": "interface"
+ },
+ "interface/livre_ouvert.png": {
+  "taille": [
+   1600,
+   1064
+  ],
+  "type": "interface"
+ },
+ "interface/sac.png": {
+  "taille": [
+   196,
+   200
+  ],
+  "type": "interface"
+ },
+ "interface/fiole_vide.png": {
+  "taille": [
+   332,
+   400
+  ],
+  "type": "interface"
+ },
+ "interface/coeur_plein.png": {
+  "taille": [
+   167,
+   128
+  ],
+  "type": "interface"
+ },
+ "interface/coeur_demi.png": {
+  "taille": [
+   142,
+   128
+  ],
+  "type": "interface"
+ },
+ "interface/coeur_vide.png": {
+  "taille": [
+   147,
+   128
+  ],
+  "type": "interface"
  }
 }

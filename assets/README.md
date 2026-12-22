@@ -16,6 +16,9 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 | `objets/potions/` | Les 5 flacons de catégorie (160 px max) |
 | `objets/nourriture/` | Ce qui se mange (poisson mort…) |
 | `lettres/` | Les lettres d'Elena (une image par caractère, majuscules à 200 px de haut ; le w minuscule est le W en petit, le tréma deux points) + `lettres.json` : ligne d'écriture de chaque caractère, accents, espace, palette de 12 couleurs. Aperçu : `python3 outils/ecrire_elena.py` |
+| `interface/livre_ouvert.png` | Le livre ouvert, deux pages blanches (1600 px de large) |
+| `interface/sac.png`, `interface/fiole_vide.png` | Le sac (200 px de haut) et la fiole vide (400 px, l'intérieur est blanc comme du verre) |
+| `interface/coeur_plein.png`, `coeur_demi.png`, `coeur_vide.png` | Les cœurs (128 px de haut) |
 | `interface/livre_page_de_garde.png` | La page de garde du livre des potions (1200 px de haut, sans le titre) |
 | `objets/chapeau_noir.png` | Le chapeau des gentils (à poser sur les têtes) |
 | `ecrans/titre.png` | Le titre et ses petits dessins (1600 px de large) |
