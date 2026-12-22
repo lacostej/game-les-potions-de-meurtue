@@ -1,8 +1,8 @@
-# Les potions de Meurtu
+# Les potions de Meurtue
 
 Un jeu vidéo 2D imaginé et dessiné par **Elena** (8 ans), fabriqué avec son papa.
 
-On protège la nature contre **Meurtu**, une boule de poils au nez en petit pain qui casse tout la nuit. On ramasse des ingrédients, on fabrique des potions et on répare ce qu'il abîme.
+On protège la nature contre **Meurtue**, une boule de poils au nez en petit pain qui casse tout la nuit. On ramasse des ingrédients, on fabrique des potions et on répare ce qu'il abîme.
 
 ## Technique
 

@@ -7,7 +7,7 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 | Dossier | Contenu |
 |---|---|
 | `personnages/joueur/` | La pastèque et la feuille : `assis`, `debout`, `court` |
-| `personnages/meurtu/` | Meurtu : `debout`, `court` |
+| `personnages/meurtue/` | Meurtue : `debout`, `court` |
 | `personnages/monstres/` | Caspied (forêt), Mailliau (magie), Scorpio (désert), Goutu (eau), Caibu (montagne) |
 | `personnages/gentils/` | Noï, Plana, Labo, Patata, Casrol, Cascoutau, l'ours |
 | `personnages/animaux/` | Oiseau et hibou (posés et `_vole`), escargot |
@@ -31,7 +31,7 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
   |---|---|
   | joueur debout | 200 px |
   | monstres | 170 px |
-  | Meurtu | 240 px |
+  | Meurtue | 240 px |
   | gentils | 180 px |
   | animaux | 70–150 px |
   | rocher, mur | 170–200 px |

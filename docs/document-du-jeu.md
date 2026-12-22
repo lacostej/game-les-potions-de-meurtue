@@ -11,8 +11,8 @@
 - **Caméra** : le personnage reste **toujours au milieu de l'écran** et le monde défile autour, comme dans Among Us. Dans la maison, chaque étage tient sur un écran : la caméra peut rester fixe (proposition).
 - Monde imaginaire, très coloré : plantes, champignons et nourritures inconnues, maisons aux formes bizarres (tordues, arrondies…).
 - On joue **seul** pour l'instant (décidé). Le jeu à plusieurs viendra peut-être plus tard.
-- On protège la nature contre le méchant, **Meurtu**, qui la casse.
-- **But du jeu** : avoir toutes les potions, tous les objets… puis combattre Meurtu.
+- On protège la nature contre le méchant, **Meurtue**, qui la casse.
+- **But du jeu** : avoir toutes les potions, tous les objets… puis combattre Meurtue.
 - **On ne saute pas** (vue du dessus).
 - Inspirations : Botanicula, Stardew Valley, Zelda: Link's Awakening, Animal Crossing, Among Us.
 
@@ -33,7 +33,7 @@ Ils n'ont **pas de maison** (décidé) : ils se trouvent dehors, dans le monde.
 Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 **Les chapeaux volés** (décidé) :
-- Tous les gentils avaient **le même chapeau noir** sur la tête. Au début du jeu, **Meurtu leur a volé leurs chapeaux** et nous a **volé presque toutes les pages du livre des potions** : c'est l'**animation du début**.
+- Tous les gentils avaient **le même chapeau noir** sur la tête. Au début du jeu, **Meurtue leur a volé leurs chapeaux** et nous a **volé presque toutes les pages du livre des potions** : c'est l'**animation du début**.
 - Depuis, les gentils sont **tristes**.
 - Quand on les retrouve, on leur **rend leur chapeau**, et ils nous donnent des **pages du livre des potions** (décidé).
 - **Où sont les chapeaux** (décidé) : certains sont **sur la tête des monstres** (on les récupère quand on bat le monstre), d'autres sont dans des **coffres** cachés dans le monde.
@@ -48,7 +48,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Cascoutau | Cactus vert à taches | Dans le **désert** |
 | L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; il donne du **miel** contre des **baies** (il n'a pas de chapeau à récupérer) | Dans sa **grotte** (en bas à droite de la carte) |
 
-### Le méchant : Meurtu (« tu meurs »)
+### Le méchant : Meurtue (« tu meurs »)
 - Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
 - Dessins : **debout** et **qui court** (faits). Il **ne s'assoit pas**.
 - Au début du jeu, il **vole les chapeaux noirs des gentils** et **presque toutes les pages du livre des potions** (voir « Les gentils »).
@@ -58,8 +58,8 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Il **ne casse pas la maison si on y est**, seulement si on n'y est pas.
 - Sa **maison** : ronde et jaune avec des cornes rouges (dessinée sur la carte).
 
-### Les petits monstres (créés par Meurtu)
-**Un monstre par zone** (décidé). Quand on bat un monstre, il **revient** plus tard (Meurtu en laisse chaque nuit), mais **sans chapeau** : il refait des bêtises et laisse encore des ingrédients (décidé).
+### Les petits monstres (créés par Meurtue)
+**Un monstre par zone** (décidé). Quand on bat un monstre, il **revient** plus tard (Meurtue en laisse chaque nuit), mais **sans chapeau** : il refait des bêtises et laisse encore des ingrédients (décidé).
 
 | Nom | Zone | Description | Dessins |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Une **table orange avec 2 chaises**.
 - Une **cheminée** (verte, avec un feu de bois, une hotte vert foncé marquée « CHEMINÉE » et de la fumée jaune) et une **bibliothèque** (avec les livres « Potions », « Cool », « Bien »…), pour **décorer** (décidé ; dessinées par Elena). Elles seront placées quand on pourra monter à l'étage, plutôt sur le mur vide à gauche (proposition).
 
-**Début du jeu** : on apparaît à l'étage, dans le lit. On descend et on trouve le livre des potions sur la table : Meurtu a volé presque toutes les pages, il n'en reste que quelques-unes.
+**Début du jeu** : on apparaît à l'étage, dans le lit. On descend et on trouve le livre des potions sur la table : Meurtue a volé presque toutes les pages, il n'en reste que quelques-unes.
 
 ### La maison de l'ours : une grotte (dessinée par Elena)
 - **Dehors** : une grotte grise en forme de montagne, avec des **piques** qui pendent au-dessus de l'entrée. Elena a fait des rayures pour économiser l'encre et bien voir les piques ; dans le jeu, le gris de sa zone montagne est mis derrière les rayures (décidé). On voit l'intérieur par l'entrée : le lit, l'étagère avec le pot de miel.
@@ -128,7 +128,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 ## 5. Le livre des potions
 
-- Meurtu a volé **presque toutes les pages**. Les **gentils** nous les rendent quand on leur rend leur chapeau (décidé). On ne peut fabriquer une potion que si on a sa page.
+- Meurtue a volé **presque toutes les pages**. Les **gentils** nous les rendent quand on leur rend leur chapeau (décidé). On ne peut fabriquer une potion que si on a sa page.
 - **Les pages du début** (décidé) : il reste **quelques pages** dans le livre, juste celles qu'il faut pour **battre les 2 monstres les plus proches de la maison** : **Caspied** (forêt) et **Mailliau** (zone magique) (décidé). Comme ça, on récupère les premiers chapeaux et l'histoire peut commencer. Ce sont les pages de **tapou** 💪 et **pikou** ☠️ (décidé). Leurs ingrédients se trouvent **tout autour de la maison** (jardin et forêt) et **repoussent** : on peut toujours les refaire, on n'est **jamais bloqué**. Le coffre à ingrédients commence **vide**.
 - **Page 1** : la liste de toutes les potions avec leur nom, le symbole de leur catégorie et les symboles des ingrédients.
   - Si on a un ingrédient (dans le sac ou dans la maison), son symbole **s'allume en couleur**.
@@ -195,7 +195,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | douçou | fraise, miel, carotte, noisette | boire ⚡ | Rend tous les cœurs |
 | florie | fleur bleue, goutte de rosée, feuille argentée, moustache de léopard | lancer 🌍 | Répare les **arbustes** (coupés, brûlés, en barbe à papa) et le **jardin** |
 | sylvo | racine tordue, mousse de lune, goutte de rosée, noisette | lancer 🌍 | Répare les **arbres** : cassés, **brûlés** ou **en sucre d'orge** |
-| gardou | trèfle à 4 feuilles, champignon lumineux, feuille argentée, plume d'oiseau | lancer ⏳ une nuit | Meurtu ne peut pas casser le jardin cette nuit |
+| gardou | trèfle à 4 feuilles, champignon lumineux, feuille argentée, plume d'oiseau | lancer ⏳ une nuit | Meurtue ne peut pas casser le jardin cette nuit |
 
 ### 💪 Force
 | Nom | Ingrédients | Comment | Effet |
@@ -220,7 +220,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 |---|---|---|---|
 | lumio | champignon lumineux, goutte de rosée, fleur bleue, œil d'araignée | boire ⏳ jusqu'au matin | Une lumière autour de toi pour voir dans le noir |
 | malinou | plume de hibou, noisette, feuille argentée, trèfle à 4 feuilles | boire ⏳ 1 min | Les ingrédients et objets cachés brillent |
-| pista | œil d'araignée, mousse de lune, poil de monstre, champignon lumineux | boire ⏳ jusqu'au matin | On voit les traces de pas de Meurtu, qui mènent vers sa cachette |
+| pista | œil d'araignée, mousse de lune, poil de monstre, champignon lumineux | boire ⏳ jusqu'au matin | On voit les traces de pas de Meurtue, qui mènent vers sa cachette |
 | bavardo | moustache de léopard, miel, plume d'oiseau, fleur bleue | boire ⭐ | On comprend les animaux pour toujours ; ils donnent des indices |
 | savora | plume de hibou, mousse de lune, caillou brillant, miel | lancer ⚡ *(proposition)* | **Réveille les animaux qui dorment** (endormis par le venin de Scorpio) et **l'ours** (endormi par Mailliau) |
 
@@ -251,7 +251,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 | **Jardin du joueur** | carotte, fraise | On les **plante** et on attend qu'elles poussent (la potion poussou les fait pousser tout de suite) |
 | **Maison du joueur** | lait pourri | Du lait laissé trop longtemps dans le **frigo** pourrit |
 | **Pré aux fleurs** | fleur bleue, goutte de rosée | La rosée se trouve **le matin**, sur les fleurs |
-| **Forêt** | noisette, racine tordue, ortie piquante, champignon noir | Le champignon noir pousse plutôt du côté sombre, vers la maison de Meurtu |
+| **Forêt** | noisette, racine tordue, ortie piquante, champignon noir | Le champignon noir pousse plutôt du côté sombre, vers la maison de Meurtue |
 | **Forêt, la nuit** | champignon lumineux | Il ne brille et ne se voit que **la nuit** |
 | **Lac et rivière** | bave d'escargot | Les escargots vivent au bord de l'eau ; on ramasse la bave qu'ils laissent |
 | **Plage** | caillou brillant | Trouvé par terre, dans le sable |
@@ -277,14 +277,14 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Durée** (décidé) : le **jour** dure **15 minutes**, la **nuit** dure **10 minutes**. Une journée complète fait donc 25 minutes.
 - Le soir, le monde **s'assombrit doucement** pendant 2 minutes ; à la fin de la nuit, il s'éclaircit pendant 2 minutes. Une petite **horloge** (soleil ou lune) en haut à droite montre le temps qui reste (provisoire, en attendant le dessin d'Elena).
 - **Il fait sombre la nuit** (la potion lumio éclaire autour du personnage).
-- Meurtu vient la nuit et casse la nature ; on répare avec les potions.
+- Meurtue vient la nuit et casse la nature ; on répare avec les potions.
 - Idée : la nature abîmée **devient grise** et retrouve ses couleurs quand on la répare (proposition, testée sur l'écran test).
 - Si on dort dans la maison, elle est protégée, mais le jardin et la forêt peuvent être abîmés.
 
 ## 9. La carte et le monde
 
 - La carte dessinée par Elena donne **l'idée générale du monde et de ses grandes zones** :
-  - en haut à gauche : la **maison de Meurtu** (ronde, jaune, cornes rouges) ;
+  - en haut à gauche : la **maison de Meurtue** (ronde, jaune, cornes rouges) ;
   - en haut à droite : la **plage et la mer** (coquillages, filet, poissons) ;
   - au milieu : la **forêt** le long d'un chemin jaune, qui mène à la **maison du joueur** (à droite, au bout du chemin) ;
   - le **pré aux fleurs** ;
@@ -342,12 +342,12 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 1. [x] **Choisir l'outil** : Godot 4.8 + version Web sur GitHub Pages (voir § 11).
 2. **Premier prototype jouable** : l'écran test avec la pastèque ou la feuille qui court, caméra au milieu, collisions (eau, maison, jardin, personnages — voir § 12), entrer dans la maison avec l'écran noir.
-3. **L'histoire et le déroulement** : l'**animation du début** (Meurtu vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtu).
+3. **L'histoire et le déroulement** : l'**animation du début** (Meurtue vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtue).
 4. **La carte** : premier essai fait (6 × 8 écrans, zones, chemin, rivière, maisons, gentils, monstres, animaux ; voir § 9) — **à tester avec Elena**. Reste : les ingrédients à ramasser, les bords entre les zones, la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes (clavier, manette, tablette ?).
 6. **Les potions, le sac et le livre** : ramasser, ranger dans le coffre, fabriquer une potion à la table (voir § 5), l'utiliser (boire ou lancer).
 7. **Les combats et les monstres** : comment on tape, comment les monstres bougent, points et cœurs.
-8. **Le jour, la nuit et Meurtu** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtu casse, monstres de la nuit, réparation.
+8. **Le jour, la nuit et Meurtue** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtue casse, monstres de la nuit, réparation.
 9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.
 10. **La musique et les sons** : une musique par zone ? La nuit ? Sons des potions, des pas, des portes… Elena pourrait enregistrer des sons ou des petites mélodies.
 11. **Les écrans** : écran titre, choix du personnage et du nom, pause.
@@ -361,7 +361,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
    - Combien de chapeaux sur les monstres, combien dans les coffres ? Les monstres portent-ils le chapeau sur leur dessin (l'ordinateur peut le poser sur leur tête) ?
    - **Noï** est dessiné **avec** son chapeau noir : faut-il un dessin de Noï sans chapeau ? Et des gentils **tristes** (dessins ou juste une petite larme) ?
    - Avant, on donnait de la **nourriture** aux gentils : c'est remplacé par le chapeau, ou on garde les deux ?
-2. **La fin** : le combat se passe-t-il à la maison de Meurtu ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
+2. **La fin** : le combat se passe-t-il à la maison de Meurtue ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
 3. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
 4. **Battre un monstre** : n'importe quelle potion de force et n'importe quelle potion de mort, ou une paire précise ? Combien de temps après avoir bu la potion de force peut-on lancer la potion de mort (la force dure 1 min) ? Peut-on aussi taper un monstre sans potion (la potion tapou parle de « coups ») ? Et que fait une potion de mort lancée **sans** avoir bu de force (rien, ou seulement l'effet écrit, comme le nuage puant de fumor) ?
 5. *(Plus tard)* **Les chiffres du jeu** : combien de points pour un monstre battu ? Combien de choses dans le sac avant costo ? Combien de temps pour qu'une plante repousse ?
@@ -375,12 +375,12 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 5. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
 6. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
 7. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
-8. [ ] *(Plus tard)* **La maison de Meurtu** en grand (pour la fin du jeu ; pour l'instant elle n'est que sur la carte)
+8. [ ] *(Plus tard)* **La maison de Meurtue** en grand (pour la fin du jeu ; pour l'instant elle n'est que sur la carte)
 
 ### D. Les dessins déjà faits
 
 - [x] Gentils : Noï, Plana, Labo, Patata, Casrol, Cascoutau
-- [x] Meurtu debout et qui court
+- [x] Meurtue debout et qui court
 - [x] Joueur : la pastèque et la feuille (assis, debout, qui court)
 - [x] Monstres : Caspied (assis, debout, qui court) ; Mailliau, Scorpio, Goutu, Caibu (debout, qui court)
 - [x] Maison du joueur : extérieur, rez-de-chaussée, étage ; le **poké-coffre** (coffre à ingrédients) ; la **cheminée** verte du toit ; la **cheminée** et la **bibliothèque** de l'étage

@@ -16,7 +16,7 @@
  ],
  "zones": [
   {
-   "nom": "meurtu",
+   "nom": "meurtue",
    "sol": "terre",
    "rect": [
     0,
@@ -211,7 +211,7 @@
    "ecart": 220
   },
   {
-   "zone": "meurtu",
+   "zone": "meurtue",
    "textures": [
     "decor/arbre_3.png"
    ],
@@ -266,7 +266,7 @@
    10426,
    4700
   ],
-  "Maison de Meurtu": [
+  "Maison de Meurtue": [
    1440,
    2150
   ],
@@ -317,7 +317,7 @@
    ]
   },
   {
-   "texture": "decor/maison_meurtu.png",
+   "texture": "decor/maison_meurtue.png",
    "x": 1440,
    "y": 1900,
    "type": "batiment"

@@ -65,7 +65,7 @@
   ],
   "type": "joueur"
  },
- "personnages/meurtu/debout.png": {
+ "personnages/meurtue/debout.png": {
   "taille": [
    256,
    246
@@ -76,7 +76,7 @@
   ],
   "type": "mechant"
  },
- "personnages/meurtu/court.png": {
+ "personnages/meurtue/court.png": {
   "taille": [
    242,
    272
@@ -329,7 +329,7 @@
   ],
   "type": "batiment"
  },
- "decor/maison_meurtu.png": {
+ "decor/maison_meurtue.png": {
   "taille": [
    369,
    488

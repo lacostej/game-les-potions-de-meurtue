@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hsm4jusxhyuk"
-path="res://.godot/imported/debout.png-88a42b1e5ee91ef1917a1a763119f03e.ctex"
+uid="uid://bhu2n8mlckq7"
+path="res://.godot/imported/debout.png-f71012d641cb82d8f82bfcfb0164476a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/personnages/meurtu/debout.png"
-dest_files=["res://.godot/imported/debout.png-88a42b1e5ee91ef1917a1a763119f03e.ctex"]
+source_file="res://assets/personnages/meurtue/debout.png"
+dest_files=["res://.godot/imported/debout.png-f71012d641cb82d8f82bfcfb0164476a.ctex"]
 
 [params]
 
