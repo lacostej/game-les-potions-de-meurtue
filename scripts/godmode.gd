@@ -39,6 +39,8 @@ func _ready() -> void:
 		print("Mode test actif : F1 pour le menu.")
 		_creer_menu()
 		Partie.change.connect(_rafraichir)
+		if scene_demandee() == "table":
+			_ouvrir_table_au_demarrage.call_deferred()
 
 
 ## Le mode test est-il demandé ?
@@ -181,6 +183,41 @@ func basculer_carte() -> void:
 		scene.basculer_carte()
 
 
+## Mode test : l'écran de la table (fabriquer les potions), par-dessus le jeu.
+## Aussi avec ?godmode=true&scene=table dans l'adresse, ou -- --godmode --scene=table.
+func ouvrir_table() -> void:
+	_menu.visible = false
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("ouvrir_table"):
+		scene.ouvrir_table()
+	else:
+		get_tree().root.add_child(load("res://scripts/ecran_table.gd").new())
+
+
+func _ouvrir_table_au_demarrage() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	ouvrir_table()
+
+
+func donner_tapou() -> void:
+	for id in Partie.recettes["tapou"]["ingredients"]:
+		Partie.ajouter_ingredient(id, 2)
+
+
+static func scene_demandee() -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--scene="):
+			return a.substr(8)
+	if OS.has_feature("web"):
+		var recherche = JavaScriptBridge.eval("window.location.search", true)
+		if recherche != null:
+			for morceau in String(recherche).trim_prefix("?").split("&"):
+				if morceau.begins_with("scene="):
+					return morceau.substr(6)
+	return ""
+
+
 ## Mode test : une page qui montre les lettres d'Elena (scripts/texte_elena.gd).
 var _essai_lettres: CanvasLayer
 
@@ -266,6 +303,7 @@ func _creer_menu() -> void:
 		["Aller", [["Dans la maison", aller_dans_la_maison], ["Dehors", aller_dehors], ["Carte (M)", basculer_carte]]],
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
+		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou]]],
 		["Lettres", [["Essai des lettres d'Elena", basculer_essai_lettres]]],
 	]:
 		var rang := HBoxContainer.new()

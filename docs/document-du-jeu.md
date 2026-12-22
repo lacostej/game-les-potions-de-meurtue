@@ -140,11 +140,11 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
   - **ce que fait la potion**, avec une phrase simple et un petit dessin.
 
 ### Fabriquer une potion (décidé)
-1. Dans la maison, on **clique sur la table**.
-2. L'écran montre **le livre des potions à gauche**, **une fiole vide au milieu**, et **la grille des ingrédients à droite** (ceux du coffre et du sac).
-3. Dans le livre, on **choisit une recette** : sa page s'ouvre, avec les symboles des ingrédients qu'il faut.
-4. À droite, on **choisit les ingrédients** et on les **met dans la fiole**.
-5. Quand les **4 ingrédients** sont dans la fiole, **la potion est fabriquée**.
+1. Dans la maison, on **clique sur la table** : l'écran de la table s'ouvre (le jeu est en pause).
+2. On y voit **le livre fermé** à gauche (sa page de garde), **la fiole vide** au milieu avec **4 ronds** en dessous, et à droite **une page avec tous les ingrédients** et combien on en a (ceux du coffre et du sac ; en gris ceux qu'on n'a pas).
+3. Un **clic sur le livre** l'ouvre en grand : la **liste des potions** sur la page de gauche (en gris celles dont la page a été volée), la **recette** choisie sur la page de droite, et le bouton **« Choisir »**.
+4. Le livre se referme ; le nom de la potion s'écrit au-dessus de la fiole et **ses 4 ingrédients apparaissent en gris dans les ronds**, pour se souvenir quoi mettre.
+5. On **clique sur les ingrédients** de la page de droite pour les **mettre dans la fiole** (un clic sur un rond ressort l'ingrédient). Quand les **4** y sont, **la potion est faite**.
 
 - **Les fioles vides** : on en a **autant qu'on veut** (décidé).
 
@@ -332,6 +332,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **F1** ouvre le menu de test : donner des pages du livre et des ingrédients, remplir ou vider les cœurs, mettre le jour ou la nuit, accélérer le temps, aller dans la maison, **traverser tout**, **vue de loin**, **aller à un lieu** (maison, forêt, plage, lac…), recommencer une partie.
 - **M** ouvre la **carte** : tout le monde sur un écran, avec le nom des lieux et un rond rouge pour le joueur. **Un clic** emmène le joueur à cet endroit.
 - **Essai des lettres d'Elena** : une page qui montre des textes écrits avec ses lettres.
+- **Table** : ouvrir l'écran de la table, et donner les ingrédients de tapou. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
@@ -346,13 +347,13 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 2. **Premier prototype jouable** : l'écran test avec la pastèque ou la feuille qui court, caméra au milieu, collisions (eau, maison, jardin, personnages — voir § 12), entrer dans la maison avec l'écran noir.
 3. **L'histoire et le déroulement** : l'**animation du début** (Meurtue vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtue).
 4. **La carte** : premier essai fait (6 × 8 écrans, zones, chemin, rivière, maisons, gentils, monstres, animaux ; voir § 9) — **à tester avec Elena**. Reste : les ingrédients à ramasser, les bords entre les zones, la carte avec les nuages.
-5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes (clavier, manette, tablette ?).
-6. **Les potions, le sac et le livre** : ramasser, ranger dans le coffre, fabriquer une potion à la table (voir § 5), l'utiliser (boire ou lancer).
+5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes : clavier, manette, et sur tablette ou téléphone un **joystick visible** à l'écran et les boutons **X, Y, A, B** (décidé).
+6. **Les potions, le sac et le livre** : l'écran de la table est fait (voir § 5) ; reste : ramasser, ranger dans le coffre, utiliser une potion (boire ou lancer).
 7. **Les combats et les monstres** : comment on tape, comment les monstres bougent, points et cœurs.
 8. **Le jour, la nuit et Meurtue** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtue casse, monstres de la nuit, réparation.
 9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.
 10. **La musique et les sons** : une musique par zone ? La nuit ? Sons des potions, des pas, des portes… Elena pourrait enregistrer des sons ou des petites mélodies.
-11. **Les écrans** : écran titre, choix du personnage et du nom, pause.
+11. **Les écrans** : écran titre, choix du personnage et du nom, **pause** : un mode pause pour arrêter le jeu et le reprendre (décidé). Un moyen de passer en **plein écran** et d'en sortir (décidé).
 12. **La sauvegarde** : pouvoir arrêter et reprendre la partie.
 13. **Tester avec Elena** à chaque étape.
 
@@ -371,13 +372,14 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 ### C. Les dessins à faire (par ordre de priorité)
 
 1. [ ] **L'interface** : symboles « boire » et « lancer », symboles des 4 sortes d'effets (le livre, le sac, les cœurs et la fiole vide sont faits)
-2. [ ] *(À décider)* Un **fond** pour l'écran titre, ou le titre seul suffit
-3. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
-4. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
-5. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
-6. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
-7. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
-8. [ ] *(Plus tard)* **La maison de Meurtue** en grand (pour la fin du jeu ; pour l'instant elle n'est que sur la carte)
+2. [ ] **Les commandes à l'écran** (tablette, téléphone) : le **joystick** (un rond et sa boule), les 4 boutons **X, Y, A, B**, le bouton **pause** et le bouton **plein écran**
+3. [ ] *(À décider)* Un **fond** pour l'écran titre, ou le titre seul suffit
+4. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
+5. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
+6. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
+7. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
+8. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
+9. [ ] *(Plus tard)* **La maison de Meurtue** en grand (pour la fin du jeu ; pour l'instant elle n'est que sur la carte)
 
 ### D. Les dessins déjà faits
 
