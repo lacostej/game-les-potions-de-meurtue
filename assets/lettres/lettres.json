@@ -1,5 +1,5 @@
 {
- "_info": "Les lettres d'Elena. hauteur_majuscule = hauteur d'une majuscule en pixels ; pour chaque caractère, 'ligne' = position de la ligne d'écriture (pixels depuis le haut de l'image). Les lettres avec accent (é, è, ê, à, ç, ë, ï…) sont composées : lettre + accent. Le w minuscule est le W majuscule en petit ; le tréma est fait avec deux points d'Elena.",
+ "_info": "Les lettres d'Elena. hauteur_majuscule = hauteur d'une majuscule en pixels ; pour chaque caractère, 'ligne' = position de la ligne d'écriture (pixels depuis le haut de l'image). Les lettres avec accent (é, è, ê, à, ç, ë, ï…) sont composées : lettre + accent. Le w minuscule est le W majuscule en petit ; le tréma est fait avec deux points d'Elena. Chaque image a une marge transparente ('marge') pour le contour ; 'encre' = le rectangle du dessin dans l'image [x0, y0, x1, y1] ; 'reference_luminance' = la clarté moyenne du vert d'Elena (pour recolorier).",
  "hauteur_majuscule": 200,
  "hauteur_minuscule": 116,
  "espace": 70,
@@ -7,448 +7,918 @@
  "glyphes": {
   "A": {
    "fichier": "maj_a.png",
-   "ligne": 167,
-   "largeur": 208,
-   "hauteur": 171
+   "ligne": 191,
+   "largeur": 256,
+   "hauteur": 219,
+   "encre": [
+    27,
+    27,
+    229,
+    192
+   ]
   },
   "B": {
    "fichier": "maj_b.png",
-   "ligne": 245,
-   "largeur": 176,
-   "hauteur": 249
+   "ligne": 269,
+   "largeur": 224,
+   "hauteur": 297,
+   "encre": [
+    27,
+    27,
+    196,
+    270
+   ]
   },
   "C": {
    "fichier": "maj_c.png",
-   "ligne": 181,
-   "largeur": 163,
-   "hauteur": 185
+   "ligne": 205,
+   "largeur": 211,
+   "hauteur": 233,
+   "encre": [
+    27,
+    27,
+    184,
+    206
+   ]
   },
   "D": {
    "fichier": "maj_d.png",
-   "ligne": 203,
-   "largeur": 174,
-   "hauteur": 207
+   "ligne": 227,
+   "largeur": 222,
+   "hauteur": 255,
+   "encre": [
+    27,
+    28,
+    194,
+    228
+   ]
   },
   "E": {
    "fichier": "maj_e.png",
-   "ligne": 225,
-   "largeur": 193,
-   "hauteur": 229
+   "ligne": 249,
+   "largeur": 241,
+   "hauteur": 277,
+   "encre": [
+    27,
+    27,
+    213,
+    250
+   ]
   },
   "F": {
    "fichier": "maj_f.png",
-   "ligne": 214,
-   "largeur": 169,
-   "hauteur": 218
+   "ligne": 238,
+   "largeur": 217,
+   "hauteur": 266,
+   "encre": [
+    27,
+    27,
+    190,
+    239
+   ]
   },
   "G": {
    "fichier": "maj_g.png",
-   "ligne": 180,
-   "largeur": 160,
-   "hauteur": 184
+   "ligne": 204,
+   "largeur": 208,
+   "hauteur": 232,
+   "encre": [
+    27,
+    28,
+    182,
+    204
+   ]
   },
   "H": {
    "fichier": "maj_h.png",
-   "ligne": 189,
-   "largeur": 151,
-   "hauteur": 193
+   "ligne": 213,
+   "largeur": 199,
+   "hauteur": 241,
+   "encre": [
+    27,
+    27,
+    172,
+    214
+   ]
   },
   "I": {
    "fichier": "maj_i.png",
-   "ligne": 218,
-   "largeur": 74,
-   "hauteur": 222
+   "ligne": 242,
+   "largeur": 122,
+   "hauteur": 270,
+   "encre": [
+    27,
+    27,
+    95,
+    243
+   ]
   },
   "J": {
    "fichier": "maj_j.png",
-   "ligne": 179,
-   "largeur": 202,
-   "hauteur": 183
+   "ligne": 203,
+   "largeur": 250,
+   "hauteur": 231,
+   "encre": [
+    27,
+    27,
+    223,
+    204
+   ]
   },
   "K": {
    "fichier": "maj_k.png",
-   "ligne": 258,
-   "largeur": 229,
-   "hauteur": 262
+   "ligne": 282,
+   "largeur": 277,
+   "hauteur": 310,
+   "encre": [
+    27,
+    27,
+    250,
+    282
+   ]
   },
   "L": {
    "fichier": "maj_l.png",
-   "ligne": 204,
-   "largeur": 166,
-   "hauteur": 208
+   "ligne": 228,
+   "largeur": 214,
+   "hauteur": 256,
+   "encre": [
+    27,
+    27,
+    187,
+    229
+   ]
   },
   "M": {
    "fichier": "maj_m.png",
-   "ligne": 206,
-   "largeur": 207,
-   "hauteur": 210
+   "ligne": 230,
+   "largeur": 255,
+   "hauteur": 258,
+   "encre": [
+    27,
+    27,
+    228,
+    231
+   ]
   },
   "N": {
    "fichier": "maj_n.png",
-   "ligne": 207,
-   "largeur": 223,
-   "hauteur": 211
+   "ligne": 231,
+   "largeur": 271,
+   "hauteur": 259,
+   "encre": [
+    27,
+    27,
+    244,
+    232
+   ]
   },
   "O": {
    "fichier": "maj_o.png",
-   "ligne": 191,
-   "largeur": 200,
-   "hauteur": 195
+   "ligne": 215,
+   "largeur": 248,
+   "hauteur": 243,
+   "encre": [
+    27,
+    27,
+    221,
+    216
+   ]
   },
   "P": {
    "fichier": "maj_p.png",
-   "ligne": 197,
-   "largeur": 153,
-   "hauteur": 201
+   "ligne": 221,
+   "largeur": 201,
+   "hauteur": 249,
+   "encre": [
+    27,
+    28,
+    174,
+    222
+   ]
   },
   "Q": {
    "fichier": "maj_q.png",
-   "ligne": 201,
-   "largeur": 208,
-   "hauteur": 205
+   "ligne": 225,
+   "largeur": 256,
+   "hauteur": 253,
+   "encre": [
+    27,
+    28,
+    229,
+    226
+   ]
   },
   "R": {
    "fichier": "maj_r.png",
-   "ligne": 192,
-   "largeur": 172,
-   "hauteur": 196
+   "ligne": 216,
+   "largeur": 220,
+   "hauteur": 244,
+   "encre": [
+    27,
+    27,
+    193,
+    217
+   ]
   },
   "S": {
    "fichier": "maj_s.png",
-   "ligne": 189,
-   "largeur": 134,
-   "hauteur": 193
+   "ligne": 213,
+   "largeur": 182,
+   "hauteur": 241,
+   "encre": [
+    27,
+    27,
+    156,
+    214
+   ]
   },
   "T": {
    "fichier": "maj_t.png",
-   "ligne": 183,
-   "largeur": 173,
-   "hauteur": 187
+   "ligne": 207,
+   "largeur": 221,
+   "hauteur": 235,
+   "encre": [
+    27,
+    27,
+    193,
+    208
+   ]
   },
   "U": {
    "fichier": "maj_u.png",
-   "ligne": 164,
-   "largeur": 187,
-   "hauteur": 168
+   "ligne": 188,
+   "largeur": 235,
+   "hauteur": 216,
+   "encre": [
+    27,
+    27,
+    208,
+    189
+   ]
   },
   "V": {
    "fichier": "maj_v.png",
-   "ligne": 178,
-   "largeur": 224,
-   "hauteur": 182
+   "ligne": 202,
+   "largeur": 272,
+   "hauteur": 230,
+   "encre": [
+    27,
+    27,
+    245,
+    204
+   ]
   },
   "W": {
    "fichier": "maj_w.png",
-   "ligne": 213,
-   "largeur": 383,
-   "hauteur": 217
+   "ligne": 237,
+   "largeur": 431,
+   "hauteur": 265,
+   "encre": [
+    27,
+    28,
+    403,
+    238
+   ]
   },
   "X": {
    "fichier": "maj_x.png",
-   "ligne": 229,
-   "largeur": 218,
-   "hauteur": 233
+   "ligne": 253,
+   "largeur": 266,
+   "hauteur": 281,
+   "encre": [
+    27,
+    27,
+    239,
+    254
+   ]
   },
   "Y": {
    "fichier": "maj_y.png",
-   "ligne": 280,
-   "largeur": 247,
-   "hauteur": 284
+   "ligne": 304,
+   "largeur": 295,
+   "hauteur": 332,
+   "encre": [
+    27,
+    27,
+    268,
+    305
+   ]
   },
   "Z": {
    "fichier": "maj_z.png",
-   "ligne": 275,
-   "largeur": 264,
-   "hauteur": 279
+   "ligne": 299,
+   "largeur": 312,
+   "hauteur": 327,
+   "encre": [
+    27,
+    28,
+    285,
+    300
+   ]
   },
   "a": {
    "fichier": "min_a.png",
-   "ligne": 129,
-   "largeur": 115,
-   "hauteur": 133
+   "ligne": 153,
+   "largeur": 163,
+   "hauteur": 181,
+   "encre": [
+    26,
+    27,
+    136,
+    154
+   ]
   },
   "b": {
    "fichier": "min_b.png",
-   "ligne": 250,
-   "largeur": 123,
-   "hauteur": 254
+   "ligne": 274,
+   "largeur": 171,
+   "hauteur": 302,
+   "encre": [
+    27,
+    27,
+    144,
+    275
+   ]
   },
   "c": {
    "fichier": "min_c.png",
-   "ligne": 122,
-   "largeur": 117,
-   "hauteur": 126
+   "ligne": 146,
+   "largeur": 165,
+   "hauteur": 174,
+   "encre": [
+    27,
+    26,
+    138,
+    147
+   ]
   },
   "d": {
    "fichier": "min_d.png",
-   "ligne": 205,
-   "largeur": 113,
-   "hauteur": 209
+   "ligne": 229,
+   "largeur": 161,
+   "hauteur": 257,
+   "encre": [
+    27,
+    26,
+    134,
+    230
+   ]
   },
   "e": {
    "fichier": "min_e.png",
-   "ligne": 119,
-   "largeur": 119,
-   "hauteur": 123
+   "ligne": 143,
+   "largeur": 167,
+   "hauteur": 171,
+   "encre": [
+    27,
+    27,
+    140,
+    144
+   ]
   },
   "f": {
    "fichier": "min_f.png",
-   "ligne": 212,
-   "largeur": 145,
-   "hauteur": 216
+   "ligne": 236,
+   "largeur": 193,
+   "hauteur": 264,
+   "encre": [
+    27,
+    26,
+    166,
+    236
+   ]
   },
   "g": {
    "fichier": "min_g.png",
-   "ligne": 120,
-   "largeur": 121,
-   "hauteur": 226
+   "ligne": 144,
+   "largeur": 169,
+   "hauteur": 274,
+   "encre": [
+    26,
+    26,
+    142,
+    247
+   ]
   },
   "h": {
    "fichier": "min_h.png",
-   "ligne": 227,
-   "largeur": 145,
-   "hauteur": 231
+   "ligne": 251,
+   "largeur": 193,
+   "hauteur": 279,
+   "encre": [
+    26,
+    27,
+    168,
+    252
+   ]
   },
   "i": {
    "fichier": "min_i.png",
-   "ligne": 176,
-   "largeur": 55,
-   "hauteur": 180
+   "ligne": 200,
+   "largeur": 103,
+   "hauteur": 228,
+   "encre": [
+    27,
+    26,
+    76,
+    202
+   ]
   },
   "k": {
    "fichier": "min_k.png",
-   "ligne": 206,
-   "largeur": 111,
-   "hauteur": 210
+   "ligne": 230,
+   "largeur": 159,
+   "hauteur": 258,
+   "encre": [
+    27,
+    27,
+    133,
+    232
+   ]
   },
   "l": {
    "fichier": "min_l.png",
-   "ligne": 211,
-   "largeur": 33,
-   "hauteur": 215
+   "ligne": 235,
+   "largeur": 81,
+   "hauteur": 263,
+   "encre": [
+    26,
+    26,
+    54,
+    237
+   ]
   },
   "m": {
    "fichier": "min_m.png",
-   "ligne": 132,
-   "largeur": 179,
-   "hauteur": 136
+   "ligne": 156,
+   "largeur": 227,
+   "hauteur": 184,
+   "encre": [
+    27,
+    27,
+    200,
+    157
+   ]
   },
   "n": {
    "fichier": "min_n.png",
-   "ligne": 118,
-   "largeur": 106,
-   "hauteur": 122
+   "ligne": 142,
+   "largeur": 154,
+   "hauteur": 170,
+   "encre": [
+    26,
+    26,
+    128,
+    143
+   ]
   },
   "o": {
    "fichier": "min_o.png",
-   "ligne": 117,
-   "largeur": 131,
-   "hauteur": 121
+   "ligne": 141,
+   "largeur": 179,
+   "hauteur": 169,
+   "encre": [
+    27,
+    27,
+    152,
+    142
+   ]
   },
   "p": {
    "fichier": "min_p.png",
-   "ligne": 120,
-   "largeur": 122,
-   "hauteur": 241
+   "ligne": 144,
+   "largeur": 170,
+   "hauteur": 289,
+   "encre": [
+    27,
+    26,
+    143,
+    262
+   ]
   },
   "q": {
    "fichier": "min_q.png",
-   "ligne": 120,
-   "largeur": 116,
-   "hauteur": 250
+   "ligne": 144,
+   "largeur": 164,
+   "hauteur": 298,
+   "encre": [
+    27,
+    27,
+    137,
+    271
+   ]
   },
   "r": {
    "fichier": "min_r.png",
-   "ligne": 134,
-   "largeur": 72,
-   "hauteur": 138
+   "ligne": 158,
+   "largeur": 120,
+   "hauteur": 186,
+   "encre": [
+    26,
+    27,
+    93,
+    160
+   ]
   },
   "s": {
    "fichier": "min_s.png",
-   "ligne": 139,
-   "largeur": 104,
-   "hauteur": 143
+   "ligne": 163,
+   "largeur": 152,
+   "hauteur": 191,
+   "encre": [
+    27,
+    27,
+    126,
+    163
+   ]
   },
   "t": {
    "fichier": "min_t.png",
-   "ligne": 171,
-   "largeur": 120,
-   "hauteur": 175
+   "ligne": 195,
+   "largeur": 168,
+   "hauteur": 223,
+   "encre": [
+    27,
+    27,
+    141,
+    195
+   ]
   },
   "u": {
    "fichier": "min_u.png",
-   "ligne": 111,
-   "largeur": 109,
-   "hauteur": 115
+   "ligne": 135,
+   "largeur": 157,
+   "hauteur": 163,
+   "encre": [
+    27,
+    27,
+    129,
+    137
+   ]
   },
   "v": {
    "fichier": "min_v.png",
-   "ligne": 111,
-   "largeur": 120,
-   "hauteur": 115
+   "ligne": 135,
+   "largeur": 168,
+   "hauteur": 163,
+   "encre": [
+    27,
+    27,
+    141,
+    136
+   ]
   },
   "x": {
    "fichier": "min_x.png",
-   "ligne": 127,
-   "largeur": 121,
-   "hauteur": 131
+   "ligne": 151,
+   "largeur": 169,
+   "hauteur": 179,
+   "encre": [
+    26,
+    27,
+    142,
+    152
+   ]
   },
   "y": {
    "fichier": "min_y.png",
-   "ligne": 120,
-   "largeur": 133,
-   "hauteur": 199
+   "ligne": 144,
+   "largeur": 181,
+   "hauteur": 247,
+   "encre": [
+    26,
+    26,
+    155,
+    220
+   ]
   },
   "z": {
    "fichier": "min_z.png",
-   "ligne": 115,
-   "largeur": 104,
-   "hauteur": 119
+   "ligne": 139,
+   "largeur": 152,
+   "hauteur": 167,
+   "encre": [
+    27,
+    26,
+    126,
+    140
+   ]
   },
   "j": {
    "fichier": "min_j.png",
-   "ligne": 124,
-   "largeur": 111,
-   "hauteur": 238
+   "ligne": 148,
+   "largeur": 159,
+   "hauteur": 286,
+   "encre": [
+    27,
+    27,
+    133,
+    259
+   ]
   },
   "0": {
    "fichier": "chiffre_0.png",
-   "ligne": 209,
-   "largeur": 180,
-   "hauteur": 213
+   "ligne": 233,
+   "largeur": 228,
+   "hauteur": 261,
+   "encre": [
+    29,
+    28,
+    199,
+    233
+   ]
   },
   "1": {
    "fichier": "chiffre_1.png",
-   "ligne": 212,
-   "largeur": 187,
-   "hauteur": 216
+   "ligne": 236,
+   "largeur": 235,
+   "hauteur": 264,
+   "encre": [
+    29,
+    29,
+    206,
+    235
+   ]
   },
   "2": {
    "fichier": "chiffre_2.png",
-   "ligne": 239,
-   "largeur": 219,
-   "hauteur": 243
+   "ligne": 263,
+   "largeur": 267,
+   "hauteur": 291,
+   "encre": [
+    28,
+    28,
+    239,
+    262
+   ]
   },
   "3": {
    "fichier": "chiffre_3.png",
-   "ligne": 254,
-   "largeur": 170,
-   "hauteur": 258
+   "ligne": 278,
+   "largeur": 218,
+   "hauteur": 306,
+   "encre": [
+    29,
+    29,
+    190,
+    277
+   ]
   },
   "4": {
    "fichier": "chiffre_4.png",
-   "ligne": 236,
-   "largeur": 131,
-   "hauteur": 240
+   "ligne": 260,
+   "largeur": 179,
+   "hauteur": 288,
+   "encre": [
+    28,
+    28,
+    150,
+    259
+   ]
   },
   "5": {
    "fichier": "chiffre_5.png",
-   "ligne": 205,
-   "largeur": 148,
-   "hauteur": 209
+   "ligne": 229,
+   "largeur": 196,
+   "hauteur": 257,
+   "encre": [
+    28,
+    28,
+    168,
+    228
+   ]
   },
   "6": {
    "fichier": "chiffre_6.png",
-   "ligne": 190,
-   "largeur": 124,
-   "hauteur": 194
+   "ligne": 214,
+   "largeur": 172,
+   "hauteur": 242,
+   "encre": [
+    29,
+    28,
+    143,
+    213
+   ]
   },
   "7": {
    "fichier": "chiffre_7.png",
-   "ligne": 204,
-   "largeur": 156,
-   "hauteur": 208
+   "ligne": 228,
+   "largeur": 204,
+   "hauteur": 256,
+   "encre": [
+    28,
+    28,
+    176,
+    227
+   ]
   },
   "8": {
    "fichier": "chiffre_8.png",
-   "ligne": 183,
-   "largeur": 139,
-   "hauteur": 187
+   "ligne": 207,
+   "largeur": 187,
+   "hauteur": 235,
+   "encre": [
+    29,
+    28,
+    158,
+    206
+   ]
   },
   "9": {
    "fichier": "chiffre_9.png",
-   "ligne": 193,
-   "largeur": 114,
-   "hauteur": 197
+   "ligne": 217,
+   "largeur": 162,
+   "hauteur": 245,
+   "encre": [
+    28,
+    28,
+    133,
+    217
+   ]
   },
   "%": {
    "fichier": "signe_pourcent.png",
-   "ligne": 132,
-   "largeur": 145,
-   "hauteur": 136
+   "ligne": 156,
+   "largeur": 193,
+   "hauteur": 184,
+   "encre": [
+    28,
+    28,
+    166,
+    156
+   ]
   },
   "!": {
    "fichier": "signe_exclamation.png",
-   "ligne": 230,
-   "largeur": 57,
-   "hauteur": 234
+   "ligne": 254,
+   "largeur": 105,
+   "hauteur": 282,
+   "encre": [
+    27,
+    28,
+    79,
+    254
+   ]
   },
   "?": {
    "fichier": "signe_interrogation.png",
-   "ligne": 242,
-   "largeur": 123,
-   "hauteur": 246
+   "ligne": 266,
+   "largeur": 171,
+   "hauteur": 294,
+   "encre": [
+    28,
+    28,
+    143,
+    266
+   ]
   },
   ":": {
    "fichier": "signe_deux_points.png",
-   "ligne": 102,
-   "largeur": 61,
-   "hauteur": 106
+   "ligne": 126,
+   "largeur": 109,
+   "hauteur": 154,
+   "encre": [
+    27,
+    28,
+    81,
+    126
+   ]
   },
   ".": {
    "fichier": "signe_point.png",
-   "ligne": 44,
-   "largeur": 47,
-   "hauteur": 48
+   "ligne": 68,
+   "largeur": 95,
+   "hauteur": 96,
+   "encre": [
+    28,
+    28,
+    67,
+    68
+   ]
   },
   ",": {
    "fichier": "signe_virgule.png",
-   "ligne": 40,
-   "largeur": 87,
-   "hauteur": 97
+   "ligne": 64,
+   "largeur": 135,
+   "hauteur": 145,
+   "encre": [
+    28,
+    28,
+    107,
+    118
+   ]
   },
   "'": {
    "fichier": "signe_apostrophe.png",
-   "ligne": 204,
-   "largeur": 112,
-   "hauteur": 87
+   "ligne": 228,
+   "largeur": 160,
+   "hauteur": 135,
+   "encre": [
+    28,
+    28,
+    133,
+    108
+   ]
   },
   "-": {
    "fichier": "signe_tiret.png",
-   "ligne": 82,
-   "largeur": 133,
-   "hauteur": 47
+   "ligne": 106,
+   "largeur": 181,
+   "hauteur": 95,
+   "encre": [
+    28,
+    28,
+    152,
+    67
+   ]
   },
   "+": {
    "fichier": "signe_plus.png",
-   "ligne": 156,
-   "largeur": 155,
-   "hauteur": 133
+   "ligne": 180,
+   "largeur": 203,
+   "hauteur": 181,
+   "encre": [
+    28,
+    28,
+    175,
+    153
+   ]
   },
   "×": {
    "fichier": "signe_fois.png",
-   "ligne": 160,
-   "largeur": 155,
-   "hauteur": 139
+   "ligne": 184,
+   "largeur": 203,
+   "hauteur": 187,
+   "encre": [
+    28,
+    28,
+    175,
+    159
+   ]
   },
   "÷": {
    "fichier": "signe_divise.png",
-   "ligne": 177,
-   "largeur": 179,
-   "hauteur": 174
+   "ligne": 201,
+   "largeur": 227,
+   "hauteur": 222,
+   "encre": [
+    28,
+    28,
+    200,
+    195
+   ]
   },
   "w": {
    "fichier": "min_w.png",
-   "ligne": 123,
-   "largeur": 222,
-   "hauteur": 126
+   "ligne": 147,
+   "largeur": 270,
+   "hauteur": 174,
+   "encre": [
+    26,
+    26,
+    244,
+    148
+   ]
   }
  },
  "accents": {
-  "aigu": "accent_aigu.png",
-  "grave": "accent_grave.png",
-  "circonflexe": "accent_circonflexe.png",
-  "trema": "accent_trema.png"
+  "aigu": {
+   "fichier": "accent_aigu.png",
+   "encre": [
+    28,
+    28,
+    155,
+    126
+   ]
+  },
+  "grave": {
+   "fichier": "accent_grave.png",
+   "encre": [
+    28,
+    28,
+    188,
+    148
+   ]
+  },
+  "circonflexe": {
+   "fichier": "accent_circonflexe.png",
+   "encre": [
+    28,
+    28,
+    213,
+    138
+   ]
+  },
+  "trema": {
+   "fichier": "accent_trema.png",
+   "encre": [
+    28,
+    28,
+    130,
+    68
+   ]
+  }
  },
  "palette": {
   "bleu": [
@@ -511,5 +981,7 @@
    58,
    66
   ]
- }
+ },
+ "reference_luminance": 0.5268,
+ "marge": 24
 }

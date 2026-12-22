@@ -25,6 +25,7 @@ On protège la nature contre **Meurtue**, une boule de poils au nez en petit pai
 Actif quand on lance depuis l'éditeur Godot, avec `godot -- --godmode`, ou sur la version Web avec **`?godmode=true`** à la fin de l'adresse.
 
 - **F1** : menu de test (pages du livre, ingrédients, cœurs, jour/nuit, aller dans la maison, traverser tout, vue de loin, **aller à un lieu**…)
+- **Essai des lettres d'Elena** (menu F1) : une page qui montre les textes écrits avec ses lettres
 - **M** : la **carte** de tout le monde ; un clic emmène le joueur à cet endroit
 - Un bandeau en haut montre l'état de la partie (cœurs, sac, coffre, potions, pages…)
 - Codes de triche à taper pendant le jeu : **POTIONS** (toutes les pages + ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR**
@@ -35,6 +36,7 @@ Actif quand on lance depuis l'éditeur Godot, avec `godot -- --godmode`, ou sur 
 godot --headless --path . --script res://tests/test_deplacements.gd
 godot --headless --path . --script res://tests/test_godmode.gd -- --godmode
 godot --headless --path . --script res://tests/test_monde.gd -- --godmode
+godot --headless --path . --script res://tests/test_texte_elena.gd
 ```
 
 Captures d'écran (pour vérifier à l'œil, il faut un écran ou `xvfb-run`) :
