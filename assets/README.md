@@ -18,7 +18,7 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 | `objets/chapeau_noir.png` | Le chapeau des gentils (à poser sur les têtes) |
 | `ecrans/titre.png` | Le titre et ses petits dessins (1600 px de large) |
 | `sol/<zone>/` | `fond.png` (raccordable) et `motifs/*.png` (motifs à répartir au hasard) |
-| `interieur/` | `rez_de_chaussee.png`, `etage.png`, `grotte_ours.png` (1600 px de large, une pièce par écran) |
+| `interieur/` | `rez_de_chaussee.png`, `etage.png`, `grotte_ours.png` (1600 px de large, une pièce par écran) ; `interieur/meubles/` : cheminée et bibliothèque (pour l'étage, environ 300 px de haut) |
 | `reference/` | `ecran_test.png` : maquette d'un écran autour de la maison |
 | `manifest.json` | Taille et point d'appui de chaque image |
 

@@ -110,7 +110,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Un **four** (avec une casserole dessus).
 - Un **frigo** et un **congélateur** (armoire bleue « F » et « C »).
 - Une **table orange avec 2 chaises**.
-- Une **cheminée** et une **bibliothèque**, pour **décorer** (décidé ; pas encore dessinées).
+- Une **cheminée** (verte, avec de la fumée grise) et une **bibliothèque** (avec les livres « Potions », « Cool », « Bien », « Cuisine »…), pour **décorer** (décidé ; dessinées par Elena). Elles seront placées quand on pourra monter à l'étage, plutôt sur le mur vide à gauche (proposition).
 
 **Début du jeu** : on apparaît à l'étage, dans le lit. On descend et on trouve le livre des potions sur la table : Meurtu a volé presque toutes les pages, il n'en reste que quelques-unes.
 
@@ -369,14 +369,13 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 ### C. Les dessins à faire (par ordre de priorité)
 
 1. [ ] **L'interface** : livre des potions (page liste et page potion), sac, cœur et demi-cœur, symboles « boire » et « lancer », symboles des 4 sortes d'effets, une **fiole vide** (milieu de l'écran de la table)
-2. [ ] **La maison** : la **cheminée** et la **bibliothèque** (étage, pour décorer)
-3. [ ] *(À décider)* Un **fond** pour l'écran titre, ou le titre seul suffit
-4. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
-5. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
-6. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
-7. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
-8. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
-9. [ ] *(Plus tard)* **La maison de Meurtu** en grand (pour la fin du jeu ; pour l'instant elle n'est que sur la carte)
+2. [ ] *(À décider)* Un **fond** pour l'écran titre, ou le titre seul suffit
+3. [ ] *(Optionnel)* **Refaire la maison du joueur** au feutre avec contours noirs (la version au crayon sert pour l'instant)
+4. [ ] *(Optionnel)* 2ᵉ dessin de course pour la pastèque et la feuille
+5. [ ] *(Optionnel)* Un petit dessin de l'effet de chaque potion, pour le livre
+6. [ ] *(Optionnel)* Une couleur de flacon par potion (Claude peut faire des variantes à partir des 5 flacons)
+7. [ ] *(Optionnel)* Bords entre les zones (rive de l'eau, bord du désert…)
+8. [ ] *(Plus tard)* **La maison de Meurtu** en grand (pour la fin du jeu ; pour l'instant elle n'est que sur la carte)
 
 ### D. Les dessins déjà faits
 
@@ -384,7 +383,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - [x] Meurtu debout et qui court
 - [x] Joueur : la pastèque et la feuille (assis, debout, qui court)
 - [x] Monstres : Caspied (assis, debout, qui court) ; Mailliau, Scorpio, Goutu, Caibu (debout, qui court)
-- [x] Maison du joueur : extérieur, rez-de-chaussée, étage ; le **poké-coffre** (coffre à ingrédients)
+- [x] Maison du joueur : extérieur, rez-de-chaussée, étage ; le **poké-coffre** (coffre à ingrédients) ; la **cheminée** verte et la **bibliothèque**
 - [x] La grotte de l'ours et l'ours en couleur
 - [x] Carte du monde
 - [x] Les 6 zones du sol (herbe, eau, terre, montagne, magie, désert)

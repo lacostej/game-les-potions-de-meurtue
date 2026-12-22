@@ -1083,5 +1083,27 @@
    726
   ],
   "type": "ecran"
+ },
+ "interieur/meubles/bibliotheque.png": {
+  "taille": [
+   388,
+   300
+  ],
+  "pieds": [
+   194,
+   295
+  ],
+  "type": "meuble"
+ },
+ "interieur/meubles/cheminee.png": {
+  "taille": [
+   242,
+   330
+  ],
+  "pieds": [
+   121,
+   325
+  ],
+  "type": "meuble"
  }
 }
