@@ -181,6 +181,51 @@ func basculer_carte() -> void:
 		scene.basculer_carte()
 
 
+## Mode test : une page qui montre les lettres d'Elena (scripts/texte_elena.gd).
+var _essai_lettres: CanvasLayer
+
+func basculer_essai_lettres() -> void:
+	if _essai_lettres:
+		_essai_lettres.queue_free()
+		_essai_lettres = null
+		return
+	var TexteElena := load("res://scripts/texte_elena.gd")
+	_essai_lettres = CanvasLayer.new()
+	_essai_lettres.layer = 15
+	add_child(_essai_lettres)
+	var fond := ColorRect.new()
+	fond.color = Color(0.95, 0.94, 0.9)
+	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fond.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_essai_lettres.add_child(fond)
+	var essais := [
+		["LIVRE DE POTIONS", ["vert", "rose", "bleu", "jaune", "rouge", "violet", "orange", "vert_fonce"], 70.0, 5.0],
+		["Livre de potions", ["bleu_nuit"], 60.0, 0.0],
+		["ABCDEFGHIJKLMNOPQRSTUVWXYZ", ["vert"], 40.0, 0.0],
+		["abcdefghijklmnopqrstuvwxyz 0123456789", ["bleu"], 40.0, 0.0],
+		["é è ê ë à â ù ô î ï ç É À Ç ! ? : . , ' - + × ÷ %", ["violet"], 40.0, 0.0],
+		["Il fait nuit ! Encore 9 min.", ["noir"], 40.0, 0.0],
+		["Forêt  Pré  Désert  Lac", ["vert", "rose", "bleu", "orange"], 50.0, 4.0],
+	]
+	var y := 120.0
+	for e in essais:
+		var t = TexteElena.new()
+		t.couleurs = PackedStringArray(e[1])
+		t.taille = e[2]
+		t.contour = e[3]
+		t.texte = e[0]
+		t.position = Vector2(60, y)
+		_essai_lettres.add_child(t)
+		y += t.size.y + 10.0
+	var t2 = TexteElena.new()
+	t2.couleurs = PackedStringArray(["vert_fonce"])
+	t2.taille = 34.0
+	t2.largeur_max = 760.0
+	t2.texte = "Lancer : fait apparaître un chemin de nénuphars sur l'eau. Il reste pour toujours !"
+	t2.position = Vector2(1080, 120)
+	_essai_lettres.add_child(t2)
+
+
 func nouvelle_partie() -> void:
 	Partie.nouvelle_partie()
 
@@ -221,6 +266,7 @@ func _creer_menu() -> void:
 		["Aller", [["Dans la maison", aller_dans_la_maison], ["Dehors", aller_dehors], ["Carte (M)", basculer_carte]]],
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
+		["Lettres", [["Essai des lettres d'Elena", basculer_essai_lettres]]],
 	]:
 		var rang := HBoxContainer.new()
 		var nom := Label.new()

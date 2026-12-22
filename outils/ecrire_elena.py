@@ -3,7 +3,7 @@ import os
 D=os.path.join(os.path.dirname(__file__),'..','assets','lettres')
 P=json.load(open(f'{D}/lettres.json')); pal=P['palette']
 IM={k:cv2.imread(f"{D}/{v['fichier']}",-1) for k,v in P['glyphes'].items()}
-AC={k:cv2.imread(f"{D}/{v}",-1) for k,v in P['accents'].items()}
+AC={k:cv2.imread(f"{D}/{v['fichier']}",-1) for k,v in P['accents'].items()}
 ref=np.median(np.vstack([cv2.cvtColor(im[...,:3],cv2.COLOR_BGR2LAB)[im[...,3]>200] for im in IM.values()]),0)
 COMPO={'é':('e','aigu'),'è':('e','grave'),'ê':('e','circonflexe'),'à':('a','grave'),'â':('a','circonflexe'),'ù':('u','grave'),
  'û':('u','circonflexe'),'ô':('o','circonflexe'),'î':('i','circonflexe'),'ç':('c','cedille'),

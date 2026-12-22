@@ -300,7 +300,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Elena dessine tout ce qui se voit** ; ses vrais dessins sont plus jolis que ceux faits par ordinateur.
 - **Claude s'occupe de la technique** : détourer, nettoyer, faire le miroir, faire des variantes de couleur, mettre à la même taille, assembler.
 - Détourage : garder le **feutre qui dépasse** autour des traits noirs, et les **traits de mouvement** derrière les pieds des personnages qui courent.
-- **Les textes** : écrits avec les **lettres d'Elena** (`assets/lettres/`), recoloriées avec sa palette ; un contour noir aide pour les couleurs claires (proposition).
+- **Les textes** : écrits avec les **lettres d'Elena** (`assets/lettres/`), recoloriées avec sa palette ; un contour noir aide pour les couleurs claires (proposition). L'outil du jeu écrit n'importe quel texte avec ses lettres, dans la couleur et la taille voulues, et passe à la ligne tout seul (décidé ; à voir dans le mode test : « Essai des lettres d'Elena »).
 - **Le sol** : 6 zones coloriées par Elena — **herbe, eau, terre, montagne, magie, désert**. Le fond et les petits motifs sont séparés, puis les motifs sont répartis au hasard : rien ne se répète.
 - **Les objets du décor** (arbres, fleurs, buissons…) sont répétés, retournés et changés de taille pour remplir le monde.
 - Conseils photo : feuille à plat, lumière du jour, sans ombre, prise bien au-dessus, contours noirs bien marqués, un peu de blanc entre chaque dessin.
@@ -331,6 +331,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - Pour tester facilement, le jeu a un **mode test** (« godmode »). Il n'existe que si on ouvre la version Web avec **`?godmode=true`** à la fin de l'adresse (ou quand Jerome lance le jeu depuis Godot).
 - **F1** ouvre le menu de test : donner des pages du livre et des ingrédients, remplir ou vider les cœurs, mettre le jour ou la nuit, accélérer le temps, aller dans la maison, **traverser tout**, **vue de loin**, **aller à un lieu** (maison, forêt, plage, lac…), recommencer une partie.
 - **M** ouvre la **carte** : tout le monde sur un écran, avec le nom des lieux et un rond rouge pour le joueur. **Un clic** emmène le joueur à cet endroit.
+- **Essai des lettres d'Elena** : une page qui montre des textes écrits avec ses lettres.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
