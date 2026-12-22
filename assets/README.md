@@ -47,6 +47,6 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 ## Limites connues
 
 - La grotte de l'ours : l'intérieur de l'entrée est transparent (on voit le sol du jeu). Le gris derrière les rayures vient du sol `montagne` d'Elena ; une fine bande blanche reste sous les petites piques. L'intérieur `grotte_ours.png` est assemblé à partir du dessin (fond gris de la montagne, lit, étagère avec le miel) ; l'ours est à placer à part.
-- Le hibou posé a été redressé (le dessin était penché) ; le nénuphar a son point d'appui au milieu (il est posé à plat sur l'eau).
+- Le hibou et l'oiseau posés ont été redressés (les dessins étaient penchés) ; le nénuphar a son point d'appui au milieu (il est posé à plat sur l'eau).
 - La maison du joueur et les monstres Goutu et Mailliau sont au crayon de couleur, donc plus pâles. Elena les refera peut-être au feutre.
 - Les photos d'origine ne sont pas dans le dépôt (trop lourdes).
