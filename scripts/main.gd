@@ -35,6 +35,7 @@ var nuit: CanvasModulate    # assombrit le monde le soir
 var ingredients_monde       # les ingrédients à ramasser (scripts/ingredients_monde.gd)
 var potions                 # boire et lancer les potions (scripts/potions.gd)
 var _sac_nombre             # le nombre affiché à côté du sac
+var _boutons_haut: Array = []   # « Pause » et « Plein écran », en haut à droite
 var _en_transition := false
 var _dans_maison := false
 
@@ -77,6 +78,16 @@ func _process(_delta: float) -> void:
 	nuit.color = Color.WHITE.lerp(COULEUR_NUIT, 1.0 - Partie.clarte())
 	if bandeau.visible:
 		bandeau.text = _texte_bandeau()
+	_placer_boutons_haut()
+
+
+## En haut à droite, sous l'horloge, même si l'écran est plus large que 1920.
+func _placer_boutons_haut() -> void:
+	var x: float = get_viewport_rect().size.x - 30.0
+	for i in range(_boutons_haut.size() - 1, -1, -1):
+		x -= _boutons_haut[i].size.x
+		_boutons_haut[i].position = Vector2(x, 100)
+		x -= 30.0
 
 
 # ---------------------------------------------------------------- commandes
@@ -604,15 +615,13 @@ func _creer_fondu() -> void:
 	_montrer_sac()
 
 	# Les boutons pause et plein écran, en haut à droite (sous l'horloge).
-	var x_bouton: float = get_viewport_rect().size.x - 420.0
 	for b in [["Pause", mettre_en_pause], ["Plein écran", basculer_plein_ecran]]:
 		var t = TexteElena.new()
 		t.couleurs = PackedStringArray(["jaune"])
 		t.taille = 30.0
 		t.contour = 3.0
 		t.texte = b[0]
-		t.position = Vector2(x_bouton, 100)
-		x_bouton += t.size.x + 30.0
+		_boutons_haut.append(t)
 		t.mouse_filter = Control.MOUSE_FILTER_STOP
 		t.gui_input.connect(func(ev: InputEvent) -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:

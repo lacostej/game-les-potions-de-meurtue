@@ -96,10 +96,12 @@ func _process(_delta: float) -> void:
 			var reste := int(Partie.effets[nom] - Partie.temps)
 			t += "%s %d:%02d   " % [nom, reste / 60, reste % 60]
 	_effets_texte.texte = t.strip_edges()
-	_effets_texte.position = Vector2((1920 - _effets_texte.size.x) / 2.0, 860)
+	var vue: Vector2 = main.get_viewport_rect().size
+	_effets_texte.position = Vector2((vue.x - _effets_texte.size.x) / 2.0, vue.y - 220.0)
 	if _message.texte != "" and Partie.temps > _message_fin and not get_tree().paused:
 		_message.texte = ""
-	_rangee.position = Vector2((1920 - _rangee.size.x) / 2.0, 920)
+	_rangee.position = Vector2((vue.x - _rangee.size.x) / 2.0, vue.y - 160.0)
+	_message.position = Vector2((vue.x - _message.size.x) / 2.0, vue.y - 300.0)
 
 
 # ---------------------------------------------------------------- boire, lancer
@@ -205,7 +207,8 @@ func _tache(ou: Vector2, nom_couleur: String) -> void:
 
 func dire(t: String) -> String:
 	_message.texte = t
-	_message.position = Vector2((1920 - _message.size.x) / 2.0, 780)
+	var vue: Vector2 = main.get_viewport_rect().size
+	_message.position = Vector2((vue.x - _message.size.x) / 2.0, vue.y - 300.0)
 	_message_fin = Partie.temps + 3.0
 	return t
 
