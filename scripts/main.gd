@@ -35,7 +35,7 @@ var nuit: CanvasModulate    # assombrit le monde le soir
 var ingredients_monde       # les ingrédients à ramasser (scripts/ingredients_monde.gd)
 var potions                 # boire et lancer les potions (scripts/potions.gd)
 var _sac_nombre             # le nombre affiché à côté du sac
-var _boutons_haut: Array = []   # « ll » (pause, deux barres) et « Plein écran », en haut à droite
+var _boutons_haut: Array = []   # pause et plein écran (ronds), en haut à droite
 var _en_transition := false
 var _dans_maison := false
 
@@ -614,26 +614,74 @@ func _creer_fondu() -> void:
 	Partie.change.connect(_montrer_sac)
 	_montrer_sac()
 
-	# Les boutons pause et plein écran, en haut à droite (sous l'horloge).
+	# Les boutons pause et plein écran, en haut à droite (sous l'horloge), dans un cercle.
 	# Pause = deux barres : deux « l » minuscules d'Elena (son « I » majuscule a un point).
-	for b in [["ll", mettre_en_pause, 40.0], ["Plein écran", basculer_plein_ecran, 30.0]]:
-		var t = TexteElena.new()
-		t.couleurs = PackedStringArray(["jaune"])
-		t.taille = b[2]
-		t.contour = 3.0
-		t.texte = b[0]
-		_boutons_haut.append(t)
-		t.mouse_filter = Control.MOUSE_FILTER_STOP
-		t.gui_input.connect(func(ev: InputEvent) -> void:
-			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+	# Plein écran = quatre « V » d'Elena tournés vers les coins, collés en carré.
+	for b in [[_symbole_pause(), mettre_en_pause], [_symbole_plein_ecran(), basculer_plein_ecran]]:
+		var rond := _bouton_rond(b[0])
+		_boutons_haut.append(rond)
+		rond.gui_input.connect(func(ev: InputEvent) -> void:
+			if (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) \
+					or (ev is InputEventScreenTouch and ev.pressed):
 				b[1].call())
-		hud.add_child(t)
+		hud.add_child(rond)
 
 	# Le joystick et les boutons X Y A B, sur tablette et téléphone.
 	var tactile := CommandesTactiles.new()
 	tactile.name = "CommandesTactiles"
 	tactile.visible = DisplayServer.is_touchscreen_available()
 	add_child(tactile)
+
+
+const RAYON_BOUTON_HAUT := 38.0
+
+
+## Un rond jaune (cercle de l'ordinateur, en attendant celui d'Elena) avec un symbole au milieu.
+func _bouton_rond(symbole: Control) -> Control:
+	var rond := Control.new()
+	rond.size = Vector2.ONE * RAYON_BOUTON_HAUT * 2.0
+	rond.mouse_filter = Control.MOUSE_FILTER_STOP
+	var jaune: Color = CommandesTactiles.couleur("jaune")
+	rond.draw.connect(func() -> void:
+		var c := rond.size / 2.0
+		rond.draw_circle(c, RAYON_BOUTON_HAUT, Color(jaune, 0.2))
+		rond.draw_arc(c, RAYON_BOUTON_HAUT - 3.0, 0, TAU, 64, Color(0.1, 0.1, 0.12, 0.6), 9.0, true)
+		rond.draw_arc(c, RAYON_BOUTON_HAUT - 3.0, 0, TAU, 64, jaune, 5.0, true))
+	symbole.position = (rond.size - symbole.size) / 2.0
+	symbole.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rond.add_child(symbole)
+	return rond
+
+
+## « l l » : deux barres séparées par un espace.
+func _symbole_pause() -> Control:
+	var t = TexteElena.new()
+	t.couleurs = PackedStringArray(["jaune"])
+	t.taille = 34.0
+	t.contour = 3.0
+	t.texte = "l l"
+	return t
+
+
+## Quatre « V » : chacun pointe vers un coin, comme le symbole plein écran.
+func _symbole_plein_ecran() -> Control:
+	var boite := Control.new()
+	boite.size = Vector2(44, 44)
+	boite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for coin in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+		var v = TexteElena.new()
+		v.couleurs = PackedStringArray(["jaune"])
+		v.taille = 17.0
+		v.contour = 2.5
+		v.texte = "V"
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.pivot_offset = v.size / 2.0
+		# Le V d'Elena est étroit : on l'élargit pour qu'il fasse un coin carré (angle droit).
+		v.scale = Vector2(1.3, 0.9)
+		v.rotation = Vector2(0, 1).angle_to(coin)   # la pointe du V (en bas) vers le coin
+		v.position = boite.size / 2.0 + coin * 12.0 - v.size / 2.0
+		boite.add_child(v)
+	return boite
 
 
 func _fondu_noir() -> void:
