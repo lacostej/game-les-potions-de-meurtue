@@ -5,7 +5,8 @@ extends CanvasLayer
 ## (gauche, droite, haut, bas, agir, retour, boire, lancer).
 ## Visible seulement sur un écran tactile (ou avec le mode test). Sur PC, la souris
 ## marche aussi, pour essayer.
-## Les ronds sont provisoires : Elena dessinera le joystick et les boutons.
+## Boutons : les lettres d'Elena dans un cercle de leur couleur (cercle de l'ordinateur,
+## en attendant le cercle dessiné par Elena). Le joystick est encore provisoire.
 
 const RAYON_JOYSTICK := 120.0
 const RAYON_BOULE := 52.0
@@ -150,11 +151,19 @@ func _tout_relacher() -> void:
 		_dessin.queue_redraw()
 
 
+## Une couleur de la palette d'Elena.
+static func couleur(nom: String) -> Color:
+	var rgb: Array = preload("res://scripts/texte_elena.gd").donnees()["palette"][nom]
+	return Color8(int(rgb[0]), int(rgb[1]), int(rgb[2]))
+
+
 func _dessiner() -> void:
 	_dessin.draw_circle(centre_joystick, RAYON_JOYSTICK, Color(1, 1, 1, 0.18))
 	_dessin.draw_arc(centre_joystick, RAYON_JOYSTICK, 0, TAU, 64, Color(1, 1, 1, 0.7), 5.0, true)
 	_dessin.draw_circle(centre_joystick + boule * RAYON_JOYSTICK, RAYON_BOULE, Color(1, 1, 1, 0.75))
 	for nom in _positions:
 		var enfonce := _doigts_boutons.values().has(BOUTONS[nom])
-		_dessin.draw_circle(_positions[nom], RAYON_BOUTON, Color(1, 1, 1, 0.55 if enfonce else 0.22))
-		_dessin.draw_arc(_positions[nom], RAYON_BOUTON, 0, TAU, 48, Color(1, 1, 1, 0.7), 4.0, true)
+		var c := couleur(COULEURS[nom])
+		_dessin.draw_circle(_positions[nom], RAYON_BOUTON, Color(c, 0.6 if enfonce else 0.25))
+		_dessin.draw_arc(_positions[nom], RAYON_BOUTON, 0, TAU, 64, Color(0.1, 0.1, 0.12, 0.6), 11.0, true)
+		_dessin.draw_arc(_positions[nom], RAYON_BOUTON, 0, TAU, 64, c, 7.0, true)

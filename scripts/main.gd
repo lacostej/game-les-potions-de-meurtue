@@ -35,7 +35,7 @@ var nuit: CanvasModulate    # assombrit le monde le soir
 var ingredients_monde       # les ingrédients à ramasser (scripts/ingredients_monde.gd)
 var potions                 # boire et lancer les potions (scripts/potions.gd)
 var _sac_nombre             # le nombre affiché à côté du sac
-var _boutons_haut: Array = []   # « Pause » et « Plein écran », en haut à droite
+var _boutons_haut: Array = []   # « ll » (pause, deux barres) et « Plein écran », en haut à droite
 var _en_transition := false
 var _dans_maison := false
 
@@ -615,10 +615,11 @@ func _creer_fondu() -> void:
 	_montrer_sac()
 
 	# Les boutons pause et plein écran, en haut à droite (sous l'horloge).
-	for b in [["Pause", mettre_en_pause], ["Plein écran", basculer_plein_ecran]]:
+	# Pause = deux barres : deux « l » minuscules d'Elena (son « I » majuscule a un point).
+	for b in [["ll", mettre_en_pause, 40.0], ["Plein écran", basculer_plein_ecran, 30.0]]:
 		var t = TexteElena.new()
 		t.couleurs = PackedStringArray(["jaune"])
-		t.taille = 30.0
+		t.taille = b[2]
 		t.contour = 3.0
 		t.texte = b[0]
 		_boutons_haut.append(t)
