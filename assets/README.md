@@ -24,6 +24,7 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 | `ecrans/titre.png` | Le titre et ses petits dessins (1600 px de large) |
 | `ecrans/chargement.png` | L'écran de chargement (1920×1080, fond noir) : le titre d'Elena et « Par Elena » (réglé dans `project.godot`, `boot_splash`) |
 | `sol/<zone>/` | `fond.png` (raccordable) et `motifs/*.png` (motifs à répartir au hasard) |
+| `sol/plage/` | La plage : le fond et les vagues de sable du désert, sans les cactus (motifs 000, 001, 002, 006, 007 du désert) |
 | `interieur/` | `rez_de_chaussee.png`, `etage.png`, `grotte_ours.png` (1600 px de large, une pièce par écran) ; `interieur/meubles/` : la cheminée (380 px de haut) et la bibliothèque (300 px), pour l'étage |
 | `reference/` | `ecran_test.png` : maquette d'un écran autour de la maison |
 | `manifest.json` | Taille et point d'appui de chaque image |

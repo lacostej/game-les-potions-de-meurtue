@@ -902,6 +902,19 @@
   "densite_par_pixel": 6.566257643534288e-05,
   "type": "sol_motifs"
  },
+ "sol/plage/fond.png": {
+  "taille": [
+   301,
+   301
+  ],
+  "type": "sol_fond",
+  "raccordable": true
+ },
+ "sol/plage/motifs/": {
+  "nombre": 5,
+  "densite_par_pixel": 4.10391102720893e-05,
+  "type": "sol_motifs"
+ },
  "interieur/etage.png": {
   "taille": [
    1600,

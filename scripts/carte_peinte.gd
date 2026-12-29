@@ -2,7 +2,7 @@ extends Node2D
 ## Mode test : l'éditeur de carte (« Peindre la carte »).
 ##
 ## Le monde est découpé en cases de CASE pixels (96 × 72 cases). Sur la carte (M),
-## on choisit un sol (herbe, terre, désert, eau, montagne, magie) et on peint les
+## on choisit un sol (herbe, terre, désert, plage, eau, montagne, magie) et on peint les
 ## cases comme du pixel art : clic gauche (on peut glisser) = peindre, clic droit = gomme.
 ## Les cases peintes se dessinent par-dessus le sol d'origine (data/monde.json),
 ## avec le fond raccordable et les motifs d'Elena.
@@ -15,8 +15,8 @@ extends Node2D
 
 const Sol := preload("res://scripts/sol.gd")
 const CASE := 120.0
-const SOLS := ["herbe", "terre", "desert", "eau", "montagne", "magie"]
-const NOMS := {"herbe": "Herbe", "terre": "Terre", "desert": "Désert", "eau": "Eau",
+const SOLS := ["herbe", "terre", "desert", "plage", "eau", "montagne", "magie"]
+const NOMS := {"herbe": "Herbe", "terre": "Terre", "desert": "Désert", "plage": "Plage", "eau": "Eau",
 	"montagne": "Montagne", "magie": "Magie"}
 const BLOQUANTS := ["eau"]
 const GOMME := ""
