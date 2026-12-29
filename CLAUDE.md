@@ -41,6 +41,7 @@ Jeu 2D vu du dessus imaginé par Elena (8 ans) et fabriqué avec son père (Jero
 ## Dépendances
 - Godot 4.8 (version fixée par `GODOT_VERSION` et le tag de l'image dans `.github/workflows/web.yml`, à garder identiques à l'éditeur).
 - CI : image Docker `barichello/godot-ci`, `actions/upload-pages-artifact`, `actions/deploy-pages`.
+- **Déploiement** : chaque push sur `main` lance les tests (job `tests` de `web.yml`) puis, s'ils passent tous, l'export et la publication. Les PR lancent seulement les tests. On peut pousser directement sur `main`.
 
 ## Problèmes connus / dette technique
 - Plusieurs dessins au crayon sont pâles (maison, Goutu, Mailliau).
