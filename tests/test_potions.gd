@@ -90,10 +90,10 @@ func _tester() -> void:
 	verifier(pause.get_node_or_null("EcranCredits") != null, "la page des crédits s'ouvre depuis la pause")
 	var c = pause.get_node("EcranCredits")
 	var textes := []
-	for n in c.get_children():
+	for n in c._cadre.get_children():
 		if "texte" in n:
 			textes.append(n.texte)
 	verifier("Elena" in textes and "Claude" in textes and "Godot Engine" in textes and ("Anthropic, grâce au dur labeur de l'humanité pendant des milliers d'années." in textes), "les crédits disent Elena, Pappa, Claude et Anthropic")
-	verifier(c.get_children().all(func(n): return not ("inconnus" in n) or n.inconnus == ""), "toutes les lettres des crédits existent")
+	verifier(c._cadre.get_children().all(func(n): return not ("inconnus" in n) or n.inconnus == ""), "toutes les lettres des crédits existent")
 	print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 	quit(1 if echecs > 0 else 0)
