@@ -19,9 +19,11 @@ permissions:
   pages: write
   id-token: write
 
+# Un groupe par branche : une PR n'annule jamais la publication de main.
+# Sur main, une publication en cours n'est pas annulée (la suivante attend).
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: web-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   GODOT_VERSION: "4.8"
