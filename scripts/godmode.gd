@@ -317,7 +317,11 @@ func basculer_essai_lettres() -> void:
 
 
 func nouvelle_partie() -> void:
-	Partie.nouvelle_partie()
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("nouvelle_partie"):
+		scene.nouvelle_partie()   # efface aussi la sauvegarde et refait le monde
+	else:
+		Partie.nouvelle_partie()
 
 
 func _joueur():

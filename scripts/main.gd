@@ -56,6 +56,8 @@ var _marqueur: Polygon2D
 func _ready() -> void:
 	_creer_commandes()
 	_surveiller_la_fenetre()
+	# Reprendre la partie sauvegardée (avant de construire le monde : murs cassés, etc.).
+	var reprise := Partie.charger()
 	manifest = _lire_json(MANIFEST)
 	donnees = _lire_json(fichier_donnees)
 	_rng.seed = int(donnees.get("graine", 1))
@@ -65,17 +67,24 @@ func _ready() -> void:
 	_creer_fondu()
 	_creer_monde()
 	_creer_interieur()
-	_creer_joueur("feuille")
-	_placer_joueur_dehors(Vector2(donnees["depart"][0], donnees["depart"][1]))
+	_creer_joueur(Partie.personnage)
+	if reprise and Partie.position_joueur != null:
+		_placer_joueur_dehors(Partie.position_joueur)
+	else:
+		_placer_joueur_dehors(Vector2(donnees["depart"][0], donnees["depart"][1]))
 	if donnees.has("ingredients"):
 		ingredients_monde = IngredientsMonde.new(self)
 		add_child(ingredients_monde)
 	potions = Potions.new(self)
 	add_child(potions)
 	_creer_carte()
+	if reprise and Partie.dans_maison:
+		_mettre_dans_maison()
+	Partie.change.connect(_marquer_a_sauver)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_sauvegarde_auto(delta)
 	# Le jour et la nuit (Partie.clarte : 1 le jour, 0 la nuit).
 	nuit.color = Color.WHITE.lerp(COULEUR_NUIT, 1.0 - Partie.clarte())
 	if bandeau.visible:
@@ -96,6 +105,9 @@ func _placer_boutons_haut() -> void:
 
 const DEPLACEMENTS := ["gauche", "droite", "haut", "bas"]
 var _js_relacher   # garde le rappel JavaScript en vie (version Web)
+var _a_sauver := false          # quelque chose a changé : sauvegarder bientôt
+var _depuis_sauvegarde := 0.0   # secondes depuis la dernière sauvegarde
+const SAUVER_TOUTES_LES := 5.0  # même sans changement (l'heure, la position)
 
 
 ## Quand la fenêtre perd le clavier (autre onglet, autre fenêtre), le navigateur
@@ -105,6 +117,9 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT \
 			or what == NOTIFICATION_APPLICATION_PAUSED:
 		relacher_les_touches()
+		sauver_la_partie()
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
+		sauver_la_partie()
 
 
 func relacher_les_touches() -> void:
@@ -116,7 +131,9 @@ func relacher_les_touches() -> void:
 func _surveiller_la_fenetre() -> void:
 	if not OS.has_feature("web"):
 		return
-	_js_relacher = JavaScriptBridge.create_callback(func(_args: Array) -> void: relacher_les_touches())
+	_js_relacher = JavaScriptBridge.create_callback(func(_args: Array) -> void:
+		relacher_les_touches()
+		sauver_la_partie())   # on change d'onglet ou on ferme la page : on sauvegarde
 	var fenetre = JavaScriptBridge.get_interface("window")
 	var document = JavaScriptBridge.get_interface("document")
 	fenetre.addEventListener("blur", _js_relacher)
@@ -182,6 +199,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
 		var autre := "pasteque" if joueur.personnage == "feuille" else "feuille"
 		joueur.choisir(autre, manifest)
+		Partie.personnage = autre
+		_a_sauver = true
 	# Dans la maison : un clic sur la table ouvre l'écran pour fabriquer les potions.
 	if _dans_maison and event is InputEventMouseButton and event.pressed \
 			and event.button_index == MOUSE_BUTTON_LEFT and TABLE.has_point(interieur.get_local_mouse_position()):
@@ -522,6 +541,12 @@ func _entrer_maison() -> void:
 	if _en_transition or _dans_maison:
 		return
 	await _fondu_noir()
+	_mettre_dans_maison()
+	await _fondu_clair()
+
+
+## Dans la maison, sans fondu (aussi quand on reprend une partie sauvegardée dans la maison).
+func _mettre_dans_maison() -> void:
 	_dans_maison = true
 	monde.visible = false
 	monde.process_mode = Node.PROCESS_MODE_DISABLED
@@ -531,7 +556,7 @@ func _entrer_maison() -> void:
 	joueur.position = Vector2(t.x * 0.5, t.y - 140)
 	joueur.camera.enabled = false
 	(interieur.get_node("CameraPiece") as Camera2D).make_current()
-	await _fondu_clair()
+	_a_sauver = true
 
 
 func _sortir_maison() -> void:
@@ -751,7 +776,43 @@ func agir() -> void:
 func mettre_en_pause() -> void:
 	if get_tree().paused:
 		return
+	sauver_la_partie()
 	add_child(EcranPause.new())
+
+
+# ---------------------------------------------------------------- sauvegarde
+
+## La sauvegarde se fait toute seule : peu après chaque changement, toutes les
+## SAUVER_TOUTES_LES secondes, à la pause, et quand on quitte la page ou l'onglet.
+func _sauvegarde_auto(delta: float) -> void:
+	_depuis_sauvegarde += delta
+	if (_a_sauver and _depuis_sauvegarde > 1.0) or _depuis_sauvegarde > SAUVER_TOUTES_LES:
+		sauver_la_partie()
+
+
+func _marquer_a_sauver() -> void:
+	_a_sauver = true
+
+
+func sauver_la_partie() -> void:
+	if joueur == null or not Partie.sauvegarde_active:
+		return
+	Partie.dans_maison = _dans_maison
+	if not _dans_maison and not carte_ouverte:
+		Partie.position_joueur = joueur.global_position
+	elif _dans_maison:
+		Partie.position_joueur = Vector2(donnees["porte"][0], donnees["porte"][1] + 110)   # en sortant
+	Partie.sauver()
+	_a_sauver = false
+	_depuis_sauvegarde = 0.0
+
+
+## « Nouvelle partie » (dans la pause) : on efface tout et on recommence au début.
+func nouvelle_partie() -> void:
+	Partie.nouvelle_partie()
+	Partie.effacer_sauvegarde()
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 
 ## Plein écran : on y entre et on en sort avec le même bouton (ou F11).

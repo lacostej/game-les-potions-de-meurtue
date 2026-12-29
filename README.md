@@ -48,6 +48,7 @@ godot --headless --path . --script res://tests/test_table.gd
 godot --headless --path . --script res://tests/test_commandes.gd
 godot --headless --path . --script res://tests/test_ramasser.gd
 godot --headless --path . --script res://tests/test_potions.gd
+godot --headless --path . --script res://tests/test_sauvegarde.gd
 ```
 
 Captures d'écran (pour vérifier à l'œil, il faut un écran ou `xvfb-run`) :

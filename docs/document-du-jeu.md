@@ -372,7 +372,7 @@ Une page de crédits, depuis la pause :
 9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.
 10. **La musique et les sons** : une musique par zone ? La nuit ? Sons des potions, des pas, des portes… Elena pourrait enregistrer des sons ou des petites mélodies.
 11. **Les écrans** : écran titre, choix du personnage et du nom, **pause** : un mode pause pour arrêter le jeu et le reprendre (décidé). Un moyen de passer en **plein écran** et d'en sortir (décidé).
-12. **La sauvegarde** : pouvoir arrêter et reprendre la partie.
+12. [x] **La sauvegarde** (fait) : le jeu sauvegarde **tout seul, tout le temps** (et quand on quitte la page) ; quand on revient, on retrouve tout (sac, coffre, potions, pages, cœurs, heure) et le personnage **là où on était** (décidé). La sauvegarde est gardée dans le navigateur. **« Nouvelle partie »** dans la pause recommence tout, après « Tu es sûr ? » (décidé).
 13. **Tester avec Elena** à chaque étape.
 
 ### B. Les incohérences (par ordre de priorité)

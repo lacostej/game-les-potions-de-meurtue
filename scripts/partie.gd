@@ -1,7 +1,7 @@
 extends Node
 ## L'état de la partie, à un seul endroit (autoload « Partie »).
 ## Les scènes lisent cet état ; le mode test (Godmode) le modifie ;
-## la sauvegarde, plus tard, n'aura qu'à l'écrire dans un fichier.
+## la sauvegarde l'écrit dans un fichier du navigateur (FICHIER, voir « sauvegarde » plus bas).
 
 signal change   ## émis quand quelque chose change (pour rafraîchir l'affichage)
 
@@ -32,6 +32,15 @@ var potion_choisie := ""          ## la potion qu'on va boire (X) ou lancer (Y)
 var effets: Dictionary = {}       ## potion en cours d'effet -> temps de fin
 var pouvoirs: Array[String] = []  ## les effets « pour toujours » (costo, bavardo)
 var obstacles_casses: Array[String] = []   ## murs et rochers cassés par kasso
+var personnage := "feuille"       ## la feuille ou la pastèque
+var position_joueur = null        ## Vector2 dehors (null = au départ), gardée par la sauvegarde
+var dans_maison := false
+
+## La sauvegarde : un seul fichier, écrit tout seul (scripts/main.gd), relu au démarrage.
+## Désactivée quand on lance un script de test (godot --script …), sauf si le test l'active.
+const VERSION_SAUVEGARDE := 1
+static var fichier := "user://partie.json"
+var sauvegarde_active := not ("--script" in OS.get_cmdline_args())
 
 
 func _ready() -> void:
@@ -73,7 +82,95 @@ func nouvelle_partie() -> void:
 	effets.clear()
 	pouvoirs.clear()
 	obstacles_casses.clear()
+	personnage = "feuille"
+	position_joueur = null
+	dans_maison = false
 	change.emit()
+
+
+# ---------------------------------------------------------------- sauvegarde
+
+## Tout ce qu'il faut pour reprendre la partie (pas la vitesse du mode test).
+func vers_dictionnaire() -> Dictionary:
+	return {
+		"version": VERSION_SAUVEGARDE,
+		"sac": sac, "coffre": coffre, "potions": potions, "pages": pages,
+		"chapeaux": chapeaux, "gentils_contents": gentils_contents, "monstres_battus": monstres_battus,
+		"coeurs": coeurs, "coeurs_max": coeurs_max, "points": points,
+		"heure": heure, "temps": temps, "ramasses": ramasses, "potion_choisie": potion_choisie,
+		"effets": effets, "pouvoirs": pouvoirs, "obstacles_casses": obstacles_casses,
+		"personnage": personnage, "dans_maison": dans_maison,
+		"position_joueur": null if position_joueur == null else [position_joueur.x, position_joueur.y],
+	}
+
+
+func depuis_dictionnaire(d: Dictionary) -> void:
+	nouvelle_partie()
+	sac = _nombres(d.get("sac", {}))
+	coffre = _nombres(d.get("coffre", {}))
+	potions = _nombres(d.get("potions", {}))
+	pages.assign(d.get("pages", pages))
+	chapeaux = int(d.get("chapeaux", 0))
+	gentils_contents.assign(d.get("gentils_contents", []))
+	monstres_battus = _nombres(d.get("monstres_battus", {}))
+	coeurs_max = float(d.get("coeurs_max", COEURS_DEPART))
+	coeurs = clampf(float(d.get("coeurs", coeurs_max)), 0.0, coeurs_max)
+	points = int(d.get("points", 0))
+	heure = float(d.get("heure", 0.0))
+	temps = float(d.get("temps", 0.0))
+	ramasses = d.get("ramasses", {})
+	potion_choisie = String(d.get("potion_choisie", ""))
+	if potions.get(potion_choisie, 0) < 1:
+		potion_choisie = potions.keys()[0] if potions.size() > 0 else ""
+	effets = d.get("effets", {})
+	pouvoirs.assign(d.get("pouvoirs", []))
+	obstacles_casses.assign(d.get("obstacles_casses", []))
+	personnage = String(d.get("personnage", "feuille"))
+	dans_maison = bool(d.get("dans_maison", false))
+	var p = d.get("position_joueur")
+	position_joueur = Vector2(p[0], p[1]) if p is Array and p.size() == 2 else null
+	change.emit()
+
+
+## Les nombres relus du fichier sont des décimaux : on les remet en entiers.
+static func _nombres(d: Dictionary) -> Dictionary:
+	var r := {}
+	for k in d:
+		r[k] = int(d[k])
+	return r
+
+
+func a_une_sauvegarde() -> bool:
+	return FileAccess.file_exists(fichier)
+
+
+func sauver() -> bool:
+	if not sauvegarde_active:
+		return false
+	var f := FileAccess.open(fichier, FileAccess.WRITE)
+	if f == null:
+		push_warning("Impossible de sauvegarder la partie (%s)." % fichier)
+		return false
+	f.store_string(JSON.stringify(vers_dictionnaire()))
+	f.close()
+	return true
+
+
+## Reprendre la partie sauvegardée. Renvoie false s'il n'y en a pas (ou si elle est illisible).
+func charger() -> bool:
+	if not sauvegarde_active or not a_une_sauvegarde():
+		return false
+	var d = JSON.parse_string(FileAccess.get_file_as_string(fichier))
+	if not (d is Dictionary) or int(d.get("version", 0)) != VERSION_SAUVEGARDE:
+		push_warning("Sauvegarde illisible : on commence une nouvelle partie.")
+		return false
+	depuis_dictionnaire(d)
+	return true
+
+
+func effacer_sauvegarde() -> void:
+	if FileAccess.file_exists(fichier):
+		DirAccess.remove_absolute(fichier)
 
 
 func est_la_nuit() -> bool:
