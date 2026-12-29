@@ -65,6 +65,13 @@ func _tester() -> void:
 		e.cliquer_ingredient(id)
 	verifier(partie.potions.get("tapou", 0) == 1, "les 4 ingrédients : une potion tapou est faite")
 	verifier(partie.combien("carotte") == 0 and e.dans_la_fiole == [false, false, false, false], "les ingrédients sont utilisés, la fiole est vide")
+	# Sur un écran plus large, l'écran de la table reste centré.
+	root.content_scale_size = Vector2i(1920, 1080)
+	root.size = Vector2i(2400, 1080)
+	await process_frame
+	await process_frame
+	verifier(absf(e._cadre.position.x - 240.0) < 1.0 and absf(e._cadre_livre.position.x - 240.0) < 1.0, "écran 2400 de large : la table est centrée (%s)" % e._cadre.position)
+	root.size = Vector2i(1920, 1080)
 	e.fermer()
 	await process_frame
 	verifier(not paused, "en partant de la table, le jeu reprend")

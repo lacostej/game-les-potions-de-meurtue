@@ -30,6 +30,8 @@ var _message
 var _livre: Control                  ## le livre ouvert (par-dessus)
 var _page_recette: Control
 var _choisie_dans_le_livre := ""
+var _cadre: Control                  ## l'écran dessiné pour 1920 × 1080, centré sur le vrai écran
+var _cadre_livre: Control
 
 
 func _ready() -> void:
@@ -43,6 +45,13 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	get_tree().paused = false
+
+
+## Centrer l'écran (dessiné pour 1920 × 1080) sur le vrai écran, plus large ou plus haut.
+func _process(_delta: float) -> void:
+	var decalage := (get_viewport().get_visible_rect().size - Vector2(1920, 1080)) / 2.0
+	_cadre.position = decalage
+	_cadre_livre.position = decalage
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -67,23 +76,27 @@ func _construire() -> void:
 	fond.color = Color(0, 0, 0, 0.85)
 	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fond)
+	_cadre = Control.new()
+	_cadre.size = Vector2(1920, 1080)
+	_cadre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_cadre)
 
 	# Le livre fermé, avec son titre.
 	var garde := _image("res://assets/interface/livre_page_de_garde.png", Vector2(70, 200), 620.0)
 	var titre = _texte("LIVRE DE\nPOTIONS", TITRE, 46.0, 4.0)
 	titre.centre = true
 	titre.position = garde.position + Vector2((garde.size.x - titre.size.x) / 2.0, garde.size.y * 0.13)
-	add_child(titre)
+	_cadre.add_child(titre)
 	_cliquable(garde, ouvrir_livre)
 	var aide = _texte("Clique pour ouvrir", ["jaune"], 30.0, 3.0)
 	aide.position = garde.position + Vector2((garde.size.x - aide.size.x) / 2.0, garde.size.y + 14.0)
-	add_child(aide)
+	_cadre.add_child(aide)
 
 	# La fiole et ses 4 ronds.
 	_image("res://assets/interface/fiole_vide.png", Vector2(690, 230), 380.0)
 	_titre_fiole = _texte("", ["jaune"], 64.0, 4.0)
 	_titre_fiole.position = Vector2(700, 110)
-	add_child(_titre_fiole)
+	_cadre.add_child(_titre_fiole)
 	for i in 4:
 		var rond := Panel.new()
 		var style := StyleBoxFlat.new()
@@ -94,7 +107,7 @@ func _construire() -> void:
 		rond.add_theme_stylebox_override("panel", style)
 		rond.position = Vector2(640 + i * 118, 680)
 		rond.size = Vector2(104, 104)
-		add_child(rond)
+		_cadre.add_child(rond)
 		var icone := TextureRect.new()
 		icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icone.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -107,7 +120,7 @@ func _construire() -> void:
 	_message = _texte("", ["jaune"], 34.0, 3.0)
 	_message.largeur_max = 520.0
 	_message.centre = true
-	add_child(_message)
+	_cadre.add_child(_message)
 
 	# La page des ingrédients : la page de droite du livre ouvert d'Elena.
 	var livre_tex: Texture2D = load("res://assets/interface/livre_ouvert.png")
@@ -117,14 +130,14 @@ func _construire() -> void:
 	var page_rect := _image_tex(page, Vector2(1150, 30), 1020.0)
 	var t_ing = _texte("Mes ingrédients", ["bleu_nuit"], 44.0)
 	t_ing.position = page_rect.position + Vector2((page_rect.size.x - t_ing.size.x) / 2.0 - 20.0, 70)
-	add_child(t_ing)
+	_cadre.add_child(t_ing)
 	var ids: Array = Partie.noms_ingredients.keys()
 	for n in ids.size():
 		var id: String = ids[n]
 		var case := Control.new()
 		case.position = page_rect.position + Vector2(70, 175) + Vector2(n % 4, floori(n / 4.0)) * CASE
 		case.size = CASE
-		add_child(case)
+		_cadre.add_child(case)
 		var icone := TextureRect.new()
 		icone.texture = load("res://assets/objets/ingredients/%s.png" % id)
 		icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -140,7 +153,7 @@ func _construire() -> void:
 
 	var fermer_t = _texte("Fermer", ["jaune"], 34.0, 3.0)
 	fermer_t.position = Vector2(30, 24)
-	add_child(fermer_t)
+	_cadre.add_child(fermer_t)
 	_cliquable(fermer_t, fermer)
 
 	_construire_livre()
@@ -157,6 +170,10 @@ func _construire_livre() -> void:
 	voile.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_livre.add_child(voile)
 	_cliquable(voile, fermer_livre)
+	_cadre_livre = Control.new()
+	_cadre_livre.size = Vector2(1920, 1080)
+	_cadre_livre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_livre.add_child(_cadre_livre)
 	var tex: Texture2D = load("res://assets/interface/livre_ouvert.png")
 	var livre := TextureRect.new()
 	livre.texture = tex
@@ -165,13 +182,13 @@ func _construire_livre() -> void:
 	livre.size = tex.get_size() * 0.97
 	livre.position = Vector2((1920 - livre.size.x) / 2.0, 20)
 	livre.mouse_filter = Control.MOUSE_FILTER_STOP   # un clic sur le livre ne le ferme pas
-	_livre.add_child(livre)
+	_cadre_livre.add_child(livre)
 	var o := livre.position
 
 	# Page de gauche : toutes les potions, en deux colonnes.
 	var t = _texte("Mes potions", ["bleu_nuit"], 46.0)
 	t.position = o + Vector2(110, 60)
-	_livre.add_child(t)
+	_cadre_livre.add_child(t)
 	var rang := 0
 	for categorie in ORDRE_CATEGORIES:
 		for nom in Partie.recettes:
@@ -184,7 +201,7 @@ func _construire_livre() -> void:
 			entree.name = "Entree_" + nom
 			entree.position = p
 			entree.size = Vector2(320, 58)
-			_livre.add_child(entree)
+			_cadre_livre.add_child(entree)
 			var flacon := TextureRect.new()
 			flacon.texture = load("res://assets/objets/potions/%s.png" % categorie)
 			flacon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -202,11 +219,11 @@ func _construire_livre() -> void:
 	# Page de droite : la recette (refaite à chaque choix).
 	_page_recette = Control.new()
 	_page_recette.position = o + Vector2(860, 60)
-	_livre.add_child(_page_recette)
+	_cadre_livre.add_child(_page_recette)
 
 	var f = _texte("Fermer", ["jaune"], 34.0, 3.0)
 	f.position = Vector2(1760, 24)
-	_livre.add_child(f)
+	_cadre_livre.add_child(f)
 	_cliquable(f, fermer_livre)
 
 
@@ -361,7 +378,7 @@ func _rafraichir() -> void:
 
 func _rafraichir_livre() -> void:
 	for nom in Partie.recettes:
-		var e := _livre.get_node_or_null("Entree_" + nom)
+		var e := _cadre_livre.get_node_or_null("Entree_" + nom)
 		if e:
 			var a_la_page: bool = nom in Partie.pages
 			e.get_node("Nom").couleurs = PackedStringArray([COULEUR_CATEGORIE[Partie.recettes[nom]["categorie"]] if a_la_page else "gris"])
@@ -397,7 +414,7 @@ func _image_tex(tex: Texture2D, pos: Vector2, hauteur: float) -> TextureRect:
 	r.size = Vector2(tex.get_width() * hauteur / tex.get_height(), hauteur)
 	r.position = pos
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(r)
+	_cadre.add_child(r)
 	return r
 
 

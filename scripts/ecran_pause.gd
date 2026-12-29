@@ -4,6 +4,8 @@ extends CanvasLayer
 
 const TexteElena := preload("res://scripts/texte_elena.gd")
 
+var _cadre: Control   ## dessiné pour 1920 × 1080, centré sur le vrai écran
+
 
 func _ready() -> void:
 	name = "EcranPause"
@@ -14,9 +16,13 @@ func _ready() -> void:
 	fond.color = Color(0, 0, 0, 0.6)
 	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fond)
+	_cadre = Control.new()
+	_cadre.size = Vector2(1920, 1080)
+	_cadre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_cadre)
 	var titre = _texte("PAUSE", ["vert", "rose", "bleu", "jaune", "orange"], 120.0, 7.0)
 	titre.position = Vector2((1920 - titre.size.x) / 2.0, 330)
-	add_child(titre)
+	_cadre.add_child(titre)
 	var reprendre = _texte("Reprendre", ["jaune"], 60.0, 5.0)
 	reprendre.position = Vector2((1920 - reprendre.size.x) / 2.0, 560)
 	reprendre.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -24,7 +30,7 @@ func _ready() -> void:
 	reprendre.gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			reprendre_le_jeu())
-	add_child(reprendre)
+	_cadre.add_child(reprendre)
 	var credits = _texte("Crédits", ["rose"], 44.0, 4.0)
 	credits.position = Vector2((1920 - credits.size.x) / 2.0, 680)
 	credits.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -32,7 +38,11 @@ func _ready() -> void:
 	credits.gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			add_child(load("res://scripts/ecran_credits.gd").new()))
-	add_child(credits)
+	_cadre.add_child(credits)
+
+
+func _process(_delta: float) -> void:
+	_cadre.position = (get_viewport().get_visible_rect().size - Vector2(1920, 1080)) / 2.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
