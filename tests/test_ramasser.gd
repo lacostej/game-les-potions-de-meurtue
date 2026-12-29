@@ -51,9 +51,15 @@ func _tester() -> void:
 	main.agir()
 	verifier(P.sac.get("noisette", 0) == 1 and not n["noeud"].visible, "A : la noisette va dans le sac")
 	verifier(main._sac_nombre.texte == "×1", "le sac affiche ×1")
+	var dessus = main.joueur.get_node_or_null("Ramasse_noisette")
+	verifier(dessus != null and dessus.position.y < -100 and dessus.get_child(1).texture.resource_path.ends_with("noisette.png"),
+		"la noisette apparaît au-dessus de la tête du joueur")
 	main.agir()
 	verifier(P.sac.get("noisette", 0) == 1, "rien d'autre à ramasser ici")
+	await create_timer(2.0).timeout
+	verifier(main.joueur.get_node_or_null("Ramasse_noisette") == null, "puis elle disparaît")
 	P.temps += n["repousse"] + 1.0
+	await process_frame
 	await process_frame
 	verifier(n["noeud"].visible, "la noisette repousse")
 

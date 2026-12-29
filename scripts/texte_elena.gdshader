@@ -7,6 +7,13 @@ uniform float reference_luminance = 0.53;   // clarté moyenne du vert d'Elena
 uniform float contour = 0.0;                // épaisseur du contour, en pixels de l'image
 uniform vec4 couleur_contour : source_color = vec4(0.12, 0.11, 0.13, 1.0);
 
+// La couleur du nœud (modulate) : pour pouvoir faire disparaître le texte en fondu.
+varying vec4 teinte;
+
+void vertex() {
+	teinte = COLOR;
+}
+
 void fragment() {
 	vec4 t = texture(TEXTURE, UV);
 	float lum = dot(t.rgb, vec3(0.299, 0.587, 0.114));
@@ -18,8 +25,8 @@ void fragment() {
 			m = max(m, texture(TEXTURE, UV + d * contour * TEXTURE_PIXEL_SIZE).a);
 			m = max(m, texture(TEXTURE, UV + d * contour * 0.5 * TEXTURE_PIXEL_SIZE).a);
 		}
-		COLOR = vec4(mix(couleur_contour.rgb, c, t.a), max(t.a, m));
+		COLOR = vec4(mix(couleur_contour.rgb, c, t.a), max(t.a, m)) * teinte;
 	} else {
-		COLOR = vec4(c, t.a);
+		COLOR = vec4(c, t.a) * teinte;
 	}
 }

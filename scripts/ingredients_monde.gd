@@ -147,9 +147,50 @@ func ramasser_le_plus_proche() -> String:
 	var piece: Dictionary = pieces[_proche]
 	Partie.ramasser(piece["cle"], piece["id"], piece["repousse"])
 	piece["noeud"].visible = false
-	_bulle("+1", piece["noeud"].global_position)
+	montrer_au_dessus(piece["id"])
 	_proche = -1
 	return piece["id"]
+
+
+## L'ingrédient ramassé apparaît au-dessus de la tête du joueur, avec « +1 » :
+## il grandit d'un coup, reste un moment, puis monte et disparaît.
+## (Demandé par Elena.) Il suit le joueur s'il bouge.
+func montrer_au_dessus(id: String) -> Node2D:
+	var j = main.joueur
+	var porteur := Node2D.new()
+	porteur.name = "Ramasse_" + id
+	porteur.z_index = 60
+	porteur.z_as_relative = false   # devant les arbres, même ceux qui sont plus bas que le joueur
+	var tete: float = j.sprite.get_rect().position.y * j.sprite.scale.y   # le haut du dessin (négatif)
+	porteur.position = Vector2(0, tete - 55.0)
+	# Un rond clair derrière, pour bien voir l'ingrédient sur n'importe quel fond.
+	var rond := Node2D.new()
+	rond.draw.connect(func() -> void:
+		rond.draw_circle(Vector2.ZERO, 68.0, Color(1.0, 0.98, 0.9, 1.0))
+		rond.draw_arc(Vector2.ZERO, 68.0, 0, TAU, 48, Color(0.95, 0.84, 0.05), 5.0, true))
+	porteur.add_child(rond)
+	var s := Sprite2D.new()
+	s.texture = load("res://assets/objets/ingredients/%s.png" % id)
+	var t := s.texture.get_size()
+	var k := 110.0 / maxf(t.x, t.y)
+	s.scale = Vector2(k, k)
+	porteur.add_child(s)
+	var b = TexteElena.new()
+	b.couleurs = PackedStringArray(["jaune"])
+	b.taille = 40.0
+	b.contour = 4.0
+	b.texte = "+1"
+	b.position = Vector2(74, -b.size.y / 2.0)
+	porteur.add_child(b)
+	j.add_child(porteur)
+	porteur.scale = Vector2(0.2, 0.2)
+	var tw := porteur.create_tween()
+	tw.tween_property(porteur, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.6)
+	tw.tween_property(porteur, "position:y", porteur.position.y - 80.0, 0.6)
+	tw.parallel().tween_property(porteur, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(porteur.queue_free)
+	return porteur
 
 
 ## Un petit « +1 » qui monte et disparaît.
