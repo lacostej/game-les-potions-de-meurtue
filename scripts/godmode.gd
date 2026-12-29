@@ -183,6 +183,21 @@ func basculer_carte() -> void:
 		scene.basculer_carte()
 
 
+## L'éditeur de carte : peindre les sols case par case sur la carte (scripts/carte_peinte.gd).
+func peindre_la_carte() -> void:
+	var scene := get_tree().current_scene
+	if scene and "carte_peinte" in scene and scene.carte_peinte:
+		_menu.visible = false
+		scene.carte_peinte.ouvrir_editeur()
+
+
+## Oublier la carte peinte et revenir à celle de data/monde.json.
+func carte_d_origine() -> void:
+	var scene := get_tree().current_scene
+	if scene and "carte_peinte" in scene and scene.carte_peinte:
+		scene.carte_peinte.carte_d_origine()
+
+
 ## Mode test : l'écran de la table (fabriquer les potions), par-dessus le jeu.
 ## Aussi avec ?godmode=true&scene=table dans l'adresse, ou -- --godmode --scene=table.
 func ouvrir_table() -> void:
@@ -339,6 +354,7 @@ func _creer_menu() -> void:
 		["Cœurs", [["Pleins", coeurs_pleins], ["½ cœur", demi_coeur], ["Invincible", basculer_invincible]]],
 		["Temps", [["Jour", mettre_jour], ["Nuit", mettre_nuit], ["×30", basculer_temps_rapide]]],
 		["Aller", [["Dans la maison", aller_dans_la_maison], ["Dehors", aller_dehors], ["Carte (M)", basculer_carte]]],
+		["Carte", [["Peindre la carte", peindre_la_carte], ["Carte d'origine", carte_d_origine]]],
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],

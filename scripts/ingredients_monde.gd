@@ -82,6 +82,8 @@ func _trouver_place(entree: Dictionary, rng: RandomNumberGenerator):
 func _on_peut_y_aller(p: Vector2) -> bool:
 	if not Rect2(Vector2(80, 80), main._taille() - Vector2(160, 160)).has_point(p):
 		return false
+	if main.carte_peinte and main.carte_peinte.bloque(p):
+		return false
 	for b in _bloquants:
 		if b[1].has_point(p) and Geometry2D.is_point_in_polygon(p, b[0]):
 			return false
@@ -109,6 +111,8 @@ func _poser(id: String, p: Vector2) -> Node2D:
 func _visible(piece: Dictionary) -> bool:
 	if Partie.est_ramasse(piece["cle"]):
 		return false
+	if main.carte_peinte and main.carte_peinte.bloque(piece["noeud"].position):
+		return false   # dans l'eau peinte (éditeur de carte)
 	match piece["quand"]:
 		"nuit":
 			return Partie.est_la_nuit()

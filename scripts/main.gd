@@ -9,6 +9,7 @@ const EcranPause := preload("res://scripts/ecran_pause.gd")
 const CommandesTactiles := preload("res://scripts/commandes_tactiles.gd")
 const TexteElena := preload("res://scripts/texte_elena.gd")
 const IngredientsMonde := preload("res://scripts/ingredients_monde.gd")
+const CartePeinte := preload("res://scripts/carte_peinte.gd")
 const Potions := preload("res://scripts/potions.gd")
 ## Le poké-coffre du rez-de-chaussée, à côté de la table (ses pieds, dans le dessin de la pièce).
 const COFFRE := Vector2(1490, 1090)
@@ -33,6 +34,7 @@ var aide: Label
 var bandeau: Label          # l'état de la partie, en mode test
 var nuit: CanvasModulate    # assombrit le monde le soir
 var ingredients_monde       # les ingrédients à ramasser (scripts/ingredients_monde.gd)
+var carte_peinte            # mode test : la carte peinte (scripts/carte_peinte.gd)
 var potions                 # boire et lancer les potions (scripts/potions.gd)
 var _sac_nombre             # le nombre affiché à côté du sac
 var _boutons_haut: Array = []   # pause et plein écran (ronds), en haut à droite
@@ -257,6 +259,11 @@ func _creer_monde() -> void:
 	monde.add_child(_obstacle_rect("BordGauche", Rect2(-e, 0, e, taille.y)))
 	monde.add_child(_obstacle_rect("BordDroite", Rect2(taille.x, 0, e, taille.y)))
 
+	# La carte peinte dans le mode test (gardée dans ce navigateur).
+	if carte_peinte:
+		carte_peinte.charger()
+		carte_peinte.appliquer(false)
+
 	# La porte de la maison.
 	var porte := Vector2(donnees["porte"][0], donnees["porte"][1])
 	monde.add_child(_zone("Porte", Rect2(porte.x - 45, porte.y - 10, 90, 50), _entrer_maison))
@@ -304,6 +311,9 @@ func _creer_sol(taille: Vector2) -> void:
 		var cle: String = "chemin:" + c["nom"]
 		couche.add_child(Sol.motifs(c["sol"], b, Sol.longueur(c["points"]) * c["largeur"],
 			func(p: Vector2) -> bool: return _dessus(p) == cle, manifest, _rng))
+	# Les cases peintes (éditeur de carte du mode test), par-dessus le sol d'origine.
+	carte_peinte = CartePeinte.new(self)
+	monde.add_child(carte_peinte)
 
 
 ## Ce qui est dessiné tout en haut à cet endroit : "chemin:<nom>", le nom
@@ -349,7 +359,9 @@ func _remplir() -> void:
 			var textures: Array = r["textures"]
 			var o := {"texture": textures[_rng.randi() % textures.size()], "x": p.x, "y": p.y,
 				"type": "decor", "flip": r.get("flip", false) and _rng.randf() < 0.5}
-			tri.add_child(_creer_objet(o))
+			var objet := _creer_objet(o)
+			objet.set_meta("rempli", true)   # caché sur l'eau peinte (scripts/carte_peinte.gd)
+			tri.add_child(objet)
 			_places.append(p)
 			poses += 1
 
