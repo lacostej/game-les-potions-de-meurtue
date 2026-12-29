@@ -305,7 +305,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Claude s'occupe de la technique** : détourer, nettoyer, faire le miroir, faire des variantes de couleur, mettre à la même taille, assembler.
 - Détourage : garder le **feutre qui dépasse** autour des traits noirs, et les **traits de mouvement** derrière les pieds des personnages qui courent.
 - **Les textes** : écrits avec les **lettres d'Elena** (`assets/lettres/`), recoloriées avec sa palette ; un contour noir aide pour les couleurs claires (proposition). L'outil du jeu écrit n'importe quel texte avec ses lettres, dans la couleur et la taille voulues, et passe à la ligne tout seul (décidé ; à voir dans le mode test : « Essai des lettres d'Elena »).
-- **Le sol** : 6 zones coloriées par Elena — **herbe, eau, terre, montagne, magie, désert**. Le fond et les petits motifs sont séparés, puis les motifs sont répartis au hasard : rien ne se répète.
+- **Le sol** : 6 zones coloriées par Elena — **herbe, eau, terre, montagne, magie, désert**. Le fond et les petits motifs sont séparés, puis les motifs sont répartis au hasard : rien ne se répète. Un 7ᵉ sol, la **plage**, est fait avec le désert sans les cactus (décidé).
 - **Les objets du décor** (arbres, fleurs, buissons…) sont répétés, retournés et changés de taille pour remplir le monde.
 - Conseils photo : feuille à plat, lumière du jour, sans ombre, prise bien au-dessus, contours noirs bien marqués, un peu de blanc entre chaque dessin.
 
@@ -335,6 +335,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - Pour tester facilement, le jeu a un **mode test** (« godmode »). Il n'existe que si on ouvre la version Web avec **`?godmode=true`** à la fin de l'adresse (ou quand Jerome lance le jeu depuis Godot).
 - **F1** ouvre le menu de test : donner des pages du livre et des ingrédients, remplir ou vider les cœurs, mettre le jour ou la nuit, accélérer le temps, aller dans la maison, **traverser tout**, **vue de loin**, **aller à un lieu** (maison, forêt, plage, lac…), recommencer une partie.
 - **M** ouvre la **carte** : tout le monde sur un écran, avec le nom des lieux et un rond rouge pour le joueur. **Un clic** emmène le joueur à cet endroit.
+- **Peindre la carte** (décidé) : sur la carte, on choisit un sol (herbe, terre, désert, plage, eau, montagne, magie) et on peint le monde case par case, comme du pixel art (clic gauche ; clic droit = gomme). L'eau peinte bloque le passage et fait disparaître les arbres et les ingrédients qui sont dessus. La carte peinte est gardée dans le navigateur ; **« Carte d'origine »** revient à la carte du jeu.
 - **Essai des lettres d'Elena** : une page qui montre des textes écrits avec ses lettres.
 - **Commandes** : afficher le joystick et les boutons X Y A B sur PC, pause, plein écran.
 - **Potions** : 3 de chaque potion, arrêter tous les effets, la page des crédits.
