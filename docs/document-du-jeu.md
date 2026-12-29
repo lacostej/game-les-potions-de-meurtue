@@ -289,7 +289,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 - La carte dessinée par Elena donne **l'idée générale du monde et de ses grandes zones** :
   - en haut à gauche : la **maison de Meurtue** (ronde, jaune, cornes rouges) ;
-  - en haut à droite : la **plage et la mer** (coquillages, filet, poissons) ;
+  - en haut à droite : la **plage et la mer** (coquillages, filet, poissons) ; la plage a son propre sol : le sable du désert, sans les cactus ;
   - au milieu : la **forêt** le long d'un chemin jaune, qui mène à la **maison du joueur** (à droite, au bout du chemin) ;
   - le **pré aux fleurs** ;
   - en bas à gauche : la **montagne** enneigée, avec une rivière jusqu'à un **lac** et des trèfles à 4 feuilles ;
