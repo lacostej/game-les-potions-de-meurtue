@@ -62,7 +62,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Sa **maison** : ronde et jaune avec des cornes rouges (dessinée sur la carte).
 
 ### Les petits monstres (créés par Meurtue)
-**Un monstre par zone** (décidé). **Ils bougent** (fait, demandé par Elena) : chacun se promène autour de chez lui ; si on s'approche, il nous **poursuit**, et il rentre si on s'éloigne trop de chez lui (comme dans Zelda ; choix de Claude, à confirmer par Elena). Quand on bat un monstre, il **revient** plus tard (Meurtue en laisse chaque nuit), mais **sans chapeau** : il refait des bêtises et laisse encore des ingrédients (décidé).
+**Un monstre par zone** (décidé). **La nuit, il y en a plus** (décidé par Elena, fait) : deux monstres en plus de chaque sorte, autour de chez eux ; le matin, ils s'en vont. **Ils bougent** (fait, demandé par Elena) : chacun se promène autour de chez lui ; si on s'approche, il nous **poursuit**, et il rentre si on s'éloigne trop de chez lui (comme dans Zelda ; choix de Claude, à confirmer par Elena). Quand on bat un monstre, il **revient** plus tard (Meurtue en laisse chaque nuit), mais **sans chapeau** : il refait des bêtises et laisse encore des ingrédients (décidé).
 
 | Nom | Zone | Description | Dessins |
 |---|---|---|---|

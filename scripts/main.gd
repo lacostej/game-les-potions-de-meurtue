@@ -86,6 +86,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_sauvegarde_auto(delta)
+	if tri and Partie.est_la_nuit() != _nuit_avec_monstres:
+		_monstres_de_la_nuit(Partie.est_la_nuit())
 	# Après un coup : le joueur clignote tant qu'il est protégé.
 	if joueur:
 		var protege := Partie.temps < _protege_jusqua
@@ -110,6 +112,8 @@ func _placer_boutons_haut() -> void:
 
 const DEPLACEMENTS := ["gauche", "droite", "haut", "bas"]
 var _js_relacher   # garde le rappel JavaScript en vie (version Web)
+const MONSTRES_EN_PLUS_LA_NUIT := 2   # choix d'Elena : plus de monstres la nuit
+var _nuit_avec_monstres := false        # les monstres de la nuit sont là
 var _protege_jusqua := 0.0      # après un coup de monstre, Partie.temps jusqu'où on ne perd plus de cœur
 const PROTECTION := 2.0         # secondes
 var _a_sauver := false          # quelque chose a changé : sauvegarder bientôt
@@ -883,6 +887,41 @@ func _griser(arbre: Node2D, gris: bool) -> void:
 		_materiau_gris = ShaderMaterial.new()
 		_materiau_gris.shader = GRIS
 	(arbre.get_node("Sprite") as Sprite2D).material = _materiau_gris if gris else null
+
+
+## La nuit, Meurtue laisse des monstres en plus : MONSTRES_EN_PLUS_LA_NUIT de chaque,
+## autour de chez eux. Le matin, ils s'en vont. (Ils ne sont pas sauvegardés.)
+func _monstres_de_la_nuit(nuit: bool) -> void:
+	_nuit_avec_monstres = nuit
+	if not nuit:
+		for o in tri.get_children():
+			if o.get_script() == QuiBouge and o.de_nuit:
+				o.queue_free()
+		return
+	for o in donnees.get("objets", []):
+		if o.get("type") != "personnage" or QuiBouge.genre_de(o["texture"]) != "monstre":
+			continue
+		for k in MONSTRES_EN_PLUS_LA_NUIT:
+			var copie: Dictionary = o.duplicate()
+			var angle := TAU * (k + 0.5) / MONSTRES_EN_PLUS_LA_NUIT + 0.7
+			var p := Vector2(o["x"], o["y"]) + Vector2.from_angle(angle) * 320.0
+			if _bloque_ici(p):
+				p = Vector2(o["x"], o["y"]) + Vector2.from_angle(angle + PI) * 320.0
+			copie["x"] = p.x
+			copie["y"] = p.y
+			var m := _creer_objet(copie)
+			m.name = "%s_nuit_%d" % [m.name, k]
+			m.de_nuit = true
+			tri.add_child(m)
+
+
+func _bloque_ici(p: Vector2) -> bool:
+	var q := PhysicsPointQueryParameters2D.new()
+	q.position = p
+	for r in monde.get_world_2d().direct_space_state.intersect_point(q, 4):
+		if r["collider"] is StaticBody2D:
+			return true
+	return false
 
 
 ## L'ours (le gentil, pas un monstre) est-il tout près ?

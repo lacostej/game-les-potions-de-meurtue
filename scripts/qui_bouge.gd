@@ -58,6 +58,7 @@ var _rng := RandomNumberGenerator.new()
 var _regarde_gauche := false ## le dessin regarde vers la gauche (le hibou qui vole)
 var poursuit := false        ## en train de poursuivre le joueur
 var nom := ""                ## « caspied », « goutu »… (le nom du dessin)
+var de_nuit := false         ## un monstre en plus, venu pour la nuit (main._monstres_de_la_nuit)
 var vie := VIE
 var _coeurs: HBoxContainer   ## ses cœurs, au-dessus de lui, quand on le tape
 var _coeurs_jusqua := 0.0
@@ -310,6 +311,8 @@ func _poser(pose: String, direction: Vector2) -> void:
 ## Battu, il n'est pas là jusqu'à la nuit suivante (Partie.monstres_absents).
 ## Renvoie vrai s'il est là.
 func _montrer_si_present() -> bool:
+	if de_nuit:
+		return visible
 	var absent: bool = Partie.temps < float(Partie.monstres_absents.get(nom, -1.0))
 	if absent == visible:
 		visible = not absent
@@ -351,6 +354,18 @@ func battre() -> bool:
 	if genre != "monstre" or not visible or PROTEGES.has(nom):
 		return false
 	Partie.monstres_battus[nom] = int(Partie.monstres_battus.get(nom, 0)) + 1
+	if de_nuit:
+		# Un monstre de la nuit : il ne revient pas, il disparaît.
+		Partie.ajouter_points(POINTS)
+		var butin: String = BUTIN[randi() % BUTIN.size()]
+		Partie.ajouter_ingredient(butin)
+		if main.ingredients_monde:
+			main.ingredients_monde.montrer_au_dessus(butin)
+		visible = false
+		if forme:
+			forme.set_deferred("disabled", true)
+		queue_free()
+		return true
 	Partie.monstres_absents[nom] = Partie.temps + Partie.avant_la_nuit()
 	Partie.ajouter_points(POINTS)
 	var id: String = BUTIN[randi() % BUTIN.size()]

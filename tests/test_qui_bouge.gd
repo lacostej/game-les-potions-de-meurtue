@@ -94,6 +94,14 @@ func _tester() -> void:
 	P.heure = P.DUREE_JOUR + 100.0
 	await _attendre(0.3)
 	verifier(meurtue.visible and not meurtue.forme.disabled, "la nuit, Meurtue sort")
+	var de_nuit: Array = main.tri.get_children().filter(func(o): return o.get_script() == QB and o.de_nuit)
+	verifier(de_nuit.size() == 5 * main.MONSTRES_EN_PLUS_LA_NUIT, "la nuit, des monstres en plus (%d)" % de_nuit.size())
+	# En battre un : il disparaît, mais celui de chez lui reste là.
+	var un = de_nuit[0]
+	var nom_un: String = un.nom
+	un.battre()
+	await _attendre(0.1)
+	verifier(not is_instance_valid(un) and not P.monstres_absents.has(nom_un), "battre un monstre de la nuit ne fait pas partir celui de chez lui")
 
 	# Meurtue touche un arbre : l'arbre devient gris ; sylvo le répare.
 	var arbre = null
@@ -133,6 +141,12 @@ func _tester() -> void:
 	verifier(main._dans_maison and is_equal_approx(P.coeurs, P.coeurs_max), "Meurtue nous touche : on se réveille à la maison")
 	main.aller_a(Vector2(10483, 4800))
 	main._protege_jusqua = 0.0
+
+	# Le matin, les monstres de la nuit s'en vont.
+	P.heure = 30.0
+	await _attendre(0.2)
+	var restes: Array = main.tri.get_children().filter(func(o): return o.get_script() == QB and o.de_nuit)
+	verifier(restes.is_empty(), "le matin, les monstres de la nuit s'en vont")
 
 	# Arrêter tout le monde (mode test).
 	root.get_node("Godmode").basculer_personnages()

@@ -130,7 +130,8 @@ func _tester() -> void:
 	P.ajouter_points(1000)
 	verifier(is_equal_approx(P.coeurs_max, maxi + 1.0), "1000 points : un cœur en plus")
 
-	# Mode test : battre le monstre le plus proche.
+	# Mode test : battre le monstre le plus proche (de jour : pas de monstres de la nuit).
+	P.heure = 60.0
 	root.get_node("Godmode").monstres_reviennent()
 	await _attendre(0.1)
 	main.aller_a(m.global_position + Vector2(-300, 0))
