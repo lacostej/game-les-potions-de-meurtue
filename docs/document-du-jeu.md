@@ -246,7 +246,7 @@ On protège la nature : **on ne fait jamais de mal aux animaux**.
 |---|---|
 | Moustache de léopard | On la **trouve par terre**, dans le **désert** |
 | Corne de chèvre | On la **trouve par terre**, dans la **montagne** |
-| Plume d'oiseau, plume de hibou | On **donne des baies** à l'oiseau et au hibou, et ils donnent une plume |
+| Plume d'oiseau, plume de hibou | On les **trouve par terre**, sur le **chemin de terre** qui monte à la maison de Meurtue (choix d'Elena) |
 | Miel | On fait une **caresse** à l'ours (bouton B) : il donne du miel deux fois par jour |
 | Œil d'araignée | Sur les **monstres** qu'on bat |
 | Poil de monstre, dent de monstre | Sur les **monstres** qu'on bat |
@@ -267,6 +267,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 | **Désert** | piment, moustache de léopard | Trouvés par terre |
 | **Zone magique** | feuille argentée ; **la nuit** : mousse de lune | La mousse de lune n'apparaît que **la nuit** |
 | **Maison de l'ours** | miel | Une caresse à l'ours (B), deux fois par jour |
+| **Chemin vers la maison de Meurtue** (choix d'Elena) | plume d'oiseau, plume de hibou | Trouvées par terre, sur le chemin de terre |
 | **Monstres battus** | œil d'araignée, poil de monstre, dent de monstre | Un des trois, **au hasard** |
 
 *Elena peut rendre les ingrédients plus « imaginaires » (ex. fraise-étoile, carotte bleue).*
@@ -371,7 +372,7 @@ Une page de crédits, depuis la pause :
 3. **L'histoire et le déroulement** : l'**animation du début** (Meurtue vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtue).
 4. **La carte** : premier essai fait (6 × 8 écrans, zones, chemin, rivière, maisons, gentils, monstres, animaux ; voir § 9) — **à tester avec Elena**. Reste : les ingrédients à ramasser, les bords entre les zones, la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes : clavier, manette, et sur tablette ou téléphone un **joystick visible** à l'écran et les boutons **X, Y, A, B** (décidé). Les boutons : **A** agir (ramasser, parler, entrer, s'asseoir), **B** retour (fermer, se relever) et **taper les monstres** (décidé par Elena), **X** boire, **Y** lancer (décidé). On **ramasse avec A** (décidé). Au clavier : Espace ou E, Échap, X, C ; pause P ou Échap ; plein écran F11 (fait).
-6. **Les potions, le sac et le livre** : l'écran de la table, ramasser et ranger dans le coffre sont faits (voir § 4 et § 5) ; l'utilisation des potions aussi (§ 6) ; reste : les plumes (contre des baies). Le lait pourri se trouve dans la montagne. Le miel de l'ours (une caresse) et les ingrédients des monstres sont faits.
+6. **Les potions, le sac et le livre** : l'écran de la table, ramasser et ranger dans le coffre sont faits (voir § 4 et § 5) ; l'utilisation des potions aussi (§ 6) ; tous les ingrédients se trouvent maintenant dans le monde (le lait pourri dans la montagne, les plumes sur le chemin de Meurtue). Le miel de l'ours (une caresse) et les ingrédients des monstres sont faits.
 7. **Les combats et les monstres** : comment on tape, points et cœurs. Les monstres, Meurtue et les animaux **bougent** déjà (fait : promenade, poursuite ; l'oiseau vole le jour, le hibou la nuit, l'escargot avance tout doucement).
 8. **Le jour, la nuit et Meurtue** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtue casse, monstres de la nuit, réparation.
 9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.

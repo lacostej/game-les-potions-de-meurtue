@@ -78,6 +78,10 @@ func _tester() -> void:
 	var rosee := _piece("goutte_rosee")
 	verifier(not main._dans_zone("lac", rosee["noeud"].global_position) and rosee["noeud"].global_position.distance_to(main.zones["lac"]["boite"].get_center()) < 2000.0,
 		"la rosée est au bord du lac")
+	# Les plumes : sur le chemin de terre qui monte à la maison de Meurtue (choix d'Elena).
+	for id in ["plume_oiseau", "plume_hibou"]:
+		var pl := _piece(id)
+		verifier(pl.size() > 0 and absf(pl["noeud"].global_position.x - 1440.0) < 110.0, "%s sur le chemin vers la maison de Meurtue" % id)
 	# Bave d'escargot : au bord du lac.
 	var b := _piece("bave_escargot")
 	verifier(not main._dans_zone("lac", b["noeud"].global_position), "la bave d'escargot est au bord du lac, pas dedans")

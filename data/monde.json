@@ -678,6 +678,28 @@
    "repousse": 90
   },
   {
+   "id": "plume_oiseau",
+   "rect": [
+    1340,
+    2150,
+    1540,
+    4650
+   ],
+   "nombre": 4,
+   "repousse": 90
+  },
+  {
+   "id": "plume_hibou",
+   "rect": [
+    1340,
+    2150,
+    1540,
+    4650
+   ],
+   "nombre": 4,
+   "repousse": 90
+  },
+  {
    "id": "lait_pourri",
    "zone": "montagne",
    "nombre": 4,
