@@ -46,7 +46,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Patata | Pomme de terre aux grands yeux | **Près du lac** |
 | Casrol | Casserole grise avec un manche et des petites pattes | **Sur le chemin** |
 | Cascoutau | Cactus vert à taches | Dans le **désert** |
-| L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; il donne du **miel** contre des **baies** (il n'a pas de chapeau à récupérer) | Dans sa **grotte** (en bas à droite de la carte) |
+| L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; quand on lui fait une **caresse** (bouton B), il est content et donne du **miel**, une fois par jour (décidé par Elena, fait ; il n'a pas de chapeau à récupérer) | Dans sa **grotte** (en bas à droite de la carte) |
 
 ### Le méchant : Meurtue (« tu meurs »)
 - Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
@@ -244,7 +244,7 @@ On protège la nature : **on ne fait jamais de mal aux animaux**.
 | Moustache de léopard | On la **trouve par terre**, dans le **désert** |
 | Corne de chèvre | On la **trouve par terre**, dans la **montagne** |
 | Plume d'oiseau, plume de hibou | On **donne des baies** à l'oiseau et au hibou, et ils donnent une plume |
-| Miel | On **donne des baies** à l'ours |
+| Miel | On fait une **caresse** à l'ours (bouton B) : il donne du miel une fois par jour |
 | Œil d'araignée | Sur les **monstres** qu'on bat |
 | Poil de monstre, dent de monstre | Sur les **monstres** qu'on bat |
 
@@ -263,7 +263,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 | **Montagne** | trèfle à 4 feuilles, corne de chèvre | Trouvés par terre |
 | **Désert** | piment, moustache de léopard | Trouvés par terre |
 | **Zone magique** | feuille argentée ; **la nuit** : mousse de lune | La mousse de lune n'apparaît que **la nuit** |
-| **Maison de l'ours** | miel | Contre des baies |
+| **Maison de l'ours** | miel | Une caresse à l'ours (B), une fois par jour |
 | **Monstres battus** | œil d'araignée, poil de monstre, dent de monstre | Un des trois, **au hasard** |
 
 *Elena peut rendre les ingrédients plus « imaginaires » (ex. fraise-étoile, carotte bleue).*
@@ -342,7 +342,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Potions** : 3 de chaque potion, arrêter tous les effets, la page des crédits.
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
-- **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; faire revenir les monstres battus.
+- **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
 
@@ -368,7 +368,7 @@ Une page de crédits, depuis la pause :
 3. **L'histoire et le déroulement** : l'**animation du début** (Meurtue vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtue).
 4. **La carte** : premier essai fait (6 × 8 écrans, zones, chemin, rivière, maisons, gentils, monstres, animaux ; voir § 9) — **à tester avec Elena**. Reste : les ingrédients à ramasser, les bords entre les zones, la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes : clavier, manette, et sur tablette ou téléphone un **joystick visible** à l'écran et les boutons **X, Y, A, B** (décidé). Les boutons : **A** agir (ramasser, parler, entrer, s'asseoir), **B** retour (fermer, se relever) et **taper les monstres** (décidé par Elena), **X** boire, **Y** lancer (décidé). On **ramasse avec A** (décidé). Au clavier : Espace ou E, Échap, X, C ; pause P ou Échap ; plein écran F11 (fait).
-6. **Les potions, le sac et le livre** : l'écran de la table, ramasser et ranger dans le coffre sont faits (voir § 4 et § 5) ; l'utilisation des potions aussi (§ 6) ; reste : le lait pourri du frigo (quand l'étage sera jouable), le miel de l'ours et les plumes (contre des baies), les ingrédients des monstres.
+6. **Les potions, le sac et le livre** : l'écran de la table, ramasser et ranger dans le coffre sont faits (voir § 4 et § 5) ; l'utilisation des potions aussi (§ 6) ; reste : le lait pourri du frigo (quand l'étage sera jouable), les plumes (contre des baies). Le miel de l'ours (une caresse) et les ingrédients des monstres sont faits.
 7. **Les combats et les monstres** : comment on tape, points et cœurs. Les monstres, Meurtue et les animaux **bougent** déjà (fait : promenade, poursuite ; l'oiseau vole le jour, le hibou la nuit, l'escargot avance tout doucement).
 8. **Le jour, la nuit et Meurtue** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtue casse, monstres de la nuit, réparation.
 9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.

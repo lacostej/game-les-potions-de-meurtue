@@ -110,6 +110,19 @@ func _tester() -> void:
 	await _attendre(0.1)
 	verifier(main.monstre_a_portee() == null, "loin des monstres, B ne tape personne")
 
+	# L'ours : B lui fait une caresse, il donne du miel une fois par jour.
+	var ours = main.tri.get_node("ours")
+	main.aller_a(ours.global_position + Vector2(-220, 0))
+	await _attendre(0.1)
+	var miel: int = P.sac.get("miel", 0)
+	await _taper()
+	verifier(P.sac.get("miel", 0) == miel + 1, "B près de l'ours : une caresse, il donne du miel")
+	await _taper()
+	verifier(P.sac.get("miel", 0) == miel + 1, "une seule fois par jour")
+	P.temps += P.avant_le_matin() + 1.0
+	await _taper()
+	verifier(P.sac.get("miel", 0) == miel + 2, "le lendemain, encore du miel")
+
 	# Mille points : un cœur en plus.
 	var maxi: float = P.coeurs_max
 	P.ajouter_points(1000)

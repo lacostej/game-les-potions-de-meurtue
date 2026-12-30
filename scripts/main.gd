@@ -203,11 +203,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("agir"):
 		agir()
 		return
-	# B dans le monde : taper le monstre le plus proche (les menus prennent B avant).
+	# B dans le monde : taper le monstre le plus proche, ou une caresse à l'ours
+	# (les menus prennent B avant).
 	if event.is_action_pressed("retour") and not _dans_maison and joueur:
 		var m = monstre_a_portee()
 		if m:
 			taper(m)
+		elif ours_a_portee():
+			caresser_ours()
 		return
 	# Touche Tab : changer de personnage (pour tester avec Elena).
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
@@ -824,6 +827,51 @@ func monstre_a_portee():
 				d_min = d
 				meilleur = o
 	return meilleur
+
+
+## L'ours (le gentil, pas un monstre) est-il tout près ?
+func ours_a_portee() -> bool:
+	var o = tri.get_node_or_null("ours")
+	return o != null and o.global_position.distance_to(joueur.global_position) < PORTEE_COUP + 60.0
+
+
+## Une caresse à l'ours (B, choix d'Elena) : il est content (des cœurs au-dessus de lui)
+## et donne du miel, une fois par jour. On ne fait jamais de mal aux animaux.
+func caresser_ours() -> String:
+	var o = tri.get_node_or_null("ours")
+	if o == null:
+		return ""
+	_coeurs_contents(o)
+	var message := ""
+	if Partie.temps >= Partie.miel_ours_prochain:
+		Partie.miel_ours_prochain = Partie.temps + Partie.avant_le_matin()
+		Partie.ajouter_ingredient("miel")
+		if ingredients_monde:
+			ingredients_monde.montrer_au_dessus("miel")
+		message = "L'ours est content : il te donne du miel !"
+	else:
+		message = "L'ours est content, mais il n'a plus de miel. Reviens demain !"
+	if potions:
+		potions.dire(message)
+	return message
+
+
+## Trois petits cœurs (dessin d'Elena) qui montent au-dessus de quelqu'un.
+func _coeurs_contents(qui: Node2D) -> void:
+	var haut: float = (qui.get_node("Sprite") as Sprite2D).texture.get_height()
+	for k in 3:
+		var c := Sprite2D.new()
+		c.texture = load("res://assets/interface/coeur_plein.png")
+		c.scale = Vector2.ONE * (44.0 / c.texture.get_height())
+		c.position = Vector2((k - 1) * 50.0, -haut - 10.0)
+		c.z_index = 60
+		c.z_as_relative = false
+		qui.add_child(c)
+		var tw := c.create_tween()
+		tw.tween_interval(k * 0.15)
+		tw.tween_property(c, "position:y", c.position.y - 90.0, 0.9)
+		tw.parallel().tween_property(c, "modulate:a", 0.0, 0.9)
+		tw.tween_callback(c.queue_free)
 
 
 ## Un coup (B) : un cœur de moins pour le monstre, deux avec tapou (« coups 2 fois plus forts »).

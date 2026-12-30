@@ -346,6 +346,19 @@ func monstre_ko() -> void:
 		meilleur.battre()
 
 
+## Près de l'ours, pour essayer la caresse (B).
+func aller_voir_ours() -> void:
+	var scene := get_tree().current_scene
+	if scene and "tri" in scene and scene.tri and scene.tri.get_node_or_null("ours"):
+		scene.aller_a(scene.tri.get_node("ours").global_position + Vector2(-220, 0))
+
+
+## L'ours a de nouveau du miel tout de suite.
+func miel_ours() -> void:
+	Partie.miel_ours_prochain = 0.0
+	Partie.change.emit()
+
+
 ## Les monstres battus reviennent tout de suite.
 func monstres_reviennent() -> void:
 	Partie.monstres_absents.clear()
@@ -398,7 +411,8 @@ func _creer_menu() -> void:
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
 		["Personnages", [["Arrêter / faire bouger", basculer_personnages], ["Aller voir Goutu", aller_voir_goutu],
-			["Battre le monstre le plus proche", monstre_ko], ["Les monstres reviennent", monstres_reviennent]]],
+			["Battre le monstre le plus proche", monstre_ko], ["Les monstres reviennent", monstres_reviennent],
+			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],
 		["Potions", [["3 de chaque potion", donner_potions], ["Plus d'effets", finir_effets], ["Crédits", montrer_credits]]],
 		["Commandes", [["Joystick et boutons X Y A B", basculer_tactile], ["Pause", mettre_pause], ["Plein écran", plein_ecran]]],
