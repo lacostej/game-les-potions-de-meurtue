@@ -621,7 +621,8 @@
   },
   {
    "id": "goutte_rosee",
-   "zone": "pre",
+   "zone": "lac",
+   "bord": true,
    "nombre": 5,
    "quand": "matin",
    "repousse": 90
@@ -674,6 +675,12 @@
    "id": "trefle",
    "zone": "montagne",
    "nombre": 5,
+   "repousse": 90
+  },
+  {
+   "id": "lait_pourri",
+   "zone": "montagne",
+   "nombre": 4,
    "repousse": 90
   },
   {

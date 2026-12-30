@@ -121,6 +121,11 @@ func _tester() -> void:
 	var miel: int = P.sac.get("miel", 0)
 	await _taper()
 	verifier(P.sac.get("miel", 0) == miel + 1, "B près de l'ours : une caresse, il donne du miel")
+	verifier(ours.get_node("Sprite").texture.resource_path.ends_with("ours_content.png"), "l'ours est content (dessin d'Elena)")
+	P.vitesse_temps = 0.2   # même si le temps du jeu va lentement…
+	await _attendre(3.0)
+	P.vitesse_temps = 1.0
+	verifier(ours.get_node("Sprite").texture.resource_path.ends_with("ours.png"), "… il revient à son dessin normal")
 	await _taper()
 	verifier(P.sac.get("miel", 0) == miel + 2, "une deuxième fois")
 	await _taper()

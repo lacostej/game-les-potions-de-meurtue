@@ -72,6 +72,12 @@ func _tester() -> void:
 	await process_frame
 	verifier(c["noeud"].visible and not _piece("goutte_rosee")["noeud"].visible, "la nuit : le champignon lumineux brille ; plus de rosée")
 
+	# Lait pourri : dans la montagne ; rosée : au bord du lac (choix d'Elena).
+	var lait := _piece("lait_pourri")
+	verifier(lait.size() > 0 and main._dans_zone("montagne", lait["noeud"].global_position), "le lait pourri est dans la montagne")
+	var rosee := _piece("goutte_rosee")
+	verifier(not main._dans_zone("lac", rosee["noeud"].global_position) and rosee["noeud"].global_position.distance_to(main.zones["lac"]["boite"].get_center()) < 2000.0,
+		"la rosée est au bord du lac")
 	# Bave d'escargot : au bord du lac.
 	var b := _piece("bave_escargot")
 	verifier(not main._dans_zone("lac", b["noeud"].global_position), "la bave d'escargot est au bord du lac, pas dedans")

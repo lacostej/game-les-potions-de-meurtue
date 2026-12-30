@@ -257,11 +257,11 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 | Endroit | Ingrédients | Comment |
 |---|---|---|
 | **Jardin du joueur** | carotte, fraise | On les **plante** et on attend qu'elles poussent (la potion poussou les fait pousser tout de suite) |
-| **Maison du joueur** | lait pourri | Du lait laissé trop longtemps dans le **frigo** pourrit |
-| **Pré aux fleurs** | fleur bleue, goutte de rosée | La rosée se trouve **le matin**, sur les fleurs |
+| **Montagne** (choix d'Elena) | lait pourri | Trouvé par terre |
+| **Pré aux fleurs** | fleur bleue | |
 | **Forêt** | noisette, racine tordue, ortie piquante, champignon noir | Le champignon noir pousse plutôt du côté sombre, vers la maison de Meurtue |
 | **Forêt, la nuit** | champignon lumineux | Il ne brille et ne se voit que **la nuit** |
-| **Lac et rivière** | bave d'escargot | Les escargots vivent au bord de l'eau ; on ramasse la bave qu'ils laissent |
+| **Lac et rivière** | bave d'escargot ; goutte de rosée (choix d'Elena) | Les escargots vivent au bord de l'eau ; on ramasse la bave qu'ils laissent. La rosée se trouve **le matin**, au bord du lac |
 | **Plage** | caillou brillant | Trouvé par terre, dans le sable |
 | **Montagne** | trèfle à 4 feuilles, corne de chèvre | Trouvés par terre |
 | **Désert** | piment, moustache de léopard | Trouvés par terre |
@@ -371,7 +371,7 @@ Une page de crédits, depuis la pause :
 3. **L'histoire et le déroulement** : l'**animation du début** (Meurtue vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtue).
 4. **La carte** : premier essai fait (6 × 8 écrans, zones, chemin, rivière, maisons, gentils, monstres, animaux ; voir § 9) — **à tester avec Elena**. Reste : les ingrédients à ramasser, les bords entre les zones, la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes : clavier, manette, et sur tablette ou téléphone un **joystick visible** à l'écran et les boutons **X, Y, A, B** (décidé). Les boutons : **A** agir (ramasser, parler, entrer, s'asseoir), **B** retour (fermer, se relever) et **taper les monstres** (décidé par Elena), **X** boire, **Y** lancer (décidé). On **ramasse avec A** (décidé). Au clavier : Espace ou E, Échap, X, C ; pause P ou Échap ; plein écran F11 (fait).
-6. **Les potions, le sac et le livre** : l'écran de la table, ramasser et ranger dans le coffre sont faits (voir § 4 et § 5) ; l'utilisation des potions aussi (§ 6) ; reste : le lait pourri du frigo (quand l'étage sera jouable), les plumes (contre des baies). Le miel de l'ours (une caresse) et les ingrédients des monstres sont faits.
+6. **Les potions, le sac et le livre** : l'écran de la table, ramasser et ranger dans le coffre sont faits (voir § 4 et § 5) ; l'utilisation des potions aussi (§ 6) ; reste : les plumes (contre des baies). Le lait pourri se trouve dans la montagne. Le miel de l'ours (une caresse) et les ingrédients des monstres sont faits.
 7. **Les combats et les monstres** : comment on tape, points et cœurs. Les monstres, Meurtue et les animaux **bougent** déjà (fait : promenade, poursuite ; l'oiseau vole le jour, le hibou la nuit, l'escargot avance tout doucement).
 8. **Le jour, la nuit et Meurtue** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtue casse, monstres de la nuit, réparation.
 9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.

@@ -959,11 +959,22 @@ func _ours_content(o: Node2D) -> void:
 	var chemin := "personnages/gentils/ours_content.png"
 	s.texture = load("res://assets/" + chemin)
 	s.offset = -Vector2(manifest[chemin]["pieds"][0], manifest[chemin]["pieds"][1])
-	o.set_meta("content_jusqua", Partie.temps + 2.5)
-	get_tree().create_timer(2.6, false).timeout.connect(func() -> void:
-		if is_instance_valid(o) and Partie.temps >= float(o.get_meta("content_jusqua")):
-			s.texture = o.get_meta("texture_normale")
-			s.offset = o.get_meta("offset_normal"))
+	# Après 2,5 s (de vraies secondes), il revient à son dessin normal. Chaque caresse
+	# a son numéro : seule la dernière le remet comme avant.
+	var n: int = o.get_meta("caresse", 0) + 1
+	o.set_meta("caresse", n)
+	var tw := o.create_tween()
+	tw.tween_interval(2.5)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(o) and o.get_meta("caresse", 0) == n:
+			ours_normal(o))
+
+
+func ours_normal(o: Node2D) -> void:
+	if o.has_meta("texture_normale"):
+		var s := o.get_node("Sprite") as Sprite2D
+		s.texture = o.get_meta("texture_normale")
+		s.offset = o.get_meta("offset_normal")
 
 
 ## Trois petits cœurs (dessin d'Elena) qui montent au-dessus de quelqu'un.
