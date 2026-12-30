@@ -32,6 +32,12 @@ func _tester() -> void:
 	await process_frame
 	for a in ["agir", "retour", "boire", "lancer", "pause", "plein_ecran"]:
 		verifier(InputMap.has_action(a), "l'action « %s » existe" % a)
+	# Les touches qui portent le nom des boutons : Y lance, B tape, X boit, A… c'est Espace ou E.
+	for t in [[KEY_Y, "lancer"], [KEY_C, "lancer"], [KEY_B, "retour"], [KEY_X, "boire"]]:
+		var ev := InputEventKey.new()
+		ev.physical_keycode = t[0]
+		ev.pressed = true
+		verifier(InputMap.event_is_action(ev, t[1]), "la touche %s fait « %s »" % [OS.get_keycode_string(t[0]), t[1]])
 	# Pause avec P, reprise avec P.
 	_touche(KEY_P); _touche(KEY_P, false)
 	await process_frame

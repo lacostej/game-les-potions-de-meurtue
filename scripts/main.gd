@@ -173,7 +173,7 @@ func _creer_commandes() -> void:
 		"agir": [[KEY_SPACE, KEY_E], JOY_BUTTON_A],
 		"retour": [[KEY_ESCAPE, KEY_B], JOY_BUTTON_B],
 		"boire": [[KEY_X], JOY_BUTTON_X],
-		"lancer": [[KEY_C], JOY_BUTTON_Y],
+		"lancer": [[KEY_C, KEY_Y], JOY_BUTTON_Y],   # Y comme le bouton Y (Elena le cherchait)
 		"pause": [[KEY_P, KEY_ESCAPE], JOY_BUTTON_START],
 		"plein_ecran": [[KEY_F11], -1],
 		"potion_precedente": [[], JOY_BUTTON_LEFT_SHOULDER],
@@ -635,7 +635,7 @@ func _creer_fondu() -> void:
 	fondu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	calque.add_child(fondu)
 	aide = Label.new()
-	aide.text = "Flèches ou ZQSD pour bouger  •  Tab : changer de personnage"
+	aide.text = "Flèches ou ZQSD pour bouger  •  E : ramasser (A)  •  B : taper (B)  •  X : boire (X)  •  Y : lancer (Y)  •  Tab : changer de personnage"
 	if Godmode.actif:
 		aide.text += "  •  F1 : mode test"
 	aide.position = Vector2(24, 20)
