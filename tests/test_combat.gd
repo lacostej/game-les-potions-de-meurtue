@@ -118,10 +118,12 @@ func _tester() -> void:
 	await _taper()
 	verifier(P.sac.get("miel", 0) == miel + 1, "B près de l'ours : une caresse, il donne du miel")
 	await _taper()
-	verifier(P.sac.get("miel", 0) == miel + 1, "une seule fois par jour")
+	verifier(P.sac.get("miel", 0) == miel + 2, "une deuxième fois")
+	await _taper()
+	verifier(P.sac.get("miel", 0) == miel + 2, "pas plus de deux fois par jour")
 	P.temps += P.avant_le_matin() + 1.0
 	await _taper()
-	verifier(P.sac.get("miel", 0) == miel + 2, "le lendemain, encore du miel")
+	verifier(P.sac.get("miel", 0) == miel + 3, "le lendemain, encore du miel")
 
 	# Mille points : un cœur en plus.
 	var maxi: float = P.coeurs_max

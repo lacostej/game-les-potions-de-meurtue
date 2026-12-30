@@ -355,7 +355,7 @@ func aller_voir_ours() -> void:
 
 ## L'ours a de nouveau du miel tout de suite.
 func miel_ours() -> void:
-	Partie.miel_ours_prochain = 0.0
+	Partie.miel_ours_donnes = 0
 	Partie.change.emit()
 
 

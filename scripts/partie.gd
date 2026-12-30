@@ -33,7 +33,9 @@ var effets: Dictionary = {}       ## potion en cours d'effet -> temps de fin
 var pouvoirs: Array[String] = []  ## les effets « pour toujours » (costo, bavardo)
 var obstacles_casses: Array[String] = []   ## murs et rochers cassés par kasso
 var monstres_absents: Dictionary = {}       ## monstre battu -> temps où il revient (la nuit suivante)
-var miel_ours_prochain := 0.0     ## temps où l'ours aura de nouveau du miel (le matin suivant)
+const MIEL_PAR_JOUR := 2          ## l'ours donne du miel deux fois par jour (choix d'Elena)
+var miel_ours_donnes := 0         ## combien de fois aujourd'hui
+var miel_ours_jusqua := 0.0       ## temps du prochain matin : alors, on recompte
 var personnage := "feuille"       ## la feuille ou la pastèque
 var position_joueur = null        ## Vector2 dehors (null = au départ), gardée par la sauvegarde
 var dans_maison := false
@@ -85,7 +87,8 @@ func nouvelle_partie() -> void:
 	pouvoirs.clear()
 	obstacles_casses.clear()
 	monstres_absents.clear()
-	miel_ours_prochain = 0.0
+	miel_ours_donnes = 0
+	miel_ours_jusqua = 0.0
 	personnage = "feuille"
 	position_joueur = null
 	dans_maison = false
@@ -103,7 +106,7 @@ func vers_dictionnaire() -> Dictionary:
 		"coeurs": coeurs, "coeurs_max": coeurs_max, "points": points,
 		"heure": heure, "temps": temps, "ramasses": ramasses, "potion_choisie": potion_choisie,
 		"effets": effets, "pouvoirs": pouvoirs, "obstacles_casses": obstacles_casses,
-		"monstres_absents": monstres_absents, "miel_ours_prochain": miel_ours_prochain,
+		"monstres_absents": monstres_absents, "miel_ours_donnes": miel_ours_donnes, "miel_ours_jusqua": miel_ours_jusqua,
 		"personnage": personnage, "dans_maison": dans_maison,
 		"position_joueur": null if position_joueur == null else [position_joueur.x, position_joueur.y],
 	}
@@ -131,7 +134,8 @@ func depuis_dictionnaire(d: Dictionary) -> void:
 	pouvoirs.assign(d.get("pouvoirs", []))
 	obstacles_casses.assign(d.get("obstacles_casses", []))
 	monstres_absents = d.get("monstres_absents", {})
-	miel_ours_prochain = float(d.get("miel_ours_prochain", 0.0))
+	miel_ours_donnes = int(d.get("miel_ours_donnes", 0))
+	miel_ours_jusqua = float(d.get("miel_ours_jusqua", 0.0))
 	personnage = String(d.get("personnage", "feuille"))
 	dans_maison = bool(d.get("dans_maison", false))
 	var p = d.get("position_joueur")
@@ -185,6 +189,17 @@ func avant_la_nuit() -> float:
 	if heure < DUREE_JOUR:
 		return DUREE_JOUR - heure
 	return DUREE_JOUR + DUREE_NUIT - heure + DUREE_JOUR
+
+
+## L'ours donne-t-il du miel maintenant ? (MIEL_PAR_JOUR fois par jour.) Si oui, on le compte.
+func prendre_miel_ours() -> bool:
+	if temps >= miel_ours_jusqua:
+		miel_ours_donnes = 0
+		miel_ours_jusqua = temps + avant_le_matin()
+	if miel_ours_donnes >= MIEL_PAR_JOUR:
+		return false
+	miel_ours_donnes += 1
+	return true
 
 
 ## Combien de secondes avant le prochain matin.

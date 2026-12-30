@@ -836,15 +836,14 @@ func ours_a_portee() -> bool:
 
 
 ## Une caresse à l'ours (B, choix d'Elena) : il est content (des cœurs au-dessus de lui)
-## et donne du miel, une fois par jour. On ne fait jamais de mal aux animaux.
+## et donne du miel, deux fois par jour (Partie.MIEL_PAR_JOUR). On ne fait jamais de mal aux animaux.
 func caresser_ours() -> String:
 	var o = tri.get_node_or_null("ours")
 	if o == null:
 		return ""
 	_coeurs_contents(o)
 	var message := ""
-	if Partie.temps >= Partie.miel_ours_prochain:
-		Partie.miel_ours_prochain = Partie.temps + Partie.avant_le_matin()
+	if Partie.prendre_miel_ours():
 		Partie.ajouter_ingredient("miel")
 		if ingredients_monde:
 			ingredients_monde.montrer_au_dessus("miel")
