@@ -39,6 +39,7 @@ var _etait_nuit := false          ## pour voir quand la nuit (ou le jour) commen
 var arbres_abimes: Dictionary = {}      ## arbre ou buisson abîmé (main.cle_objet) -> "gris", "sucre" ou "barbe"
 var animaux_endormis: Array[String] = [] ## animaux endormis par Scorpio (QuiBouge.cle)
 var jardin_casse := false               ## Meurtue a cassé le jardin (florie le répare)
+var ours_dort_jusqua := -1              ## l'ours dort (Mailliau) jusqu'à ce matin-là (jours) ; savora le réveille
 var rochers_caibu: Array = []           ## rochers posés par Caibu : [x, y]
 const MIEL_PAR_JOUR := 2          ## l'ours donne du miel deux fois par jour (choix d'Elena)
 var miel_ours_donnes := 0         ## combien de fois aujourd'hui
@@ -115,6 +116,7 @@ func nouvelle_partie() -> void:
 	arbres_abimes.clear()
 	animaux_endormis.clear()
 	jardin_casse = false
+	ours_dort_jusqua = -1
 	rochers_caibu.clear()
 	personnage = "feuille"
 	position_joueur = null
@@ -136,7 +138,7 @@ func vers_dictionnaire() -> Dictionary:
 		"monstres_absents": monstres_absents, "miel_ours_donnes": miel_ours_donnes, "miel_ours_jour": miel_ours_jour,
 		"nuits": nuits, "jours": jours,
 		"arbres_abimes": arbres_abimes, "animaux_endormis": animaux_endormis,
-		"jardin_casse": jardin_casse, "rochers_caibu": rochers_caibu,
+		"jardin_casse": jardin_casse, "rochers_caibu": rochers_caibu, "ours_dort_jusqua": ours_dort_jusqua,
 		"personnage": personnage, "dans_maison": dans_maison,
 		"position_joueur": null if position_joueur == null else [position_joueur.x, position_joueur.y],
 	}
@@ -181,6 +183,7 @@ func depuis_dictionnaire(d: Dictionary) -> void:
 		arbres_abimes = ab
 	animaux_endormis.assign(d.get("animaux_endormis", []))
 	jardin_casse = bool(d.get("jardin_casse", false))
+	ours_dort_jusqua = int(d.get("ours_dort_jusqua", -1))
 	rochers_caibu = d.get("rochers_caibu", [])
 	_etait_nuit = est_la_nuit()
 	personnage = String(d.get("personnage", "feuille"))
@@ -247,6 +250,10 @@ func prendre_miel_ours() -> bool:
 		return false
 	miel_ours_donnes += 1
 	return true
+
+
+func ours_dort() -> bool:
+	return jours < ours_dort_jusqua
 
 
 ## Combien de secondes avant le prochain matin.

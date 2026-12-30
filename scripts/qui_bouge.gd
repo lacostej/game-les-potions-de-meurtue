@@ -39,8 +39,10 @@ const PAGE_DE := {"caspied": "sylvo"}
 ## Les bêtises des monstres (document du jeu § 2, décidé par Elena) :
 ##  Mailliau change les arbres en sucre d'orge et les buissons en barbe à papa (sylvo, florie) ;
 ##  Scorpio endort les animaux (savora les réveille) ; Caibu pose des rochers devant le joueur (kasso).
-const BETISES := {"mailliau": {"arbre": "sucre", "arbuste": "barbe"}, "scorpio": {"animal": "dort"}}
+##  Scorpio endort aussi l'ours (choix d'Elena).
+const BETISES := {"mailliau": {"arbre": "sucre", "arbuste": "barbe"}, "scorpio": {"animal": "dort", "ours": "dort"}}
 const RAYON_BETISES := 2600.0   ## ils vont faire des bêtises jusque-là autour de chez eux
+const RAYON_BETISES_DE := {"scorpio": 6500.0}   ## Scorpio va jusque chez l'ours
 const ENTRE_DEUX_ROCHERS := 9.0
 var _prochain_rocher := 0.0
 var endormi := false            ## un animal endormi par Scorpio
@@ -299,6 +301,8 @@ func _faire_des_betises() -> void:
 			main.abimer(o, b["arbuste"])
 		elif b.has("animal") and o != self and "genre" in o and o.genre in ["oiseau", "hibou", "escargot"]:
 			o.endormir()
+		elif b.has("ours") and o.name == "ours" and not Partie.ours_dort():
+			main.endormir_ours()
 
 
 ## Où aller faire une bêtise (arbre, buisson ou animal pas encore abîmé), ou INF.
@@ -306,7 +310,7 @@ func _betise_a_faire() -> Vector2:
 	var b: Dictionary = BETISES.get(nom, {"arbre": "gris"} if genre == "meurtue" else {})
 	if b.is_empty():
 		return Vector2.INF
-	var rayon: float = RAYON_BETISES if genre == "monstre" else GENRES[genre]["rayon"]
+	var rayon: float = RAYON_BETISES_DE.get(nom, RAYON_BETISES) if genre == "monstre" else GENRES[genre]["rayon"]
 	var choix: Array = []
 	for o in main.tri.get_children():
 		var p: Vector2 = o.global_position
@@ -318,6 +322,8 @@ func _betise_a_faire() -> Vector2:
 		elif b.has("arbuste") and main.est_un_arbuste(o) and not main.est_abime(o):
 			ok = true
 		elif b.has("animal") and "genre" in o and o.genre in ["oiseau", "hibou", "escargot"] and not o.endormi:
+			ok = true
+		elif b.has("ours") and o.name == "ours" and not Partie.ours_dort():
 			ok = true
 		if ok:
 			choix.append(p)

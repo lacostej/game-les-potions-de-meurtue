@@ -74,7 +74,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 #### Les bêtises des monstres et comment on les répare (décidé)
 
-**Déjà dans le jeu** (rappelées par Elena) : Mailliau (sucre d'orge, barbe à papa), Scorpio (il endort l'oiseau, le hibou et l'escargot ; « Zzz »), Caibu (il pose des rochers devant nous quand il nous poursuit), et Meurtue qui **casse le jardin si on reste dans la maison la nuit** (les carottes et les fraises disparaissent ; florie le répare, gardou le protège). Pour l'instant, le sucre d'orge et la barbe à papa sont les dessins d'Elena recoloriés en rouge et rose : Elena peut dessiner un arbre en sucre d'orge et un buisson en barbe à papa. Pas encore : Goutu qui bloque la rivière, Caibu qui casse les arbres, Mailliau qui endort l'ours, Caspied qui brûle les arbres.
+**Déjà dans le jeu** (rappelées par Elena) : Mailliau (sucre d'orge, barbe à papa), Scorpio (il endort l'oiseau, le hibou, l'escargot et l'ours ; « Zzz »), Caibu (il pose des rochers devant nous quand il nous poursuit), et Meurtue qui **casse le jardin si on reste dans la maison la nuit** (les carottes et les fraises disparaissent ; florie le répare, gardou le protège). Pour l'instant, le sucre d'orge et la barbe à papa sont les dessins d'Elena recoloriés en rouge et rose : Elena peut dessiner un arbre en sucre d'orge et un buisson en barbe à papa. Pas encore : Goutu qui bloque la rivière, Caibu qui casse les arbres, Caspied qui brûle les arbres.
 
 | Monstre | Ses bêtises | Comment on répare |
 |---|---|---|
@@ -83,10 +83,9 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | **Caibu** (montagne) | Il **bloque les chemins**. | **kasso** (casse ce qui bloque le chemin) |
 | | Il fait un **tremblement de terre** qui **casse les arbres**. | **sylvo** |
 | **Scorpio** (désert) | Il **coupe les arbustes** : les fruits ne poussent plus sur cet arbuste pendant un moment. | **florie** |
-| | Son **venin endort les animaux**. | **savora** |
+| | Son **venin endort les animaux**, et **l'ours** aussi (choix d'Elena) : l'ours ne donne plus de miel. | **savora**, ou attendre le matin pour l'ours |
 | **Mailliau** (magie) | Il transforme les **arbres en sucre d'orge**… | **sylvo** |
 | | … et les **arbustes en barbe à papa**. | **florie** |
-| | Il **fait dormir l'ours** : il faut attendre qu'il se réveille. | Attendre, ou **savora** pour le réveiller |
 | **Caspied** (forêt) | Il **brûle les arbres et les arbustes**, qui deviennent **noirs**. | **sylvo** pour les arbres, **florie** pour les arbustes |
 
 ## 3. Les maisons
@@ -232,7 +231,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | malinou | plume de hibou, noisette, feuille argentée, trèfle à 4 feuilles | boire ⏳ 1 min | Les ingrédients et objets cachés brillent |
 | pista | œil d'araignée, mousse de lune, poil de monstre, champignon lumineux | boire ⏳ jusqu'au matin | On voit les traces de pas de Meurtue, qui mènent vers sa cachette |
 | bavardo | moustache de léopard, miel, plume d'oiseau, fleur bleue | boire ⭐ | On comprend les animaux pour toujours ; ils donnent des indices |
-| savora | plume de hibou, mousse de lune, caillou brillant, miel | lancer ⚡ *(proposition)* | **Réveille les animaux qui dorment** (endormis par le venin de Scorpio) et **l'ours** (endormi par Mailliau) |
+| savora | plume de hibou, mousse de lune, caillou brillant, miel | lancer ⚡ *(proposition)* | **Réveille les animaux qui dorment** et **l'ours** (endormis par le venin de Scorpio) |
 
 ### Les ingrédients
 **Liste actuelle (24)** : œil d'araignée, corne de chèvre, poil de monstre, goutte de lait pourri, fleur bleue, miel, trèfle à 4 feuilles, fraise, champignon noir, ortie piquante, piment, dent de monstre, bave d'escargot, racine tordue, mousse de lune, caillou brillant, plume de hibou, carotte, noisette, goutte de rosée, feuille argentée, moustache de léopard, champignon lumineux, plume d'oiseau.

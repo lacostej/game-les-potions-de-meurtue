@@ -80,6 +80,30 @@ func _tester() -> void:
 	verifier(not escargot.endormi and not escargot._zzz.visible, "savora réveille l'escargot (« %s »)" % msg)
 	QB.figes = false
 
+	# Scorpio endort l'ours : pas de miel ; savora le réveille ; sinon, le lendemain matin.
+	var ours = main.tri.get_node("ours")
+	var scorpio0 = main.tri.get_node("scorpio_debout")
+	scorpio0.global_position = ours.global_position + Vector2(50, 0)
+	await _attendre(0.15)
+	verifier(P.ours_dort(), "Scorpio endort l'ours")
+	scorpio0.global_position = scorpio0.maison
+	main.aller_a(ours.global_position + Vector2(-220, 0))
+	var miel: int = P.sac.get("miel", 0)
+	msg = main.caresser_ours()
+	verifier(P.sac.get("miel", 0) == miel and "dort" in msg, "il dort : pas de miel (« %s »)" % msg)
+	await _attendre(0.1)
+	verifier(main._zzz_ours.visible, "des Zzz au-dessus de l'ours")
+	QB.figes = true
+	msg = main.potions._effet_lance("savora", ours.global_position)
+	verifier(not P.ours_dort(), "savora réveille l'ours (« %s »)" % msg)
+	main.endormir_ours()
+	P.heure = P.DUREE_JOUR + 10.0
+	await _attendre(0.05)
+	P.heure = 10.0
+	await _attendre(0.05)
+	verifier(not P.ours_dort(), "le lendemain matin, l'ours se réveille tout seul")
+	QB.figes = false
+
 	# Meurtue casse le jardin si on reste dans la maison la nuit ; florie le répare.
 	P.heure = P.DUREE_JOUR + 100.0
 	main._mettre_dans_maison()

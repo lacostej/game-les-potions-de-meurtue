@@ -88,6 +88,7 @@ func _process(delta: float) -> void:
 	_sauvegarde_auto(delta)
 	if tri:
 		_surveiller_le_jardin(delta)
+		_montrer_ours_endormi()
 	if tri and Partie.est_la_nuit() != _nuit_avec_monstres:
 		_monstres_de_la_nuit(Partie.est_la_nuit())
 	# Après un coup : le joueur clignote tant qu'il est protégé.
@@ -1054,6 +1055,11 @@ func caresser_ours() -> String:
 	var o = tri.get_node_or_null("ours")
 	if o == null:
 		return ""
+	if Partie.ours_dort():
+		var t := "L'ours dort (c'est Scorpio !). Attends demain matin, ou réveille-le avec savora."
+		if potions:
+			potions.dire(t)
+		return t
 	_ours_content(o)
 	var message := ""
 	if Partie.prendre_miel_ours():
@@ -1066,6 +1072,39 @@ func caresser_ours() -> String:
 	if potions:
 		potions.dire(message)
 	return message
+
+
+## Scorpio endort l'ours (choix d'Elena) : il dort jusqu'au matin suivant, ou savora.
+var _zzz_ours: Node2D
+func endormir_ours() -> void:
+	Partie.ours_dort_jusqua = Partie.jours + 1
+	Partie.change.emit()
+
+
+func reveiller_ours() -> void:
+	Partie.ours_dort_jusqua = -1
+	Partie.change.emit()
+
+
+## Les « Zzz » (lettres d'Elena) au-dessus de l'ours quand il dort.
+func _montrer_ours_endormi() -> void:
+	var o = tri.get_node_or_null("ours")
+	if o == null:
+		return
+	if _zzz_ours == null:
+		_zzz_ours = Node2D.new()
+		_zzz_ours.z_index = 50
+		_zzz_ours.z_as_relative = false
+		var t = TexteElena.new()
+		t.couleurs = PackedStringArray(["bleu"])
+		t.taille = 44.0
+		t.contour = 4.0
+		t.texte = "Zzz"
+		t.position = Vector2(-t.size.x / 2.0, -t.size.y)
+		_zzz_ours.add_child(t)
+		o.add_child(_zzz_ours)
+	_zzz_ours.visible = Partie.ours_dort()
+	_zzz_ours.position.y = -(o.get_node("Sprite") as Sprite2D).texture.get_height() - 20.0 - sin(Partie.temps * 2.0) * 8.0
 
 
 ## L'ours content : le dessin d'Elena (avec ses cœurs et son pot de miel), un moment.

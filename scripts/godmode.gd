@@ -388,6 +388,12 @@ func betise_scorpio() -> void:
 				o.endormir()
 
 
+func betise_ours() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("endormir_ours"):
+		scene.endormir_ours()
+
+
 func betise_jardin() -> void:
 	var scene := get_tree().current_scene
 	if scene and scene.has_method("casser_jardin"):
@@ -414,6 +420,7 @@ func tout_reparer() -> void:
 		elif o.has_meta("caibu"):
 			scene.casser_rocher_caibu(o)
 	Partie.jardin_casse = false
+	Partie.ours_dort_jusqua = -1
 	scene._creer_jardin_casse()
 	Partie.change.emit()
 
@@ -479,7 +486,7 @@ func _creer_menu() -> void:
 			["Battre le monstre le plus proche", monstre_ko], ["Les monstres reviennent", monstres_reviennent],
 			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours],
 			["Meurtue abîme les arbres ici", abimer_arbres_ici], ["Réparer tous les arbres", reparer_tous_les_arbres]]],
-		["Bêtises", [["Mailliau : sucre d'orge et barbe à papa ici", betise_mailliau], ["Scorpio endort les animaux", betise_scorpio],
+		["Bêtises", [["Mailliau : sucre d'orge et barbe à papa ici", betise_mailliau], ["Scorpio endort les animaux", betise_scorpio], ["Scorpio endort l'ours", betise_ours],
 			["Meurtue casse le jardin", betise_jardin], ["Caibu : un rocher devant moi", betise_caibu], ["Tout réparer", tout_reparer]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],
 		["Potions", [["3 de chaque potion", donner_potions], ["Plus d'effets", finir_effets], ["Crédits", montrer_credits]]],

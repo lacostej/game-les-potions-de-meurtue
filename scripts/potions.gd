@@ -214,7 +214,11 @@ func _effet_lance(nom: String, ou: Vector2) -> String:
 				if "endormi" in o and o.endormi and o.global_position.distance_to(ou) < RAYON_EFFET:
 					o.reveiller()
 					n += 1
-			return "Les animaux se réveillent !" if n > 0 else "Savora réveille les animaux endormis : vise-les !"
+			var ours = main.tri.get_node_or_null("ours")
+			if ours and Partie.ours_dort() and ours.global_position.distance_to(ou) < RAYON_EFFET:
+				main.reveiller_ours()
+				n += 1
+			return "Ils se réveillent !" if n > 0 else "Savora réveille les animaux endormis : vise-les !"
 		"sylvo":
 			var n: int = main.reparer_arbres(ou, RAYON_EFFET)
 			return "Les arbres retrouvent leurs couleurs !" if n > 0 else "Sylvo répare les arbres abîmés : vise-les !"
