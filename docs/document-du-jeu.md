@@ -56,6 +56,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - On ne sait pas où il est et on ne le voit pas au début.
 - **Il ne sort que la nuit** (fait) : il se promène loin autour de sa maison ; le jour, il est rentré chez lui.
 - **Quand Meurtue touche un arbre, l'arbre devient gris** (décidé par Elena, fait). La potion **sylvo** lui rend ses couleurs.
+- **Quand Meurtue nous voit**, la nuit, il nous **poursuit** (décidé par Elena, fait). **S'il nous touche, il nous tue** : on n'a plus de cœurs et on se réveille à la maison. **De loin, il nous lance des potions** (son flacon jaune) : chacune qui tombe sur nous fait perdre **un cœur** ; on peut les éviter en bougeant.
 - Il vient **la nuit** : il casse le jardin, la forêt, et laisse des **petits monstres** qui font aussi des bêtises.
 - Il **ne casse pas la maison si on y est**, seulement si on n'y est pas.
 - Sa **maison** : ronde et jaune avec des cornes rouges (dessinée sur la carte).

@@ -941,13 +941,20 @@ func taper(m) -> void:
 ## Un monstre touche le joueur : un demi-cœur de moins (document du jeu § 7),
 ## puis PROTECTION secondes sans en perdre d'autre. Plus de cœurs : on se réveille à la maison.
 func touche_par_un_monstre(_monstre) -> void:
+	blesser(0.5)
+
+
+## Le joueur perd des cœurs (pas pendant la protection, ni avec bouclo ou en mode invincible).
+## Plus de cœurs : on se réveille à la maison. Renvoie vrai s'il a perdu quelque chose.
+func blesser(combien: float) -> bool:
 	if Partie.temps < _protege_jusqua or _en_transition or _dans_maison:
-		return
+		return false
 	_protege_jusqua = Partie.temps + PROTECTION
 	var avant := Partie.coeurs
-	Partie.perdre_coeur(0.5)
+	Partie.perdre_coeur(combien)
 	if Partie.coeurs < avant and Partie.coeurs <= 0.0:
 		_se_reveiller_a_la_maison()
+	return Partie.coeurs < avant
 
 
 ## Plus de cœurs (document du jeu § 7) : on se réveille chez soi, sans rien perdre.

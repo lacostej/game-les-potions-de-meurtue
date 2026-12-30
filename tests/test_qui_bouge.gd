@@ -111,6 +111,29 @@ func _tester() -> void:
 	var cible: Vector2 = meurtue._arbre_a_abimer(2600.0)
 	verifier(cible != Vector2.INF, "Meurtue cherche des arbres à abîmer")
 
+	# Meurtue voit le joueur : de loin, il lui lance une potion (un cœur).
+	main._protege_jusqua = 0.0
+	P.coeurs = 4.0
+	meurtue._prochain_lancer = 0.0
+	main.aller_a(meurtue.global_position + Vector2(450, 0))
+	QB.figes = true   # le joueur ne bouge pas, Meurtue non plus : la potion tombe sur lui
+	meurtue.lancer_potion(main.joueur.global_position)
+	await _attendre(1.3)
+	verifier(is_equal_approx(P.coeurs, 3.0), "la potion de Meurtue fait perdre un cœur (%s)" % P.coeurs)
+	QB.figes = false
+	# Il poursuit le joueur.
+	main._protege_jusqua = 0.0
+	main.aller_a(meurtue.global_position + Vector2(500, 0))
+	await _attendre(0.2)
+	verifier(meurtue.poursuit, "Meurtue poursuit le joueur qu'il voit")
+	# S'il le touche : plus de cœurs, on se réveille à la maison.
+	main._protege_jusqua = 0.0
+	main.aller_a(meurtue.global_position + Vector2(100, 0))
+	await _attendre(2.0)
+	verifier(main._dans_maison and is_equal_approx(P.coeurs, P.coeurs_max), "Meurtue nous touche : on se réveille à la maison")
+	main.aller_a(Vector2(10483, 4800))
+	main._protege_jusqua = 0.0
+
 	# Arrêter tout le monde (mode test).
 	root.get_node("Godmode").basculer_personnages()
 	var c0: Vector2 = caspied.global_position

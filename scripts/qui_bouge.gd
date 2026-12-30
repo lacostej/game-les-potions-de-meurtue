@@ -4,7 +4,9 @@ extends CharacterBody2D
 ##    poursuivent, puis rentrent quand il s'éloigne trop (comme les monstres de Zelda) ;
 ##    s'ils le touchent, il perd un demi-cœur (main.touche_par_un_monstre) ;
 ##  - Meurtue ne sort que la nuit, et se promène loin autour de sa maison ; il va vers les
-##    arbres, et ceux qu'il touche deviennent gris (main.abimer_arbre ; sylvo les répare) ;
+##    arbres, et ceux qu'il touche deviennent gris (main.abimer_arbre ; sylvo les répare).
+##    S'il voit le joueur, il le poursuit : s'il le touche, plus de cœurs (on se réveille à
+##    la maison) ; de loin, il lui lance des potions (un cœur ; on peut les éviter) ;
 ##  - l'oiseau vole de temps en temps (le jour), le hibou la nuit ; le reste du temps, posés ;
 ##  - l'escargot avance tout doucement.
 ## Créé par scripts/main.gd (_creer_objet) pour ces dessins ; les gentils ne bougent pas.
@@ -16,6 +18,11 @@ const SAUTILLE_HAUTEUR := 6.0
 const SAUTILLE_FREQUENCE := 7.0
 const RECUL := 1.2           ## après avoir touché le joueur, le monstre attend un peu
 const TOUCHE_ARBRE := 140.0  ## Meurtue abîme un arbre à moins de ça (de pieds à pieds)
+const MEURTUE_VOIT := 700.0  ## Meurtue voit le joueur de si près
+const MEURTUE_LANCE := [260.0, 700.0]   ## il lance une potion si le joueur est entre ces distances
+const ENTRE_DEUX_LANCERS := 3.0
+const POTION_TOUCHE := 110.0 ## la potion de Meurtue touche le joueur à moins de ça d'où elle tombe
+const POTION_COEURS := 1.0
 
 ## Le combat (choix d'Elena : les monstres ont des cœurs).
 ## Chaque coup (A) lui enlève un cœur, deux avec tapou. Sans cœurs, il est battu
@@ -31,7 +38,7 @@ static var figes := false    ## mode test et tests : tout le monde s'arrête
 ## genre -> réglages : vitesse de promenade, de poursuite, rayon autour de chez soi, attente (s)
 const GENRES := {
 	"monstre": {"vitesse": 110.0, "poursuite": 200.0, "rayon": 650.0, "attente": [1.0, 3.5]},
-	"meurtue": {"vitesse": 130.0, "poursuite": 0.0, "rayon": 2600.0, "attente": [2.0, 5.0]},
+	"meurtue": {"vitesse": 130.0, "poursuite": 230.0, "rayon": 2600.0, "attente": [2.0, 5.0]},
 	"oiseau": {"vitesse": 280.0, "poursuite": 0.0, "rayon": 1000.0, "attente": [4.0, 10.0]},
 	"hibou": {"vitesse": 240.0, "poursuite": 0.0, "rayon": 900.0, "attente": [4.0, 10.0]},
 	"escargot": {"vitesse": 14.0, "poursuite": 0.0, "rayon": 160.0, "attente": [3.0, 8.0]},
@@ -54,6 +61,7 @@ var nom := ""                ## « caspied », « goutu »… (le nom du dessin)
 var vie := VIE
 var _coeurs: HBoxContainer   ## ses cœurs, au-dessus de lui, quand on le tape
 var _coeurs_jusqua := 0.0
+var _prochain_lancer := 0.0
 
 
 ## Le genre d'après le dessin, ou "" s'il ne bouge pas.
@@ -145,6 +153,20 @@ func _avancer(delta: float) -> void:
 			_cible = j
 			vitesse = r["poursuite"]
 			_attente = 0.0
+	# Meurtue voit le joueur : il le poursuit, le tue s'il le touche, lui lance des potions.
+	if genre == "meurtue" and main.joueur and not main._dans_maison:
+		var j: Vector2 = main.joueur.global_position
+		var d := global_position.distance_to(j)
+		if touche(j):
+			main.blesser(Partie.coeurs)
+		elif d < MEURTUE_VOIT:
+			poursuit = true
+			_cible = j
+			vitesse = r["poursuite"]
+			_attente = 0.0
+			if d > MEURTUE_LANCE[0] and d < MEURTUE_LANCE[1] and Partie.temps >= _prochain_lancer:
+				_prochain_lancer = Partie.temps + ENTRE_DEUX_LANCERS
+				lancer_potion(j)
 	if _cible == Vector2.INF:
 		_attente -= delta * Partie.vitesse_temps
 		_poser("debout", Vector2.ZERO)
@@ -185,6 +207,30 @@ func _arrive(r: Dictionary) -> void:
 	_coince = 0.0
 	velocity = Vector2.ZERO
 	_attente = _rng.randf_range(r["attente"][0], r["attente"][1])
+
+
+## Meurtue lance une potion là où est le joueur (s'il bouge, il peut l'éviter).
+func lancer_potion(vers: Vector2) -> Sprite2D:
+	var fiole := Sprite2D.new()
+	fiole.name = "PotionDeMeurtue"
+	fiole.texture = load("res://assets/objets/potions/mort.png")   # le flacon jaune à pois rouges d'Elena
+	fiole.scale = Vector2.ONE * (64.0 / fiole.texture.get_height())
+	fiole.z_index = 45
+	fiole.z_as_relative = false
+	var depart := global_position + Vector2(0, -120)
+	fiole.global_position = depart
+	main.monde.add_child(fiole)
+	var tw := fiole.create_tween()
+	tw.tween_method(func(t: float) -> void:
+		fiole.global_position = depart.lerp(vers, t) + Vector2(0, -sin(t * PI) * 160.0)
+		fiole.rotation = t * TAU * 1.5, 0.0, 1.0, 0.9)
+	tw.tween_callback(func() -> void:
+		fiole.queue_free()
+		if main.potions:
+			main.potions._tache(vers, "jaune")
+		if main.joueur.global_position.distance_to(vers) < POTION_TOUCHE and not main._dans_maison:
+			main.blesser(POTION_COEURS))
+	return fiole
 
 
 ## Meurtue abîme les arbres qu'il touche.
