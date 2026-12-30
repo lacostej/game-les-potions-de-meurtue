@@ -89,7 +89,7 @@ func _tester() -> void:
 	scorpio0.global_position = scorpio0.maison
 	main.aller_a(ours.global_position + Vector2(-220, 0))
 	var miel: int = P.sac.get("miel", 0)
-	msg = main.caresser_ours()
+	msg = main.demander_miel()
 	verifier(P.sac.get("miel", 0) == miel and "dort" in msg, "il dort : pas de miel (« %s »)" % msg)
 	await _attendre(0.1)
 	verifier(main._zzz_ours.visible, "des Zzz au-dessus de l'ours")

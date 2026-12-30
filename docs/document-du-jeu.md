@@ -46,7 +46,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Patata | Pomme de terre aux grands yeux | **Près du lac** |
 | Casrol | Casserole grise avec un manche et des petites pattes | **Sur le chemin** |
 | Cascoutau | Cactus vert à taches | Dans le **désert** |
-| L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; quand on lui fait une **caresse** (bouton Y ; B c'est frapper, choix d'Elena), il est content et donne du **miel**, **deux fois par jour** (décidé par Elena, fait ; il n'a pas de chapeau à récupérer) | Dans sa **grotte** (en bas à droite de la carte) |
+| L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; quand on lui fait une **caresse** (bouton Y), il est content ; quand on lui **demande du miel** (bouton B), il en donne (choix d'Elena), **deux fois par jour** (décidé par Elena, fait ; il n'a pas de chapeau à récupérer) | Dans sa **grotte** (en bas à droite de la carte) |
 
 ### Le méchant : Meurtue (« tu meurs »)
 - Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
@@ -248,7 +248,7 @@ On protège la nature : **on ne fait jamais de mal aux animaux**.
 | Moustache de léopard | On la **trouve par terre**, dans le **désert** |
 | Corne de chèvre | On la **trouve par terre**, dans la **montagne** |
 | Plume d'oiseau, plume de hibou | On les **trouve par terre**, sur le **chemin de terre** qui monte à la maison de Meurtue (choix d'Elena) |
-| Miel | On fait une **caresse** à l'ours (bouton Y) : il donne du miel deux fois par jour |
+| Miel | On **demande du miel** à l'ours (bouton B) : il donne du miel deux fois par jour |
 | Œil d'araignée | Sur les **monstres** qu'on bat |
 | Poil de monstre, dent de monstre | Sur les **monstres** qu'on bat |
 
@@ -267,7 +267,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 | **Montagne** | trèfle à 4 feuilles, corne de chèvre | Trouvés par terre |
 | **Désert** | piment, moustache de léopard | Trouvés par terre |
 | **Zone magique** | feuille argentée ; **la nuit** : mousse de lune | La mousse de lune n'apparaît que **la nuit** |
-| **Maison de l'ours** | miel | Une caresse à l'ours (Y), deux fois par jour |
+| **Maison de l'ours** | miel | On demande du miel à l'ours (B), deux fois par jour |
 | **Chemin vers la maison de Meurtue** (choix d'Elena) | plume d'oiseau, plume de hibou | Trouvées par terre, sur le chemin de terre |
 | **Monstres battus** | œil d'araignée, poil de monstre, dent de monstre | Un des trois, **au hasard** |
 

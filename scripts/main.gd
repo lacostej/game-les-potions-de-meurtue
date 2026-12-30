@@ -216,6 +216,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var m = monstre_a_portee()
 		if m:
 			taper(m)
+		elif ours_a_portee():
+			demander_miel()   # B près de l'ours : demander du miel (choix d'Elena)
 		else:
 			_elan(joueur.regard)   # personne à taper : on voit quand même le coup
 		return
@@ -1047,17 +1049,37 @@ func ours_a_portee() -> bool:
 	return o != null and o.global_position.distance_to(joueur.global_position) < PORTEE_COUP + 60.0
 
 
-## Une caresse à l'ours (B, choix d'Elena) : il est content (des cœurs au-dessus de lui)
-## et donne du miel, deux fois par jour (Partie.MIEL_PAR_JOUR). On ne fait jamais de mal aux animaux.
+## Une caresse à l'ours (Y, choix d'Elena) : il est content (des cœurs au-dessus de lui).
+## On ne fait jamais de mal aux animaux.
 func caresser_ours() -> String:
 	var o = tri.get_node_or_null("ours")
 	if o == null:
 		return ""
+	if _ours_dort_message():
+		return _ours_dort_message()
+	_ours_content(o)
+	var message := "L'ours est content ! Appuie sur B pour lui demander du miel."
+	if potions:
+		potions.dire(message)
+	return message
+
+
+func _ours_dort_message() -> String:
+	if not Partie.ours_dort():
+		return ""
+	var t := "L'ours dort (c'est Scorpio !). Attends demain matin, ou réveille-le avec savora."
+	if potions:
+		potions.dire(t)
+	return t
+
+
+## Demander du miel à l'ours (B, choix d'Elena) : deux fois par jour (Partie.MIEL_PAR_JOUR).
+func demander_miel() -> String:
+	var o = tri.get_node_or_null("ours")
+	if o == null:
+		return ""
 	if Partie.ours_dort():
-		var t := "L'ours dort (c'est Scorpio !). Attends demain matin, ou réveille-le avec savora."
-		if potions:
-			potions.dire(t)
-		return t
+		return _ours_dort_message()
 	_ours_content(o)
 	var message := ""
 	if Partie.prendre_miel_ours():

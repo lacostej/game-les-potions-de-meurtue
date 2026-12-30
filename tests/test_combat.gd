@@ -114,30 +114,31 @@ func _tester() -> void:
 	await _attendre(0.1)
 	verifier(main.monstre_a_portee() == null, "loin des monstres, B ne tape personne")
 
-	# L'ours : Y lui fait une caresse (B, c'est frapper), il donne du miel une fois par jour.
+	# L'ours : Y lui fait une caresse ; B lui demande du miel (deux fois par jour).
 	var ours = main.tri.get_node("ours")
 	main.aller_a(ours.global_position + Vector2(-220, 0))
 	await _attendre(0.1)
 	var miel: int = P.sac.get("miel", 0)
-	await _taper()
-	verifier(P.sac.get("miel", 0) == miel, "B près de l'ours : pas de caresse (B, c'est frapper)")
 	await _taper("lancer")
-	verifier(P.sac.get("miel", 0) == miel + 1, "Y près de l'ours : une caresse, il donne du miel")
+	verifier(P.sac.get("miel", 0) == miel, "Y près de l'ours : une caresse, pas de miel")
+	verifier(ours.get_node("Sprite").texture.resource_path.ends_with("ours_content.png"), "la caresse le rend content")
+	await _taper()
+	verifier(P.sac.get("miel", 0) == miel + 1, "B près de l'ours : on demande du miel, il en donne")
 	verifier(ours.get_node("Sprite").texture.resource_path.ends_with("ours_content.png"), "l'ours est content (dessin d'Elena)")
 	P.vitesse_temps = 0.2   # même si le temps du jeu va lentement…
 	await _attendre(3.0)
 	P.vitesse_temps = 1.0
 	verifier(ours.get_node("Sprite").texture.resource_path.ends_with("ours.png"), "… il revient à son dessin normal")
-	await _taper("lancer")
+	await _taper()
 	verifier(P.sac.get("miel", 0) == miel + 2, "une deuxième fois")
-	await _taper("lancer")
+	await _taper()
 	verifier(P.sac.get("miel", 0) == miel + 2, "pas plus de deux fois par jour")
 	# Le lendemain (comme avec les codes NUIT puis JOUR).
 	P.heure = P.DUREE_JOUR + 10.0
 	await _attendre(0.05)
 	P.heure = 10.0
 	await _attendre(0.05)
-	await _taper("lancer")
+	await _taper()
 	verifier(P.sac.get("miel", 0) == miel + 3, "le lendemain, encore du miel")
 
 	# Mille points : un cœur en plus.
