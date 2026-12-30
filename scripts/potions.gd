@@ -176,11 +176,16 @@ func _effet_lance(nom: String, ou: Vector2) -> String:
 			if "genre" in o and o.genre == "monstre" and o.visible \
 					and o.global_position.distance_to(ou) < RAYON_EFFET:
 				if o.battre():
-					battus.append(o.nom.capitalize())
+					battus.append(o)
 				elif o.PROTEGES.has(o.nom):
 					proteges.append(o.PROTEGES[o.nom])
-		if battus.size() > 0:
-			return "Bravo ! Tu as battu %s !" % " et ".join(battus)
+		if battus.size() == 1:
+			return battus[0].message_battu()
+		if battus.size() > 1:
+			var noms := PackedStringArray()
+			for b in battus:
+				noms.append(b.nom.capitalize())
+			return "Bravo ! Tu as battu %s !" % " et ".join(noms)
 		if proteges.size() > 0:
 			return proteges[0]
 	match nom:

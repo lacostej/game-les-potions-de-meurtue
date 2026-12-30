@@ -155,14 +155,15 @@ func ramasser_le_plus_proche() -> String:
 ## L'ingrédient ramassé apparaît au-dessus de la tête du joueur, avec « +1 » :
 ## il grandit d'un coup, reste un moment, puis monte et disparaît.
 ## (Demandé par Elena.) Il suit le joueur s'il bouge.
-func montrer_au_dessus(id: String) -> Node2D:
+## `chemin` : une autre image (dans assets/) que le symbole d'un ingrédient ; `dx` : décalage.
+func montrer_au_dessus(id: String, chemin := "", dx := 0.0, texte := "+1") -> Node2D:
 	var j = main.joueur
 	var porteur := Node2D.new()
 	porteur.name = "Ramasse_" + id
 	porteur.z_index = 60
 	porteur.z_as_relative = false   # devant les arbres, même ceux qui sont plus bas que le joueur
 	var tete: float = j.sprite.get_rect().position.y * j.sprite.scale.y   # le haut du dessin (négatif)
-	porteur.position = Vector2(0, tete - 55.0)
+	porteur.position = Vector2(dx, tete - 55.0)
 	# Un rond clair derrière, pour bien voir l'ingrédient sur n'importe quel fond.
 	var rond := Node2D.new()
 	rond.draw.connect(func() -> void:
@@ -170,7 +171,7 @@ func montrer_au_dessus(id: String) -> Node2D:
 		rond.draw_arc(Vector2.ZERO, 68.0, 0, TAU, 48, Color(0.95, 0.84, 0.05), 5.0, true))
 	porteur.add_child(rond)
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/objets/ingredients/%s.png" % id)
+	s.texture = load("res://assets/" + chemin if chemin != "" else "res://assets/objets/ingredients/%s.png" % id)
 	var t := s.texture.get_size()
 	var k := 110.0 / maxf(t.x, t.y)
 	s.scale = Vector2(k, k)
@@ -179,7 +180,7 @@ func montrer_au_dessus(id: String) -> Node2D:
 	b.couleurs = PackedStringArray(["jaune"])
 	b.taille = 40.0
 	b.contour = 4.0
-	b.texte = "+1"
+	b.texte = texte
 	b.position = Vector2(74, -b.size.y / 2.0)
 	porteur.add_child(b)
 	j.add_child(porteur)

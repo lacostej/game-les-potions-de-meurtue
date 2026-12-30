@@ -74,6 +74,7 @@ func _tester() -> void:
 	for id in QB.BUTIN:
 		butin += P.sac.get(id, 0)
 	verifier(butin == 1, "il laisse un ingrédient de monstre")
+	verifier("sylvo" in P.pages and c.derniere_page == "sylvo", "Caspied donne la page de sylvo")
 	verifier(c.forme.disabled, "battu, il ne bloque plus")
 	verifier(main.monstre_a_portee() == null, "battu, on ne peut plus le taper")
 
@@ -82,6 +83,7 @@ func _tester() -> void:
 	var msg: String = main.potions._effet_lance("pikou", m.global_position)
 	await _attendre(0.1)
 	verifier("Bravo" in msg and not m.visible, "potion de mort sur Mailliau : battu tout de suite (« %s »)" % msg)
+	verifier(m.derniere_page != "" and m.derniere_page in P.pages and "page" in msg, "Mailliau donne une autre page (%s)" % m.derniere_page)
 	# Goutu : pas sans plouf, même avec une potion de mort.
 	var g = main.tri.get_node("goutu_debout")
 	msg = main.potions._effet_lance("pikou", g.global_position)

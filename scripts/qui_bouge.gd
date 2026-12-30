@@ -32,6 +32,10 @@ const VIE := 3
 const POINTS := 100
 const BUTIN := ["oeil_araignee", "poil_monstre", "dent_monstre"]   ## un au hasard (document § 6)
 const PROTEGES := {"goutu": "Goutu glisse comme de l'eau ! Il faut la potion plouf."}
+## Battu, chaque monstre donne une page du livre (le papier dessiné par Elena) :
+## Caspied donne sylvo ; les autres, une page qu'on n'a pas encore, au hasard (choix d'Elena).
+const PAGE_DE := {"caspied": "sylvo"}
+var derniere_page := ""      ## la page donnée la dernière fois qu'il a été battu
 
 static var figes := false    ## mode test et tests : tout le monde s'arrête
 
@@ -357,7 +361,7 @@ func frapper(force: int, depuis: Vector2) -> String:
 	_attente = RECUL
 	if vie == 0:
 		battre()
-		return "Bravo ! Tu as battu %s !" % nom.capitalize()
+		return message_battu()
 	return ""
 
 
@@ -369,24 +373,54 @@ func battre() -> bool:
 	Partie.monstres_battus[nom] = int(Partie.monstres_battus.get(nom, 0)) + 1
 	if de_nuit:
 		# Un monstre de la nuit : il ne revient pas, il disparaît.
-		Partie.ajouter_points(POINTS)
-		var butin: String = BUTIN[randi() % BUTIN.size()]
-		Partie.ajouter_ingredient(butin)
-		if main.ingredients_monde:
-			main.ingredients_monde.montrer_au_dessus(butin)
+		_recompenses()
 		visible = false
 		if forme:
 			forme.set_deferred("disabled", true)
 		queue_free()
 		return true
 	Partie.monstres_absents[nom] = Partie.temps + Partie.avant_la_nuit()
+	_recompenses()
+	_montrer_si_present()
+	return true
+
+
+## Ce que donne un monstre battu : des points, un ingrédient de monstre et une page du livre.
+## Renvoie le nom de la page ("" si on les a toutes).
+func _recompenses() -> String:
 	Partie.ajouter_points(POINTS)
 	var id: String = BUTIN[randi() % BUTIN.size()]
 	Partie.ajouter_ingredient(id)
+	var page := page_a_donner()
+	if page != "":
+		Partie.donner_page(page)
 	if main.ingredients_monde:
-		main.ingredients_monde.montrer_au_dessus(id)
-	_montrer_si_present()
-	return true
+		main.ingredients_monde.montrer_au_dessus(id, "", -110.0)
+		if page != "":
+			main.ingredients_monde.montrer_au_dessus("page", "objets/papiers/papier_monstre.png", 110.0, page)
+	derniere_page = page
+	return page
+
+
+func message_battu() -> String:
+	var t := "Bravo ! Tu as battu %s !" % nom.capitalize()
+	if derniere_page != "":
+		t += " Nouvelle page : %s." % derniere_page
+	return t
+
+
+## La page que ce monstre donne : la sienne (PAGE_DE), sinon une qu'on n'a pas, au hasard.
+func page_a_donner() -> String:
+	var sienne: String = PAGE_DE.get(nom, "")
+	if sienne != "" and sienne not in Partie.pages:
+		return sienne
+	var manquantes: Array = []
+	for p in Partie.recettes:
+		if p not in Partie.pages:
+			manquantes.append(p)
+	if manquantes.is_empty():
+		return ""
+	return manquantes[randi() % manquantes.size()]
 
 
 func _creer_coeurs() -> void:
