@@ -3,7 +3,8 @@ extends CharacterBody2D
 ##  - les monstres se promènent autour de chez eux ; si le joueur s'approche, ils le
 ##    poursuivent, puis rentrent quand il s'éloigne trop (comme les monstres de Zelda) ;
 ##    s'ils le touchent, il perd un demi-cœur (main.touche_par_un_monstre) ;
-##  - Meurtue ne sort que la nuit, et se promène loin autour de sa maison ;
+##  - Meurtue ne sort que la nuit, et se promène loin autour de sa maison ; il va vers les
+##    arbres, et ceux qu'il touche deviennent gris (main.abimer_arbre ; sylvo les répare) ;
 ##  - l'oiseau vole de temps en temps (le jour), le hibou la nuit ; le reste du temps, posés ;
 ##  - l'escargot avance tout doucement.
 ## Créé par scripts/main.gd (_creer_objet) pour ces dessins ; les gentils ne bougent pas.
@@ -14,6 +15,7 @@ const LAISSE := 1300.0       ## … et le lâche s'il s'éloigne de chez lui de 
 const SAUTILLE_HAUTEUR := 6.0
 const SAUTILLE_FREQUENCE := 7.0
 const RECUL := 1.2           ## après avoir touché le joueur, le monstre attend un peu
+const TOUCHE_ARBRE := 140.0  ## Meurtue abîme un arbre à moins de ça (de pieds à pieds)
 
 ## Le combat (choix d'Elena : les monstres ont des cœurs).
 ## Chaque coup (A) lui enlève un cœur, deux avec tapou. Sans cœurs, il est battu
@@ -115,6 +117,8 @@ func _physics_process(delta: float) -> void:
 				_montrer_meurtue(nuit)
 			if not nuit:
 				return
+			if not figes:
+				_toucher_les_arbres()
 		"oiseau", "hibou":
 			# L'oiseau vole le jour, le hibou la nuit ; sinon ils restent posés.
 			var reveille := Partie.est_la_nuit() == (genre == "hibou")
@@ -183,8 +187,33 @@ func _arrive(r: Dictionary) -> void:
 	_attente = _rng.randf_range(r["attente"][0], r["attente"][1])
 
 
+## Meurtue abîme les arbres qu'il touche.
+func _toucher_les_arbres() -> void:
+	for o in main.tri.get_children():
+		if o.global_position.distance_squared_to(global_position) < TOUCHE_ARBRE * TOUCHE_ARBRE \
+				and main.est_un_arbre(o):
+			main.abimer_arbre(o)
+
+
+## Meurtue va plutôt vers un arbre encore en couleurs, pas trop loin.
+func _arbre_a_abimer(rayon: float) -> Vector2:
+	var choix: Array = []
+	for o in main.tri.get_children():
+		if main.est_un_arbre(o) and not main.est_abime(o) \
+				and o.global_position.distance_to(maison) < rayon \
+				and o.global_position.distance_to(global_position) < 1200.0:
+			choix.append(o.global_position)
+	if choix.is_empty():
+		return Vector2.INF
+	return choix[_rng.randi() % choix.size()] + Vector2(_rng.randf_range(-40, 40), 30)
+
+
 ## Un endroit au hasard autour de chez lui, où on peut aller (pas dans l'eau, dans le monde).
 func _nouvelle_cible(rayon: float) -> Vector2:
+	if genre == "meurtue" and _rng.randf() < 0.7:
+		var a := _arbre_a_abimer(rayon)
+		if a != Vector2.INF:
+			return a
 	for essai in 12:
 		var p := maison + Vector2.from_angle(_rng.randf() * TAU) * rayon * sqrt(_rng.randf())
 		if not Rect2(Vector2(100, 100), main._taille() - Vector2(200, 200)).has_point(p):

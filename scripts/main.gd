@@ -295,6 +295,11 @@ func _creer_monde() -> void:
 	monde.add_child(_obstacle_rect("BordGauche", Rect2(-e, 0, e, taille.y)))
 	monde.add_child(_obstacle_rect("BordDroite", Rect2(taille.x, 0, e, taille.y)))
 
+	# Les arbres que Meurtue a déjà rendus gris (sauvegarde).
+	for o in tri.get_children():
+		if est_un_arbre(o) and cle_objet(o) in Partie.arbres_abimes:
+			_griser(o, true)
+
 	# La carte peinte dans le mode test (gardée dans ce navigateur).
 	if carte_peinte:
 		carte_peinte.charger()
@@ -635,9 +640,9 @@ func _creer_fondu() -> void:
 	fondu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	calque.add_child(fondu)
 	aide = Label.new()
-	aide.text = "Flèches ou ZQSD pour bouger  •  E : ramasser (A)  •  B : taper (B)  •  X : boire (X)  •  Y : lancer (Y)  •  Tab : changer de personnage"
+	aide.text = "ZQSD : bouger  •  E : ramasser  •  B : taper  •  X : boire  •  Y : lancer  •  Tab : personnage"
 	if Godmode.actif:
-		aide.text += "  •  F1 : mode test"
+		aide.text += "  •  F1 : test"
 	aide.position = Vector2(24, 20)
 	aide.add_theme_font_size_override("font_size", 26)
 	aide.add_theme_color_override("font_color", Color.WHITE)
@@ -827,6 +832,50 @@ func monstre_a_portee():
 				d_min = d
 				meilleur = o
 	return meilleur
+
+
+# ---------------------------------------------------------------- les arbres et Meurtue
+
+const GRIS := preload("res://scripts/gris.gdshader")
+var _materiau_gris: ShaderMaterial
+
+
+func est_un_arbre(o: Node) -> bool:
+	var s := o.get_node_or_null("Sprite") as Sprite2D
+	return s != null and s.texture != null and s.texture.resource_path.get_file().begins_with("arbre_")
+
+
+func est_abime(arbre: Node2D) -> bool:
+	return cle_objet(arbre) in Partie.arbres_abimes
+
+
+## Meurtue touche un arbre : il devient gris (document du jeu § 8 ; demandé par Elena).
+func abimer_arbre(arbre: Node2D) -> void:
+	if est_abime(arbre):
+		return
+	Partie.arbres_abimes.append(cle_objet(arbre))
+	Partie.change.emit()
+	_griser(arbre, true)
+
+
+## sylvo répare les arbres : ils retrouvent leurs couleurs. Renvoie combien.
+func reparer_arbres(ou: Vector2, rayon: float) -> int:
+	var n := 0
+	for o in tri.get_children():
+		if est_un_arbre(o) and est_abime(o) and o.global_position.distance_to(ou) < rayon:
+			Partie.arbres_abimes.erase(cle_objet(o))
+			_griser(o, false)
+			n += 1
+	if n > 0:
+		Partie.change.emit()
+	return n
+
+
+func _griser(arbre: Node2D, gris: bool) -> void:
+	if _materiau_gris == null:
+		_materiau_gris = ShaderMaterial.new()
+		_materiau_gris.shader = GRIS
+	(arbre.get_node("Sprite") as Sprite2D).material = _materiau_gris if gris else null
 
 
 ## L'ours (le gentil, pas un monstre) est-il tout près ?

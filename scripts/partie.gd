@@ -33,6 +33,7 @@ var effets: Dictionary = {}       ## potion en cours d'effet -> temps de fin
 var pouvoirs: Array[String] = []  ## les effets « pour toujours » (costo, bavardo)
 var obstacles_casses: Array[String] = []   ## murs et rochers cassés par kasso
 var monstres_absents: Dictionary = {}       ## monstre battu -> temps où il revient (la nuit suivante)
+var arbres_abimes: Array[String] = []   ## arbres que Meurtue a rendus gris (main.cle_objet)
 const MIEL_PAR_JOUR := 2          ## l'ours donne du miel deux fois par jour (choix d'Elena)
 var miel_ours_donnes := 0         ## combien de fois aujourd'hui
 var miel_ours_jusqua := 0.0       ## temps du prochain matin : alors, on recompte
@@ -89,6 +90,7 @@ func nouvelle_partie() -> void:
 	monstres_absents.clear()
 	miel_ours_donnes = 0
 	miel_ours_jusqua = 0.0
+	arbres_abimes.clear()
 	personnage = "feuille"
 	position_joueur = null
 	dans_maison = false
@@ -107,6 +109,7 @@ func vers_dictionnaire() -> Dictionary:
 		"heure": heure, "temps": temps, "ramasses": ramasses, "potion_choisie": potion_choisie,
 		"effets": effets, "pouvoirs": pouvoirs, "obstacles_casses": obstacles_casses,
 		"monstres_absents": monstres_absents, "miel_ours_donnes": miel_ours_donnes, "miel_ours_jusqua": miel_ours_jusqua,
+		"arbres_abimes": arbres_abimes,
 		"personnage": personnage, "dans_maison": dans_maison,
 		"position_joueur": null if position_joueur == null else [position_joueur.x, position_joueur.y],
 	}
@@ -136,6 +139,7 @@ func depuis_dictionnaire(d: Dictionary) -> void:
 	monstres_absents = d.get("monstres_absents", {})
 	miel_ours_donnes = int(d.get("miel_ours_donnes", 0))
 	miel_ours_jusqua = float(d.get("miel_ours_jusqua", 0.0))
+	arbres_abimes.assign(d.get("arbres_abimes", []))
 	personnage = String(d.get("personnage", "feuille"))
 	dans_maison = bool(d.get("dans_maison", false))
 	var p = d.get("position_joueur")

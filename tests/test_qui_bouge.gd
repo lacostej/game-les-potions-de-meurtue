@@ -95,6 +95,22 @@ func _tester() -> void:
 	await _attendre(0.3)
 	verifier(meurtue.visible and not meurtue.forme.disabled, "la nuit, Meurtue sort")
 
+	# Meurtue touche un arbre : l'arbre devient gris ; sylvo le répare.
+	var arbre = null
+	for o in main.tri.get_children():
+		if main.est_un_arbre(o) and o.global_position.distance_to(meurtue.maison) < 2000.0:
+			arbre = o
+			break
+	meurtue.global_position = arbre.global_position + Vector2(60, 0)
+	await _attendre(0.2)
+	verifier(main.est_abime(arbre) and arbre.get_node("Sprite").material != null, "Meurtue touche un arbre : il devient gris")
+	verifier(main.cle_objet(arbre) in P.arbres_abimes, "l'arbre gris est gardé dans la partie")
+	var msg: String = main.potions._effet_lance("sylvo", arbre.global_position)
+	verifier(not main.est_abime(arbre) and arbre.get_node("Sprite").material == null, "sylvo : l'arbre retrouve ses couleurs (« %s »)" % msg)
+	# Meurtue va de lui-même vers les arbres.
+	var cible: Vector2 = meurtue._arbre_a_abimer(2600.0)
+	verifier(cible != Vector2.INF, "Meurtue cherche des arbres à abîmer")
+
 	# Arrêter tout le monde (mode test).
 	root.get_node("Godmode").basculer_personnages()
 	var c0: Vector2 = caspied.global_position

@@ -51,6 +51,12 @@ func _tester() -> void:
 	P.coeurs = 2.5
 	P.heure = 400.0
 	P.obstacles_casses.append("test@1,2")
+	var arbre_gris := ""
+	for o in main.tri.get_children():
+		if main.est_un_arbre(o):
+			main.abimer_arbre(o)
+			arbre_gris = main.cle_objet(o)
+			break
 	var ici := Vector2(6300, 3500)
 	main.aller_a(ici)
 	main.sauver_la_partie()
@@ -62,6 +68,11 @@ func _tester() -> void:
 	verifier("viau" in P.pages and "tapou" in P.pages, "les pages du livre sont là")
 	verifier(is_equal_approx(P.coeurs, 2.5) and absf(P.heure - 400.0) < 5.0, "les cœurs et l'heure sont là")
 	verifier("test@1,2" in P.obstacles_casses, "les murs cassés restent cassés")
+	var gris_ok := false
+	for o in main.tri.get_children():
+		if main.est_un_arbre(o) and main.cle_objet(o) == arbre_gris:
+			gris_ok = o.get_node("Sprite").material != null
+	verifier(gris_ok, "l'arbre abîmé par Meurtue reste gris")
 	verifier(main.joueur.global_position.distance_to(ici) < 2.0, "le joueur est là où on était")
 	verifier(main._sac_nombre.texte == "×3", "le sac affiche ×3")
 

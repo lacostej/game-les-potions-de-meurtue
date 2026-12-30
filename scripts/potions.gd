@@ -194,6 +194,9 @@ func _effet_lance(nom: String, ou: Vector2) -> String:
 					o.queue_free()
 					casses += 1
 			return "Crac ! Le chemin est libre." if casses > 0 else "Kasso casse les murs et les rochers : vise-les !"
+		"sylvo":
+			var n: int = main.reparer_arbres(ou, RAYON_EFFET)
+			return "Les arbres retrouvent leurs couleurs !" if n > 0 else "Sylvo répare les arbres abîmés : vise-les !"
 		"gardou":
 			Partie.effets[nom] = Partie.temps + Partie.duree_en_secondes(nom)
 			Partie.change.emit()

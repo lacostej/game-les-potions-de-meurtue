@@ -359,6 +359,21 @@ func miel_ours() -> void:
 	Partie.change.emit()
 
 
+## Les arbres autour du joueur deviennent gris, comme si Meurtue était passé.
+func abimer_arbres_ici() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("abimer_arbre"):
+		for o in scene.tri.get_children():
+			if scene.est_un_arbre(o) and o.global_position.distance_to(scene.joueur.global_position) < 700.0:
+				scene.abimer_arbre(o)
+
+
+func reparer_tous_les_arbres() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("reparer_arbres"):
+		scene.reparer_arbres(scene.joueur.global_position, 1.0e9)
+
+
 ## Les monstres battus reviennent tout de suite.
 func monstres_reviennent() -> void:
 	Partie.monstres_absents.clear()
@@ -412,7 +427,8 @@ func _creer_menu() -> void:
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
 		["Personnages", [["Arrêter / faire bouger", basculer_personnages], ["Aller voir Goutu", aller_voir_goutu],
 			["Battre le monstre le plus proche", monstre_ko], ["Les monstres reviennent", monstres_reviennent],
-			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours]]],
+			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours],
+			["Meurtue abîme les arbres ici", abimer_arbres_ici], ["Réparer tous les arbres", reparer_tous_les_arbres]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],
 		["Potions", [["3 de chaque potion", donner_potions], ["Plus d'effets", finir_effets], ["Crédits", montrer_credits]]],
 		["Commandes", [["Joystick et boutons X Y A B", basculer_tactile], ["Pause", mettre_pause], ["Plein écran", plein_ecran]]],

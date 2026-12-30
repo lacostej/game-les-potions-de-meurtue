@@ -55,6 +55,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - **Vole des potions** (dessin : il tient une potion volée) : **la nuit**, sur les **étagères** de la maison, **seulement si on n'est pas à la maison** (décidé).
 - On ne sait pas où il est et on ne le voit pas au début.
 - **Il ne sort que la nuit** (fait) : il se promène loin autour de sa maison ; le jour, il est rentré chez lui.
+- **Quand Meurtue touche un arbre, l'arbre devient gris** (décidé par Elena, fait). La potion **sylvo** lui rend ses couleurs.
 - Il vient **la nuit** : il casse le jardin, la forêt, et laisse des **petits monstres** qui font aussi des bêtises.
 - Il **ne casse pas la maison si on y est**, seulement si on n'y est pas.
 - Sa **maison** : ronde et jaune avec des cornes rouges (dessinée sur la carte).
@@ -283,7 +284,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - Le soir, le monde **s'assombrit doucement** pendant 2 minutes ; à la fin de la nuit, il s'éclaircit pendant 2 minutes. Une petite **horloge** (soleil ou lune) en haut à droite montre le temps qui reste (provisoire, en attendant le dessin d'Elena).
 - **Il fait sombre la nuit** (la potion lumio éclaire autour du personnage).
 - Meurtue vient la nuit et casse la nature ; on répare avec les potions.
-- Idée : la nature abîmée **devient grise** et retrouve ses couleurs quand on la répare (proposition, testée sur l'écran test).
+- La nature abîmée **devient grise** et retrouve ses couleurs quand on la répare (décidé : fait pour les arbres touchés par Meurtue, réparés par sylvo).
 - Si on dort dans la maison, elle est protégée, mais le jardin et la forêt peuvent être abîmés.
 
 ## 9. La carte et le monde
@@ -342,7 +343,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Potions** : 3 de chaque potion, arrêter tous les effets, la page des crédits.
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
-- **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
+- **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; rendre gris les arbres autour ; réparer tous les arbres ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
 
