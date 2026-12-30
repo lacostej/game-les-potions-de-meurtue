@@ -331,6 +331,29 @@ func aller_voir_goutu() -> void:
 			scene.aller_a(g.global_position + Vector2(-700, 0))
 
 
+## Le monstre le plus proche n'a plus de cœurs : on peut lui lancer une potion de mort.
+func monstre_ko() -> void:
+	var scene := get_tree().current_scene
+	if scene == null or not ("tri" in scene) or scene.tri == null:
+		return
+	var meilleur = null
+	for o in scene.tri.get_children():
+		if "genre" in o and o.genre == "monstre" and o.visible:
+			if meilleur == null or o.global_position.distance_to(scene.joueur.global_position) \
+					< meilleur.global_position.distance_to(scene.joueur.global_position):
+				meilleur = o
+	if meilleur:
+		meilleur.vie = 0
+		meilleur.ko_jusqua = Partie.temps + meilleur.DUREE_KO
+		meilleur._rafraichir_coeurs()
+
+
+## Les monstres battus reviennent tout de suite.
+func monstres_reviennent() -> void:
+	Partie.monstres_absents.clear()
+	Partie.change.emit()
+
+
 func nouvelle_partie() -> void:
 	var scene := get_tree().current_scene
 	if scene and scene.has_method("nouvelle_partie"):
@@ -376,7 +399,8 @@ func _creer_menu() -> void:
 		["Carte", [["Peindre la carte", peindre_la_carte], ["Carte d'origine", carte_d_origine]]],
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
-		["Personnages", [["Arrêter / faire bouger", basculer_personnages], ["Aller voir Goutu", aller_voir_goutu]]],
+		["Personnages", [["Arrêter / faire bouger", basculer_personnages], ["Aller voir Goutu", aller_voir_goutu],
+			["Monstre le plus proche KO", monstre_ko], ["Les monstres reviennent", monstres_reviennent]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],
 		["Potions", [["3 de chaque potion", donner_potions], ["Plus d'effets", finir_effets], ["Crédits", montrer_credits]]],
 		["Commandes", [["Joystick et boutons X Y A B", basculer_tactile], ["Pause", mettre_pause], ["Plein écran", plein_ecran]]],

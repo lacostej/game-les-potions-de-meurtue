@@ -272,7 +272,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 - **4 petits cœurs** au départ (comme Zelda).
 - On perd **un demi-cœur** en touchant un monstre (fait). Ensuite, pendant 2 secondes, le personnage clignote et ne peut pas perdre d'autre cœur.
-- **Pour tuer un monstre** (décidé) : il faut **boire une potion de force** 💪, puis **lancer une potion de mort** ☠️ sur lui. On gagne des **points**, et le monstre laisse **au hasard** un de ces ingrédients : œil d'araignée, poil de monstre ou dent de monstre (décidé).
+- **Pour battre un monstre** (décidé par Elena, fait) : les monstres ont **3 cœurs**. On les **tape avec A** : chaque coup leur enlève **un cœur** (deux avec **tapou**). Sans cœurs, le monstre est **KO** pendant 10 secondes (il ne fait plus de mal) : il faut vite lui **lancer une potion de mort** ☠️. On gagne **100 points**, et le monstre laisse **au hasard** un de ces ingrédients : œil d'araignée, poil de monstre ou dent de monstre. Il revient **la nuit suivante**, cœurs pleins. Une potion de mort sur un monstre qui n'est pas KO ne le bat pas. (Les chiffres sont des choix de Claude, à changer si besoin.) **Goutu** ne se tape pas tant qu'on n'a pas la potion **plouf**.
 - **1000 points = 1 cœur en plus**.
 - **Quand on n'a plus de cœurs** (décidé) : on **se réveille dans son lit**, sans rien perdre. Comme ça, on n'est jamais bloqué. (Fait ; en attendant qu'on puisse monter à l'étage, on se réveille au rez-de-chaussée.)
 - Pour regagner des cœurs perdus : **manger** (poisson, baies…), **se soigner, dormir** (ou s'asseoir, proposition).
@@ -342,7 +342,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Potions** : 3 de chaque potion, arrêter tous les effets, la page des crédits.
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
-- **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu.
+- **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; mettre KO le monstre le plus proche ; faire revenir les monstres battus.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
 
@@ -386,7 +386,7 @@ Une page de crédits, depuis la pause :
    - Avant, on donnait de la **nourriture** aux gentils : c'est remplacé par le chapeau, ou on garde les deux ?
 2. **La fin** : le combat se passe-t-il à la maison de Meurtue ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
 3. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
-4. **Battre un monstre** : n'importe quelle potion de force et n'importe quelle potion de mort, ou une paire précise ? Combien de temps après avoir bu la potion de force peut-on lancer la potion de mort (la force dure 1 min) ? Peut-on aussi taper un monstre sans potion (la potion tapou parle de « coups ») ? Et que fait une potion de mort lancée **sans** avoir bu de force (rien, ou seulement l'effet écrit, comme le nuage puant de fumor) ?
+4. [x] **Battre un monstre** : décidé (§ 7) — on le tape avec A jusqu'à ce qu'il soit KO, puis une potion de mort. Reste : les effets propres à chaque potion de mort (nuage puant de fumor, flaque collante de collou…) et les chapeaux sur la tête des monstres.
 5. *(Plus tard)* **Les chiffres du jeu** : combien de points pour un monstre battu ? Combien de choses dans le sac avant costo ? Combien de temps pour qu'une plante repousse ?
 
 ### C. Les dessins à faire (par ordre de priorité)

@@ -168,6 +168,21 @@ func _lancer(nom: String) -> void:
 
 
 func _effet_lance(nom: String, ou: Vector2) -> String:
+	# Les potions de mort battent les monstres KO (fatigués à coups de A).
+	if Partie.recettes[nom]["categorie"] == "mort":
+		var battus: Array = []
+		var pas_ko := false
+		for o in main.tri.get_children():
+			if "genre" in o and o.genre == "monstre" and o.visible \
+					and o.global_position.distance_to(ou) < RAYON_EFFET:
+				if o.battre():
+					battus.append(o.nom.capitalize())
+				else:
+					pas_ko = true
+		if battus.size() > 0:
+			return "Bravo ! Tu as battu %s !" % " et ".join(battus)
+		if pas_ko:
+			return "Il est trop fort : tape-le d'abord avec A !"
 	match nom:
 		"kasso":
 			var casses := 0

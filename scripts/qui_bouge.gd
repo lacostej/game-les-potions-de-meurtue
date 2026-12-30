@@ -15,6 +15,15 @@ const SAUTILLE_HAUTEUR := 6.0
 const SAUTILLE_FREQUENCE := 7.0
 const RECUL := 1.2           ## après avoir touché le joueur, le monstre attend un peu
 
+## Le combat (choix d'Elena : les monstres ont des cœurs).
+## Chaque coup (A) lui enlève un cœur, deux avec tapou. Sans cœurs, il est KO un moment :
+## une potion de mort lancée sur lui le bat. Battu, il revient la nuit suivante.
+const VIE := 3
+const DUREE_KO := 10.0
+const POINTS := 100
+const BUTIN := ["oeil_araignee", "poil_monstre", "dent_monstre"]   ## un au hasard (document § 6)
+const PROTEGES := {"goutu": "Goutu glisse comme de l'eau ! Il faut la potion plouf."}
+
 static var figes := false    ## mode test et tests : tout le monde s'arrête
 
 ## genre -> réglages : vitesse de promenade, de poursuite, rayon autour de chez soi, attente (s)
@@ -39,6 +48,11 @@ var _temps := 0.0
 var _rng := RandomNumberGenerator.new()
 var _regarde_gauche := false ## le dessin regarde vers la gauche (le hibou qui vole)
 var poursuit := false        ## en train de poursuivre le joueur
+var nom := ""                ## « caspied », « goutu »… (le nom du dessin)
+var vie := VIE
+var ko_jusqua := -1.0        ## en Partie.temps
+var _coeurs: HBoxContainer   ## ses cœurs, au-dessus de lui, quand on le tape
+var _coeurs_jusqua := 0.0
 
 
 ## Le genre d'après le dessin, ou "" s'il ne bouge pas.
@@ -56,6 +70,7 @@ static func genre_de(chemin: String) -> String:
 func preparer(le_main, chemin: String, le_sprite: Sprite2D, la_forme: CollisionShape2D) -> void:
 	main = le_main
 	genre = genre_de(chemin)
+	nom = chemin.get_file().get_basename().replace("_debout", "")
 	maison = position
 	sprite = le_sprite
 	forme = la_forme
@@ -79,10 +94,25 @@ func preparer(le_main, chemin: String, le_sprite: Sprite2D, la_forme: CollisionS
 		forme.disabled = true   # les oiseaux ne bloquent pas : ils s'envolent
 	if genre == "meurtue":
 		_montrer_meurtue(Partie.est_la_nuit())
+	if genre == "monstre":
+		_creer_coeurs()
+		_montrer_si_present()
 
 
 func _physics_process(delta: float) -> void:
-	if figes or main == null:
+	if main == null:
+		return
+	if genre == "monstre":
+		_coeurs.visible = est_ko() or Partie.temps < _coeurs_jusqua
+		if not _montrer_si_present():
+			return
+		if est_ko():
+			_poser("debout", Vector2.ZERO)
+			sprite.rotation = -1.35 + sin(Partie.temps * 3.0) * 0.08   # couché, tout étourdi
+			return
+		if ko_jusqua >= 0.0:
+			_se_relever()
+	if figes:
 		_poser("debout", Vector2.ZERO)
 		return
 	match genre:
@@ -108,7 +138,7 @@ func _avancer(delta: float) -> void:
 	# Le monstre voit le joueur : il le poursuit (sauf si le joueur est loin de chez lui).
 	if genre == "monstre" and main.joueur and not main._dans_maison:
 		var j: Vector2 = main.joueur.global_position
-		if touche(j):
+		if touche(j) and not est_ko():
 			main.touche_par_un_monstre(self)
 			_arrive(r)
 			_attente = RECUL
@@ -205,6 +235,102 @@ func _poser(pose: String, direction: Vector2) -> void:
 		_temps = 0.0
 		sprite.position.y = 0.0
 		z_index = 0
+
+
+# ---------------------------------------------------------------- le combat
+
+func est_ko() -> bool:
+	return ko_jusqua >= 0.0 and Partie.temps < ko_jusqua
+
+
+## Battu, il n'est pas là jusqu'à la nuit suivante (Partie.monstres_absents).
+## Renvoie vrai s'il est là.
+func _montrer_si_present() -> bool:
+	var absent: bool = Partie.temps < float(Partie.monstres_absents.get(nom, -1.0))
+	if absent == visible:
+		visible = not absent
+		if forme:
+			forme.set_deferred("disabled", absent)
+		if not absent:
+			global_position = maison
+			vie = VIE
+			ko_jusqua = -1.0
+			sprite.rotation = 0.0
+			_rafraichir_coeurs()
+	return not absent
+
+
+## Un coup du joueur (A). Renvoie ce qu'on dit au joueur ("" = rien).
+func frapper(force: int, depuis: Vector2) -> String:
+	if genre != "monstre" or not visible or est_ko():
+		return ""
+	if PROTEGES.has(nom):
+		_coeurs_jusqua = Partie.temps + 2.0
+		return PROTEGES[nom]
+	vie = maxi(vie - force, 0)
+	_coeurs_jusqua = Partie.temps + 3.0
+	_rafraichir_coeurs()
+	# Il recule et devient rouge un instant.
+	var recul := (global_position - depuis).normalized() * 120.0
+	move_and_collide(recul)
+	sprite.modulate = Color(1.0, 0.45, 0.45)
+	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.3)
+	_arrive(GENRES[genre])
+	_attente = RECUL
+	if vie == 0:
+		ko_jusqua = Partie.temps + DUREE_KO
+		return "%s est KO ! Lance-lui vite une potion de mort !" % nom.capitalize()
+	return ""
+
+
+func _se_relever() -> void:
+	ko_jusqua = -1.0
+	vie = VIE
+	sprite.rotation = 0.0
+	_rafraichir_coeurs()
+
+
+## Une potion de mort tombe sur lui. Renvoie vrai s'il est battu (il faut qu'il soit KO).
+func battre() -> bool:
+	if not est_ko():
+		return false
+	Partie.monstres_battus[nom] = int(Partie.monstres_battus.get(nom, 0)) + 1
+	Partie.monstres_absents[nom] = Partie.temps + Partie.avant_la_nuit()
+	Partie.ajouter_points(POINTS)
+	var id: String = BUTIN[randi() % BUTIN.size()]
+	Partie.ajouter_ingredient(id)
+	if main.ingredients_monde:
+		main.ingredients_monde.montrer_au_dessus(id)
+	_montrer_si_present()
+	return true
+
+
+func _creer_coeurs() -> void:
+	_coeurs = HBoxContainer.new()
+	_coeurs.name = "Coeurs"
+	_coeurs.add_theme_constant_override("separation", 2)
+	_coeurs.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_coeurs.z_index = 50
+	_coeurs.z_as_relative = false
+	add_child(_coeurs)
+	for k in VIE:
+		var c := TextureRect.new()
+		c.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		c.custom_minimum_size = Vector2(34, 34)
+		c.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_coeurs.add_child(c)
+	_rafraichir_coeurs()
+
+
+func _rafraichir_coeurs() -> void:
+	if _coeurs == null:
+		return
+	for k in VIE:
+		var plein := k < vie
+		(_coeurs.get_child(k) as TextureRect).texture = load(
+			"res://assets/interface/coeur_%s.png" % ("plein" if plein else "vide"))
+	var haut: float = _textures["debout"][1].y
+	_coeurs.position = Vector2(-VIE * 36 / 2.0, -haut - 50.0)
 
 
 ## Meurtue n'est là que la nuit : le jour, il est rentré chez lui (invisible, ne bloque pas).

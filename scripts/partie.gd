@@ -32,6 +32,7 @@ var potion_choisie := ""          ## la potion qu'on va boire (X) ou lancer (Y)
 var effets: Dictionary = {}       ## potion en cours d'effet -> temps de fin
 var pouvoirs: Array[String] = []  ## les effets « pour toujours » (costo, bavardo)
 var obstacles_casses: Array[String] = []   ## murs et rochers cassés par kasso
+var monstres_absents: Dictionary = {}       ## monstre battu -> temps où il revient (la nuit suivante)
 var personnage := "feuille"       ## la feuille ou la pastèque
 var position_joueur = null        ## Vector2 dehors (null = au départ), gardée par la sauvegarde
 var dans_maison := false
@@ -82,6 +83,7 @@ func nouvelle_partie() -> void:
 	effets.clear()
 	pouvoirs.clear()
 	obstacles_casses.clear()
+	monstres_absents.clear()
 	personnage = "feuille"
 	position_joueur = null
 	dans_maison = false
@@ -99,6 +101,7 @@ func vers_dictionnaire() -> Dictionary:
 		"coeurs": coeurs, "coeurs_max": coeurs_max, "points": points,
 		"heure": heure, "temps": temps, "ramasses": ramasses, "potion_choisie": potion_choisie,
 		"effets": effets, "pouvoirs": pouvoirs, "obstacles_casses": obstacles_casses,
+		"monstres_absents": monstres_absents,
 		"personnage": personnage, "dans_maison": dans_maison,
 		"position_joueur": null if position_joueur == null else [position_joueur.x, position_joueur.y],
 	}
@@ -125,6 +128,7 @@ func depuis_dictionnaire(d: Dictionary) -> void:
 	effets = d.get("effets", {})
 	pouvoirs.assign(d.get("pouvoirs", []))
 	obstacles_casses.assign(d.get("obstacles_casses", []))
+	monstres_absents = d.get("monstres_absents", {})
 	personnage = String(d.get("personnage", "feuille"))
 	dans_maison = bool(d.get("dans_maison", false))
 	var p = d.get("position_joueur")
@@ -171,6 +175,24 @@ func charger() -> bool:
 func effacer_sauvegarde() -> void:
 	if FileAccess.file_exists(fichier):
 		DirAccess.remove_absolute(fichier)
+
+
+## Combien de secondes avant le début de la prochaine nuit.
+func avant_la_nuit() -> float:
+	if heure < DUREE_JOUR:
+		return DUREE_JOUR - heure
+	return DUREE_JOUR + DUREE_NUIT - heure + DUREE_JOUR
+
+
+## Des points ; tous les 1000 points, un cœur en plus (document du jeu § 7).
+func ajouter_points(n: int) -> void:
+	var avant := points / 1000
+	points += n
+	var gagnes := points / 1000 - avant
+	if gagnes > 0:
+		coeurs_max += gagnes
+		coeurs += gagnes
+	change.emit()
 
 
 func est_la_nuit() -> bool:

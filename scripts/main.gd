@@ -781,7 +781,11 @@ func _total(d: Dictionary) -> int:
 ## Plus tard : ramasser, parler aux gentils, s'asseoir…
 func agir() -> void:
 	if not _dans_maison:
-		if ingredients_monde:
+		# Un monstre tout près : A le tape. Sinon, A ramasse.
+		var m = monstre_a_portee()
+		if m:
+			taper(m)
+		elif ingredients_monde:
 			ingredients_monde.ramasser_le_plus_proche()
 		return
 	if joueur.position.distance_to(COFFRE) < 230.0:
@@ -800,6 +804,40 @@ func mettre_en_pause() -> void:
 
 
 # ---------------------------------------------------------------- les monstres
+
+const PORTEE_COUP := 240.0      # on tape un monstre à moins de ça (de pieds à pieds)
+const ENTRE_DEUX_COUPS := 0.35  # secondes
+var _dernier_coup := -10.0
+
+
+## Le monstre (là, pas KO) le plus proche à portée de coup, ou null.
+func monstre_a_portee():
+	var meilleur = null
+	var d_min := PORTEE_COUP
+	for o in tri.get_children():
+		if o.get_script() == QuiBouge and o.genre == "monstre" and o.visible and not o.est_ko():
+			var d: float = o.global_position.distance_to(joueur.global_position)
+			if d < d_min:
+				d_min = d
+				meilleur = o
+	return meilleur
+
+
+## Un coup (A) : un cœur de moins pour le monstre, deux avec tapou (« coups 2 fois plus forts »).
+func taper(m) -> void:
+	if Partie.temps - _dernier_coup < ENTRE_DEUX_COUPS:
+		return
+	_dernier_coup = Partie.temps
+	# Le joueur se penche vers le monstre (petit élan).
+	var vers: Vector2 = (m.global_position - joueur.global_position).normalized()
+	if vers.x != 0.0:
+		joueur.sprite.flip_h = vers.x < 0.0
+	var tw: Tween = joueur.sprite.create_tween()
+	tw.tween_property(joueur.sprite, "position:x", vers.x * 30.0, 0.08)
+	tw.tween_property(joueur.sprite, "position:x", 0.0, 0.12)
+	var message: String = m.frapper(2 if Partie.a_effet("tapou") else 1, joueur.global_position)
+	if message != "" and potions:
+		potions.dire(message)
 
 ## Un monstre touche le joueur : un demi-cœur de moins (document du jeu § 7),
 ## puis PROTECTION secondes sans en perdre d'autre. Plus de cœurs : on se réveille à la maison.
