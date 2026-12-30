@@ -2,6 +2,7 @@ extends CharacterBody2D
 ## Les personnages qui bougent tout seuls (demandé par Elena) :
 ##  - les monstres se promènent autour de chez eux ; si le joueur s'approche, ils le
 ##    poursuivent, puis rentrent quand il s'éloigne trop (comme les monstres de Zelda) ;
+##    s'ils le touchent, il perd un demi-cœur (main.touche_par_un_monstre) ;
 ##  - Meurtue ne sort que la nuit, et se promène loin autour de sa maison ;
 ##  - l'oiseau vole de temps en temps (le jour), le hibou la nuit ; le reste du temps, posés ;
 ##  - l'escargot avance tout doucement.
@@ -12,6 +13,7 @@ const VOIR := 480.0          ## le monstre voit le joueur de si près…
 const LAISSE := 1300.0       ## … et le lâche s'il s'éloigne de chez lui de plus que ça
 const SAUTILLE_HAUTEUR := 6.0
 const SAUTILLE_FREQUENCE := 7.0
+const RECUL := 1.2           ## après avoir touché le joueur, le monstre attend un peu
 
 static var figes := false    ## mode test et tests : tout le monde s'arrête
 
@@ -106,6 +108,11 @@ func _avancer(delta: float) -> void:
 	# Le monstre voit le joueur : il le poursuit (sauf si le joueur est loin de chez lui).
 	if genre == "monstre" and main.joueur and not main._dans_maison:
 		var j: Vector2 = main.joueur.global_position
+		if touche(j):
+			main.touche_par_un_monstre(self)
+			_arrive(r)
+			_attente = RECUL
+			return
 		if global_position.distance_to(j) < VOIR and maison.distance_to(j) < LAISSE:
 			poursuit = true
 			_cible = j
@@ -135,6 +142,15 @@ func _avancer(delta: float) -> void:
 	else:
 		_coince = 0.0
 	_poser("bouge", vers)
+
+
+## Le monstre touche-t-il le joueur (ses pieds contre les pieds du joueur) ?
+func touche(j: Vector2) -> bool:
+	var t: Vector2 = _textures["debout"][0].get_size()
+	var rx := t.x * 0.45 + 85.0
+	var ry := t.y * 0.25 + 45.0
+	var d := j - global_position
+	return (d.x * d.x) / (rx * rx) + (d.y * d.y) / (ry * ry) < 1.0
 
 
 func _arrive(r: Dictionary) -> void:

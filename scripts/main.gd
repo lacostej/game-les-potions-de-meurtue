@@ -86,6 +86,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_sauvegarde_auto(delta)
+	# Après un coup : le joueur clignote tant qu'il est protégé.
+	if joueur:
+		var protege := Partie.temps < _protege_jusqua
+		joueur.modulate.a = (0.35 if fmod(Partie.temps, 0.25) < 0.125 else 1.0) if protege else 1.0
 	# Le jour et la nuit (Partie.clarte : 1 le jour, 0 la nuit).
 	nuit.color = Color.WHITE.lerp(COULEUR_NUIT, 1.0 - Partie.clarte())
 	if bandeau.visible:
@@ -106,6 +110,8 @@ func _placer_boutons_haut() -> void:
 
 const DEPLACEMENTS := ["gauche", "droite", "haut", "bas"]
 var _js_relacher   # garde le rappel JavaScript en vie (version Web)
+var _protege_jusqua := 0.0      # après un coup de monstre, Partie.temps jusqu'où on ne perd plus de cœur
+const PROTECTION := 2.0         # secondes
 var _a_sauver := false          # quelque chose a changé : sauvegarder bientôt
 var _depuis_sauvegarde := 0.0   # secondes depuis la dernière sauvegarde
 const SAUVER_TOUTES_LES := 5.0  # même sans changement (l'heure, la position)
@@ -791,6 +797,32 @@ func mettre_en_pause() -> void:
 		return
 	sauver_la_partie()
 	add_child(EcranPause.new())
+
+
+# ---------------------------------------------------------------- les monstres
+
+## Un monstre touche le joueur : un demi-cœur de moins (document du jeu § 7),
+## puis PROTECTION secondes sans en perdre d'autre. Plus de cœurs : on se réveille à la maison.
+func touche_par_un_monstre(_monstre) -> void:
+	if Partie.temps < _protege_jusqua or _en_transition or _dans_maison:
+		return
+	_protege_jusqua = Partie.temps + PROTECTION
+	var avant := Partie.coeurs
+	Partie.perdre_coeur(0.5)
+	if Partie.coeurs < avant and Partie.coeurs <= 0.0:
+		_se_reveiller_a_la_maison()
+
+
+## Plus de cœurs (document du jeu § 7) : on se réveille chez soi, sans rien perdre.
+## (Le lit est à l'étage, qu'on ne peut pas encore visiter : en attendant, au rez-de-chaussée.)
+func _se_reveiller_a_la_maison() -> void:
+	await _fondu_noir()
+	Partie.coeurs = Partie.coeurs_max
+	Partie.change.emit()
+	_mettre_dans_maison()
+	await _fondu_clair()
+	if potions:
+		potions.dire("Tu te réveilles à la maison.")
 
 
 # ---------------------------------------------------------------- sauvegarde

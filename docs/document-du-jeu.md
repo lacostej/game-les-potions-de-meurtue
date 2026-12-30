@@ -60,7 +60,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Sa **maison** : ronde et jaune avec des cornes rouges (dessinée sur la carte).
 
 ### Les petits monstres (créés par Meurtue)
-**Un monstre par zone** (décidé). **Ils bougent** (fait, demandé par Elena) : chacun se promène autour de chez lui ; si on s'approche, il nous **poursuit**, et il rentre si on s'éloigne trop de chez lui (comme dans Zelda ; choix de Claude, à confirmer par Elena). Pour l'instant, toucher un monstre ne fait pas encore perdre de cœur. Quand on bat un monstre, il **revient** plus tard (Meurtue en laisse chaque nuit), mais **sans chapeau** : il refait des bêtises et laisse encore des ingrédients (décidé).
+**Un monstre par zone** (décidé). **Ils bougent** (fait, demandé par Elena) : chacun se promène autour de chez lui ; si on s'approche, il nous **poursuit**, et il rentre si on s'éloigne trop de chez lui (comme dans Zelda ; choix de Claude, à confirmer par Elena). Quand on bat un monstre, il **revient** plus tard (Meurtue en laisse chaque nuit), mais **sans chapeau** : il refait des bêtises et laisse encore des ingrédients (décidé).
 
 | Nom | Zone | Description | Dessins |
 |---|---|---|---|
@@ -271,10 +271,10 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 ## 7. Vie, points et combats
 
 - **4 petits cœurs** au départ (comme Zelda).
-- On perd **un demi-cœur** en touchant un monstre.
+- On perd **un demi-cœur** en touchant un monstre (fait). Ensuite, pendant 2 secondes, le personnage clignote et ne peut pas perdre d'autre cœur.
 - **Pour tuer un monstre** (décidé) : il faut **boire une potion de force** 💪, puis **lancer une potion de mort** ☠️ sur lui. On gagne des **points**, et le monstre laisse **au hasard** un de ces ingrédients : œil d'araignée, poil de monstre ou dent de monstre (décidé).
 - **1000 points = 1 cœur en plus**.
-- **Quand on n'a plus de cœurs** (décidé) : on **se réveille dans son lit**, sans rien perdre. Comme ça, on n'est jamais bloqué.
+- **Quand on n'a plus de cœurs** (décidé) : on **se réveille dans son lit**, sans rien perdre. Comme ça, on n'est jamais bloqué. (Fait ; en attendant qu'on puisse monter à l'étage, on se réveille au rez-de-chaussée.)
 - Pour regagner des cœurs perdus : **manger** (poisson, baies…), **se soigner, dormir** (ou s'asseoir, proposition).
 
 ## 8. La nuit

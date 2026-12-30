@@ -64,8 +64,25 @@ func _tester() -> void:
 	var avant: float = goutu.global_position.distance_to(main.joueur.global_position)
 	await _attendre(1.0)
 	var apres: float = goutu.global_position.distance_to(main.joueur.global_position)
-	verifier(goutu.poursuit and apres < avant - 50.0, "Goutu poursuit le joueur (%d → %d px)" % [avant, apres])
+	verifier(apres < avant - 50.0, "Goutu poursuit le joueur (%d → %d px)" % [avant, apres])
 	verifier(apres > 60.0, "mais il ne passe pas à travers lui")
+
+	# Goutu touche le joueur : un demi-cœur de moins, puis on est protégé un moment.
+	main._protege_jusqua = 0.0
+	P.coeurs = 4.0
+	main.aller_a(goutu.global_position + Vector2(-150, 0))
+	await _attendre(0.5)
+	verifier(is_equal_approx(P.coeurs, 3.5), "Goutu nous touche : un demi-cœur de moins (%s)" % P.coeurs)
+	await _attendre(1.0)
+	verifier(is_equal_approx(P.coeurs, 3.5), "pendant un moment, on ne perd pas d'autre cœur")
+	# Plus de cœurs : on se réveille à la maison, cœurs pleins.
+	main._protege_jusqua = 0.0
+	P.coeurs = 0.5
+	main.aller_a(goutu.global_position + Vector2(-150, 0))
+	await _attendre(2.0)
+	verifier(main._dans_maison and is_equal_approx(P.coeurs, P.coeurs_max), "plus de cœurs : on se réveille à la maison, cœurs pleins")
+	main.aller_a(Vector2(10483, 4800))
+	main._protege_jusqua = 0.0
 
 	# Loin de chez Goutu, il ne poursuit plus.
 	main.aller_a(goutu.maison + Vector2(QB.LAISSE + 200, 0))
