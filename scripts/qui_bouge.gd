@@ -16,10 +16,10 @@ const SAUTILLE_FREQUENCE := 7.0
 const RECUL := 1.2           ## après avoir touché le joueur, le monstre attend un peu
 
 ## Le combat (choix d'Elena : les monstres ont des cœurs).
-## Chaque coup (A) lui enlève un cœur, deux avec tapou. Sans cœurs, il est KO un moment :
-## une potion de mort lancée sur lui le bat. Battu, il revient la nuit suivante.
+## Chaque coup (A) lui enlève un cœur, deux avec tapou. Sans cœurs, il est battu
+## (« quand ils sont KO, ils sont morts »). Une potion de mort lancée sur lui le bat
+## tout de suite. Battu, il revient la nuit suivante.
 const VIE := 3
-const DUREE_KO := 10.0
 const POINTS := 100
 const BUTIN := ["oeil_araignee", "poil_monstre", "dent_monstre"]   ## un au hasard (document § 6)
 const PROTEGES := {"goutu": "Goutu glisse comme de l'eau ! Il faut la potion plouf."}
@@ -50,7 +50,6 @@ var _regarde_gauche := false ## le dessin regarde vers la gauche (le hibou qui v
 var poursuit := false        ## en train de poursuivre le joueur
 var nom := ""                ## « caspied », « goutu »… (le nom du dessin)
 var vie := VIE
-var ko_jusqua := -1.0        ## en Partie.temps
 var _coeurs: HBoxContainer   ## ses cœurs, au-dessus de lui, quand on le tape
 var _coeurs_jusqua := 0.0
 
@@ -103,15 +102,9 @@ func _physics_process(delta: float) -> void:
 	if main == null:
 		return
 	if genre == "monstre":
-		_coeurs.visible = est_ko() or Partie.temps < _coeurs_jusqua
+		_coeurs.visible = Partie.temps < _coeurs_jusqua
 		if not _montrer_si_present():
 			return
-		if est_ko():
-			_poser("debout", Vector2.ZERO)
-			sprite.rotation = -1.35 + sin(Partie.temps * 3.0) * 0.08   # couché, tout étourdi
-			return
-		if ko_jusqua >= 0.0:
-			_se_relever()
 	if figes:
 		_poser("debout", Vector2.ZERO)
 		return
@@ -138,7 +131,7 @@ func _avancer(delta: float) -> void:
 	# Le monstre voit le joueur : il le poursuit (sauf si le joueur est loin de chez lui).
 	if genre == "monstre" and main.joueur and not main._dans_maison:
 		var j: Vector2 = main.joueur.global_position
-		if touche(j) and not est_ko():
+		if touche(j):
 			main.touche_par_un_monstre(self)
 			_arrive(r)
 			_attente = RECUL
@@ -239,10 +232,6 @@ func _poser(pose: String, direction: Vector2) -> void:
 
 # ---------------------------------------------------------------- le combat
 
-func est_ko() -> bool:
-	return ko_jusqua >= 0.0 and Partie.temps < ko_jusqua
-
-
 ## Battu, il n'est pas là jusqu'à la nuit suivante (Partie.monstres_absents).
 ## Renvoie vrai s'il est là.
 func _montrer_si_present() -> bool:
@@ -254,15 +243,13 @@ func _montrer_si_present() -> bool:
 		if not absent:
 			global_position = maison
 			vie = VIE
-			ko_jusqua = -1.0
-			sprite.rotation = 0.0
 			_rafraichir_coeurs()
 	return not absent
 
 
 ## Un coup du joueur (A). Renvoie ce qu'on dit au joueur ("" = rien).
 func frapper(force: int, depuis: Vector2) -> String:
-	if genre != "monstre" or not visible or est_ko():
+	if genre != "monstre" or not visible:
 		return ""
 	if PROTEGES.has(nom):
 		_coeurs_jusqua = Partie.temps + 2.0
@@ -278,21 +265,15 @@ func frapper(force: int, depuis: Vector2) -> String:
 	_arrive(GENRES[genre])
 	_attente = RECUL
 	if vie == 0:
-		ko_jusqua = Partie.temps + DUREE_KO
-		return "%s est KO ! Lance-lui vite une potion de mort !" % nom.capitalize()
+		battre()
+		return "Bravo ! Tu as battu %s !" % nom.capitalize()
 	return ""
 
 
-func _se_relever() -> void:
-	ko_jusqua = -1.0
-	vie = VIE
-	sprite.rotation = 0.0
-	_rafraichir_coeurs()
-
-
-## Une potion de mort tombe sur lui. Renvoie vrai s'il est battu (il faut qu'il soit KO).
+## Battu (plus de cœurs, ou une potion de mort) : points, un ingrédient, et il part
+## jusqu'à la nuit suivante. Renvoie false si on ne peut pas le battre (Goutu sans plouf).
 func battre() -> bool:
-	if not est_ko():
+	if genre != "monstre" or not visible or PROTEGES.has(nom):
 		return false
 	Partie.monstres_battus[nom] = int(Partie.monstres_battus.get(nom, 0)) + 1
 	Partie.monstres_absents[nom] = Partie.temps + Partie.avant_la_nuit()

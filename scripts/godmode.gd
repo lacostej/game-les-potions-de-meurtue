@@ -331,7 +331,7 @@ func aller_voir_goutu() -> void:
 			scene.aller_a(g.global_position + Vector2(-700, 0))
 
 
-## Le monstre le plus proche n'a plus de cœurs : on peut lui lancer une potion de mort.
+## Battre le monstre le plus proche (comme s'il n'avait plus de cœurs).
 func monstre_ko() -> void:
 	var scene := get_tree().current_scene
 	if scene == null or not ("tri" in scene) or scene.tri == null:
@@ -343,9 +343,7 @@ func monstre_ko() -> void:
 					< meilleur.global_position.distance_to(scene.joueur.global_position):
 				meilleur = o
 	if meilleur:
-		meilleur.vie = 0
-		meilleur.ko_jusqua = Partie.temps + meilleur.DUREE_KO
-		meilleur._rafraichir_coeurs()
+		meilleur.battre()
 
 
 ## Les monstres battus reviennent tout de suite.
@@ -400,7 +398,7 @@ func _creer_menu() -> void:
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
 		["Personnages", [["Arrêter / faire bouger", basculer_personnages], ["Aller voir Goutu", aller_voir_goutu],
-			["Monstre le plus proche KO", monstre_ko], ["Les monstres reviennent", monstres_reviennent]]],
+			["Battre le monstre le plus proche", monstre_ko], ["Les monstres reviennent", monstres_reviennent]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],
 		["Potions", [["3 de chaque potion", donner_potions], ["Plus d'effets", finir_effets], ["Crédits", montrer_credits]]],
 		["Commandes", [["Joystick et boutons X Y A B", basculer_tactile], ["Pause", mettre_pause], ["Plein écran", plein_ecran]]],

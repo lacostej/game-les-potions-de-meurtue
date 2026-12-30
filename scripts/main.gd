@@ -810,12 +810,12 @@ const ENTRE_DEUX_COUPS := 0.35  # secondes
 var _dernier_coup := -10.0
 
 
-## Le monstre (là, pas KO) le plus proche à portée de coup, ou null.
+## Le monstre (là, pas battu) le plus proche à portée de coup, ou null.
 func monstre_a_portee():
 	var meilleur = null
 	var d_min := PORTEE_COUP
 	for o in tri.get_children():
-		if o.get_script() == QuiBouge and o.genre == "monstre" and o.visible and not o.est_ko():
+		if o.get_script() == QuiBouge and o.genre == "monstre" and o.visible:
 			var d: float = o.global_position.distance_to(joueur.global_position)
 			if d < d_min:
 				d_min = d
