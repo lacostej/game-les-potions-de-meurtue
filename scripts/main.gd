@@ -10,6 +10,7 @@ const CommandesTactiles := preload("res://scripts/commandes_tactiles.gd")
 const TexteElena := preload("res://scripts/texte_elena.gd")
 const IngredientsMonde := preload("res://scripts/ingredients_monde.gd")
 const CartePeinte := preload("res://scripts/carte_peinte.gd")
+const QuiBouge := preload("res://scripts/qui_bouge.gd")
 const Potions := preload("res://scripts/potions.gd")
 ## Le poké-coffre du rez-de-chaussée, à côté de la table (ses pieds, dans le dessin de la pièce).
 const COFFRE := Vector2(1490, 1090)
@@ -415,7 +416,10 @@ func cle_objet(o: Node2D) -> String:
 
 func _creer_objet(o: Dictionary) -> Node2D:
 	var chemin: String = o["texture"]
-	var racine := Node2D.new()
+	# Les monstres, Meurtue et les animaux bougent tout seuls (scripts/qui_bouge.gd).
+	var bouge: bool = o["type"] == "personnage" and QuiBouge.genre_de(chemin) != "" \
+		and not o.get("immobile", false)
+	var racine: Node2D = QuiBouge.new() if bouge else Node2D.new()
 	racine.name = chemin.get_file().get_basename()
 	racine.position = Vector2(o["x"], o["y"])   # = les pieds de l'objet
 
@@ -437,7 +441,16 @@ func _creer_objet(o: Dictionary) -> Node2D:
 			var b: Array = o.get("bloque", [-t.x * 0.45, -t.y * 0.25, t.x * 0.9, t.y * 0.25])
 			racine.add_child(_obstacle_rect("Bloque", Rect2(b[0], b[1], b[2], b[3])))
 		"personnage":
-			racine.add_child(_obstacle_personnage("Bloque", sprite.texture.get_size()))
+			var corps := _obstacle_personnage("Bloque", sprite.texture.get_size())
+			if bouge:
+				# Il bouge : c'est lui-même qui bloque (CharacterBody2D), avec la même forme.
+				var forme: CollisionShape2D = corps.get_child(0)
+				corps.remove_child(forme)
+				corps.free()
+				racine.add_child(forme)
+				racine.preparer(self, chemin, sprite, forme)
+			else:
+				racine.add_child(corps)
 		_:
 			pass   # décor : on passe devant ou derrière
 	return racine

@@ -316,6 +316,21 @@ func basculer_essai_lettres() -> void:
 	_essai_lettres.add_child(t2)
 
 
+## Les monstres, Meurtue et les animaux s'arrêtent (ou repartent) : scripts/qui_bouge.gd.
+func basculer_personnages() -> void:
+	var qb = load("res://scripts/qui_bouge.gd")
+	qb.figes = not qb.figes
+
+
+## Se mettre près de Goutu pour le voir se promener et poursuivre.
+func aller_voir_goutu() -> void:
+	var scene := get_tree().current_scene
+	if scene and "tri" in scene and scene.tri:
+		var g = scene.tri.get_node_or_null("goutu_debout")
+		if g:
+			scene.aller_a(g.global_position + Vector2(-700, 0))
+
+
 func nouvelle_partie() -> void:
 	var scene := get_tree().current_scene
 	if scene and scene.has_method("nouvelle_partie"):
@@ -361,6 +376,7 @@ func _creer_menu() -> void:
 		["Carte", [["Peindre la carte", peindre_la_carte], ["Carte d'origine", carte_d_origine]]],
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
+		["Personnages", [["Arrêter / faire bouger", basculer_personnages], ["Aller voir Goutu", aller_voir_goutu]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],
 		["Potions", [["3 de chaque potion", donner_potions], ["Plus d'effets", finir_effets], ["Crédits", montrer_credits]]],
 		["Commandes", [["Joystick et boutons X Y A B", basculer_tactile], ["Pause", mettre_pause], ["Plein écran", plein_ecran]]],

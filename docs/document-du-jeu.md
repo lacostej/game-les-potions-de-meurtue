@@ -54,12 +54,13 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Au début du jeu, il **vole les chapeaux noirs des gentils** et **presque toutes les pages du livre des potions** (voir « Les gentils »).
 - **Vole des potions** (dessin : il tient une potion volée) : **la nuit**, sur les **étagères** de la maison, **seulement si on n'est pas à la maison** (décidé).
 - On ne sait pas où il est et on ne le voit pas au début.
+- **Il ne sort que la nuit** (fait) : il se promène loin autour de sa maison ; le jour, il est rentré chez lui.
 - Il vient **la nuit** : il casse le jardin, la forêt, et laisse des **petits monstres** qui font aussi des bêtises.
 - Il **ne casse pas la maison si on y est**, seulement si on n'y est pas.
 - Sa **maison** : ronde et jaune avec des cornes rouges (dessinée sur la carte).
 
 ### Les petits monstres (créés par Meurtue)
-**Un monstre par zone** (décidé). Quand on bat un monstre, il **revient** plus tard (Meurtue en laisse chaque nuit), mais **sans chapeau** : il refait des bêtises et laisse encore des ingrédients (décidé).
+**Un monstre par zone** (décidé). **Ils bougent** (fait, demandé par Elena) : chacun se promène autour de chez lui ; si on s'approche, il nous **poursuit**, et il rentre si on s'éloigne trop de chez lui (comme dans Zelda ; choix de Claude, à confirmer par Elena). Pour l'instant, toucher un monstre ne fait pas encore perdre de cœur. Quand on bat un monstre, il **revient** plus tard (Meurtue en laisse chaque nuit), mais **sans chapeau** : il refait des bêtises et laisse encore des ingrédients (décidé).
 
 | Nom | Zone | Description | Dessins |
 |---|---|---|---|
@@ -341,6 +342,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Potions** : 3 de chaque potion, arrêter tous les effets, la page des crédits.
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
+- **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
 
@@ -367,7 +369,7 @@ Une page de crédits, depuis la pause :
 4. **La carte** : premier essai fait (6 × 8 écrans, zones, chemin, rivière, maisons, gentils, monstres, animaux ; voir § 9) — **à tester avec Elena**. Reste : les ingrédients à ramasser, les bords entre les zones, la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes : clavier, manette, et sur tablette ou téléphone un **joystick visible** à l'écran et les boutons **X, Y, A, B** (décidé). Les boutons : **A** agir (ramasser, parler, entrer, s'asseoir), **B** retour (fermer, se relever), **X** boire, **Y** lancer (décidé). On **ramasse avec A** (décidé). Au clavier : Espace ou E, Échap, X, C ; pause P ou Échap ; plein écran F11 (fait).
 6. **Les potions, le sac et le livre** : l'écran de la table, ramasser et ranger dans le coffre sont faits (voir § 4 et § 5) ; l'utilisation des potions aussi (§ 6) ; reste : le lait pourri du frigo (quand l'étage sera jouable), le miel de l'ours et les plumes (contre des baies), les ingrédients des monstres.
-7. **Les combats et les monstres** : comment on tape, comment les monstres bougent, points et cœurs.
+7. **Les combats et les monstres** : comment on tape, points et cœurs. Les monstres, Meurtue et les animaux **bougent** déjà (fait : promenade, poursuite ; l'oiseau vole le jour, le hibou la nuit, l'escargot avance tout doucement).
 8. **Le jour, la nuit et Meurtue** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtue casse, monstres de la nuit, réparation.
 9. *(Plus tard)* **Le multijoueur** : on commence avec un seul joueur. Déjà décidé pour plus tard : **écran partagé** (une moitié d'écran par joueur), **chaque joueur a son sac**, et ils peuvent **vivre dans la même maison**.
 10. **La musique et les sons** : une musique par zone ? La nuit ? Sons des potions, des pas, des portes… Elena pourrait enregistrer des sons ou des petites mélodies.

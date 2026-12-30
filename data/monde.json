@@ -371,6 +371,12 @@
    "type": "personnage"
   },
   {
+   "texture": "personnages/meurtue/debout.png",
+   "x": 1700,
+   "y": 2150,
+   "type": "personnage"
+  },
+  {
    "texture": "personnages/monstres/caspied_debout.png",
    "x": 5200,
    "y": 3400,

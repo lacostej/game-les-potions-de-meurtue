@@ -1,0 +1,90 @@
+extends SceneTree
+## Test automatique des personnages qui bougent (scripts/qui_bouge.gd) :
+##   godot --headless --path . --script res://tests/test_qui_bouge.gd -- --godmode
+## Vérifie : les monstres se promènent autour de chez eux, poursuivent le joueur qui
+## s'approche et le lâchent s'il est loin de chez eux ; Meurtue ne sort que la nuit ;
+## l'oiseau vole le jour, le hibou reste posé ; « Arrêter » les fige.
+
+var main
+var P
+var QB
+var echecs := 0
+
+
+func _initialize() -> void:
+	P = root.get_node("Partie")
+	P.nouvelle_partie()
+	QB = load("res://scripts/qui_bouge.gd")
+	QB.figes = false
+	main = load("res://scenes/main.tscn").instantiate()
+	root.add_child(main)
+	current_scene = main
+	_tester.call_deferred()
+
+
+func verifier(condition: bool, message: String) -> void:
+	print(("OK     " if condition else "ÉCHEC  ") + message)
+	if not condition:
+		echecs += 1
+
+
+func _attendre(secondes: float) -> void:
+	await create_timer(secondes, true, true).timeout   # en temps physique
+
+
+func _tester() -> void:
+	await physics_frame
+	var caspied = main.tri.get_node("caspied_debout")
+	var goutu = main.tri.get_node("goutu_debout")
+	var meurtue = main.tri.get_node("debout")
+	var oiseau = main.tri.get_node("oiseau")
+	var hibou = main.tri.get_node("hibou")
+	var noi = main.tri.get_node("noi")
+	verifier([caspied, goutu, meurtue, oiseau, hibou].all(func(n): return n.get_script() == QB), "monstres, Meurtue et animaux bougent tout seuls")
+	verifier(noi.get_script() != QB, "les gentils restent sur place")
+
+	# On éloigne le joueur et on accélère le temps : les monstres se promènent.
+	main.aller_a(Vector2(10483, 4800))
+	P.heure = 60.0
+	P.vitesse_temps = 4.0
+	await _attendre(6.0)
+	var loin: float = caspied.global_position.distance_to(caspied.maison)
+	verifier(loin > 20.0, "Caspied se promène (%d px de chez lui)" % loin)
+	verifier(loin < QB.GENRES["monstre"]["rayon"] + 60.0, "sans trop s'éloigner de chez lui")
+	verifier(oiseau.sprite.texture.resource_path.ends_with("oiseau_vole.png") or oiseau.global_position.distance_to(oiseau.maison) > 20.0,
+		"l'oiseau a volé, le jour")
+	verifier(hibou.global_position.distance_to(hibou.maison) < 1.0 and hibou.sprite.texture.resource_path.ends_with("hibou.png"),
+		"le hibou reste posé le jour")
+	verifier(not meurtue.visible and meurtue.forme.disabled, "le jour, Meurtue est rentré chez lui")
+	P.vitesse_temps = 1.0
+
+	# Le joueur s'approche de Goutu : Goutu le poursuit.
+	main.aller_a(goutu.global_position + Vector2(-350, 0))
+	await _attendre(0.2)
+	var avant: float = goutu.global_position.distance_to(main.joueur.global_position)
+	await _attendre(1.0)
+	var apres: float = goutu.global_position.distance_to(main.joueur.global_position)
+	verifier(goutu.poursuit and apres < avant - 50.0, "Goutu poursuit le joueur (%d → %d px)" % [avant, apres])
+	verifier(apres > 60.0, "mais il ne passe pas à travers lui")
+
+	# Loin de chez Goutu, il ne poursuit plus.
+	main.aller_a(goutu.maison + Vector2(QB.LAISSE + 200, 0))
+	goutu.global_position = main.joueur.global_position + Vector2(-300, 0)
+	await _attendre(0.3)
+	verifier(not goutu.poursuit, "trop loin de chez lui : Goutu lâche le joueur")
+
+	# La nuit, Meurtue sort.
+	P.heure = P.DUREE_JOUR + 100.0
+	await _attendre(0.3)
+	verifier(meurtue.visible and not meurtue.forme.disabled, "la nuit, Meurtue sort")
+
+	# Arrêter tout le monde (mode test).
+	root.get_node("Godmode").basculer_personnages()
+	var c0: Vector2 = caspied.global_position
+	await _attendre(1.0)
+	verifier(QB.figes and caspied.global_position == c0, "« Arrêter » : tout le monde s'arrête")
+	root.get_node("Godmode").basculer_personnages()
+	verifier(not QB.figes, "et ils repartent")
+
+	print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
+	quit(1 if echecs > 0 else 0)

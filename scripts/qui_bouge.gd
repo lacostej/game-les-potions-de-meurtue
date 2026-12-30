@@ -1,0 +1,201 @@
+extends CharacterBody2D
+## Les personnages qui bougent tout seuls (demandé par Elena) :
+##  - les monstres se promènent autour de chez eux ; si le joueur s'approche, ils le
+##    poursuivent, puis rentrent quand il s'éloigne trop (comme les monstres de Zelda) ;
+##  - Meurtue ne sort que la nuit, et se promène loin autour de sa maison ;
+##  - l'oiseau vole de temps en temps (le jour), le hibou la nuit ; le reste du temps, posés ;
+##  - l'escargot avance tout doucement.
+## Créé par scripts/main.gd (_creer_objet) pour ces dessins ; les gentils ne bougent pas.
+## Les dessins regardent vers la droite (miroir quand on va à gauche), sauf le hibou qui vole.
+
+const VOIR := 480.0          ## le monstre voit le joueur de si près…
+const LAISSE := 1300.0       ## … et le lâche s'il s'éloigne de chez lui de plus que ça
+const SAUTILLE_HAUTEUR := 6.0
+const SAUTILLE_FREQUENCE := 7.0
+
+static var figes := false    ## mode test et tests : tout le monde s'arrête
+
+## genre -> réglages : vitesse de promenade, de poursuite, rayon autour de chez soi, attente (s)
+const GENRES := {
+	"monstre": {"vitesse": 110.0, "poursuite": 200.0, "rayon": 650.0, "attente": [1.0, 3.5]},
+	"meurtue": {"vitesse": 130.0, "poursuite": 0.0, "rayon": 2600.0, "attente": [2.0, 5.0]},
+	"oiseau": {"vitesse": 280.0, "poursuite": 0.0, "rayon": 1000.0, "attente": [4.0, 10.0]},
+	"hibou": {"vitesse": 240.0, "poursuite": 0.0, "rayon": 900.0, "attente": [4.0, 10.0]},
+	"escargot": {"vitesse": 14.0, "poursuite": 0.0, "rayon": 160.0, "attente": [3.0, 8.0]},
+}
+
+var main
+var genre := "monstre"
+var maison: Vector2          ## d'où il part et où il revient
+var sprite: Sprite2D
+var forme: CollisionShape2D
+var _textures := {}          ## pose -> [texture, pieds]
+var _cible := Vector2.INF
+var _attente := 0.0
+var _coince := 0.0
+var _temps := 0.0
+var _rng := RandomNumberGenerator.new()
+var _regarde_gauche := false ## le dessin regarde vers la gauche (le hibou qui vole)
+var poursuit := false        ## en train de poursuivre le joueur
+
+
+## Le genre d'après le dessin, ou "" s'il ne bouge pas.
+static func genre_de(chemin: String) -> String:
+	if chemin.begins_with("personnages/monstres/"):
+		return "monstre"
+	if chemin.begins_with("personnages/meurtue/"):
+		return "meurtue"
+	for g in ["oiseau", "hibou", "escargot"]:
+		if chemin == "personnages/animaux/%s.png" % g:
+			return g
+	return ""
+
+
+func preparer(le_main, chemin: String, le_sprite: Sprite2D, la_forme: CollisionShape2D) -> void:
+	main = le_main
+	genre = genre_de(chemin)
+	maison = position
+	sprite = le_sprite
+	forme = la_forme
+	_rng.seed = hash(chemin + str(position))   # chacun a sa façon de se promener, toujours la même
+	_attente = _rng.randf_range(0.0, 2.0)
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	# Les poses : « debout » et « court » (monstres, Meurtue) ; posé et « vole » (oiseaux).
+	var debout := chemin
+	var bouge := chemin
+	if genre in ["monstre", "meurtue"]:
+		bouge = chemin.replace("debout", "court")
+	elif genre in ["oiseau", "hibou"]:
+		bouge = chemin.replace(".png", "_vole.png")
+	for pose in [["debout", debout], ["bouge", bouge]]:
+		var p: String = pose[1]
+		if not ResourceLoader.exists("res://assets/" + p) or not main.manifest.has(p):
+			p = chemin
+		var info: Dictionary = main.manifest[p]
+		_textures[pose[0]] = [load("res://assets/" + p), Vector2(info["pieds"][0], info["pieds"][1])]
+	if genre in ["oiseau", "hibou"] and forme:
+		forme.disabled = true   # les oiseaux ne bloquent pas : ils s'envolent
+	if genre == "meurtue":
+		_montrer_meurtue(Partie.est_la_nuit())
+
+
+func _physics_process(delta: float) -> void:
+	if figes or main == null:
+		_poser("debout", Vector2.ZERO)
+		return
+	match genre:
+		"meurtue":
+			var nuit := Partie.est_la_nuit()
+			if nuit != visible:
+				_montrer_meurtue(nuit)
+			if not nuit:
+				return
+		"oiseau", "hibou":
+			# L'oiseau vole le jour, le hibou la nuit ; sinon ils restent posés.
+			var reveille := Partie.est_la_nuit() == (genre == "hibou")
+			if not reveille and _cible == Vector2.INF:
+				_poser("debout", Vector2.ZERO)
+				return
+	_avancer(delta)
+
+
+func _avancer(delta: float) -> void:
+	var r: Dictionary = GENRES[genre]
+	var vitesse: float = r["vitesse"]
+	poursuit = false
+	# Le monstre voit le joueur : il le poursuit (sauf si le joueur est loin de chez lui).
+	if genre == "monstre" and main.joueur and not main._dans_maison:
+		var j: Vector2 = main.joueur.global_position
+		if global_position.distance_to(j) < VOIR and maison.distance_to(j) < LAISSE:
+			poursuit = true
+			_cible = j
+			vitesse = r["poursuite"]
+			_attente = 0.0
+	if _cible == Vector2.INF:
+		_attente -= delta * Partie.vitesse_temps
+		_poser("debout", Vector2.ZERO)
+		if _attente <= 0.0:
+			_cible = _nouvelle_cible(r["rayon"])
+		return
+	var vers := _cible - global_position
+	if vers.length() < 12.0:
+		_arrive(r)
+		return
+	velocity = vers.normalized() * vitesse * Partie.vitesse_temps
+	var avant := global_position
+	if genre in ["oiseau", "hibou"]:
+		global_position += velocity * delta   # en l'air : rien ne bloque
+	else:
+		move_and_slide()
+	# Coincé contre quelque chose (l'eau, un arbre, le joueur…) : on va ailleurs.
+	if global_position.distance_to(avant) < vitesse * delta * 0.25:
+		_coince += delta
+		if _coince > 0.6 and not poursuit:
+			_arrive(r)
+	else:
+		_coince = 0.0
+	_poser("bouge", vers)
+
+
+func _arrive(r: Dictionary) -> void:
+	_cible = Vector2.INF
+	_coince = 0.0
+	velocity = Vector2.ZERO
+	_attente = _rng.randf_range(r["attente"][0], r["attente"][1])
+
+
+## Un endroit au hasard autour de chez lui, où on peut aller (pas dans l'eau, dans le monde).
+func _nouvelle_cible(rayon: float) -> Vector2:
+	for essai in 12:
+		var p := maison + Vector2.from_angle(_rng.randf() * TAU) * rayon * sqrt(_rng.randf())
+		if not Rect2(Vector2(100, 100), main._taille() - Vector2(200, 200)).has_point(p):
+			continue
+		if genre in ["oiseau", "hibou"] and _bloque_ici(p):
+			continue   # ne pas se poser sur l'eau
+		return p
+	return maison
+
+
+func _bloque_ici(p: Vector2) -> bool:
+	var q := PhysicsPointQueryParameters2D.new()
+	q.position = p
+	for res in get_world_2d().direct_space_state.intersect_point(q, 4):
+		if res["collider"] is StaticBody2D:
+			return true
+	return false
+
+
+## Change de dessin, se retourne et sautille quand il bouge.
+func _poser(pose: String, direction: Vector2) -> void:
+	var t: Array = _textures[pose]
+	var tex: Texture2D = t[0]
+	if sprite.texture != tex:
+		sprite.texture = tex
+	_regarde_gauche = genre == "hibou" and pose == "bouge"
+	if direction.x != 0.0:
+		sprite.flip_h = (direction.x < 0.0) != _regarde_gauche
+	var pieds: Vector2 = t[1]
+	if sprite.flip_h:
+		pieds.x = tex.get_width() - pieds.x
+	sprite.offset = -pieds
+	if pose == "bouge" and genre != "escargot":
+		_temps += get_physics_process_delta_time()
+		if genre in ["oiseau", "hibou"]:
+			sprite.position.y = -40.0 - sin(_temps * 5.0) * 10.0   # il vole un peu au-dessus du sol
+			z_index = 40
+		else:
+			sprite.position.y = -absf(sin(_temps * PI * SAUTILLE_FREQUENCE)) * SAUTILLE_HAUTEUR
+	else:
+		_temps = 0.0
+		sprite.position.y = 0.0
+		z_index = 0
+
+
+## Meurtue n'est là que la nuit : le jour, il est rentré chez lui (invisible, ne bloque pas).
+func _montrer_meurtue(nuit: bool) -> void:
+	visible = nuit
+	if forme:
+		forme.set_deferred("disabled", not nuit)
+	if not nuit:
+		global_position = maison
+		_cible = Vector2.INF
