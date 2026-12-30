@@ -86,6 +86,12 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates/
           mv /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
 
+      - name: Numéro de version (affiché dans le jeu, pour savoir si le navigateur a la dernière)
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          echo "{\"version\": \"$(echo $GITHUB_SHA | cut -c1-7)\", \"date\": \"$(TZ=Europe/Oslo date '+%d/%m %H:%M')\"}" > data/version.json
+          cat data/version.json
+
       - name: Export Web
         if: steps.check.outputs.skip == 'false'
         run: |

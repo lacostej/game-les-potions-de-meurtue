@@ -211,6 +211,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			taper(m)
 		elif ours_a_portee():
 			caresser_ours()
+		else:
+			_elan(joueur.regard)   # personne à taper : on voit quand même le coup
 		return
 	# Touche Tab : changer de personnage (pour tester avec Elena).
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
@@ -643,6 +645,11 @@ func _creer_fondu() -> void:
 	aide.text = "ZQSD : bouger  •  E : ramasser  •  B : taper  •  X : boire  •  Y : lancer  •  Tab : personnage"
 	if Godmode.actif:
 		aide.text += "  •  F1 : test"
+	# La version (écrite par la CI dans data/version.json) : pour savoir si le navigateur a la dernière.
+	if FileAccess.file_exists("res://data/version.json"):
+		var v = JSON.parse_string(FileAccess.get_file_as_string("res://data/version.json"))
+		if v is Dictionary:
+			aide.text += "  •  version %s (%s)" % [v.get("version", "?"), v.get("date", "")]
 	aide.position = Vector2(24, 20)
 	aide.add_theme_font_size_override("font_size", 26)
 	aide.add_theme_color_override("font_color", Color.WHITE)
@@ -922,18 +929,23 @@ func _coeurs_contents(qui: Node2D) -> void:
 		tw.tween_callback(c.queue_free)
 
 
+## Le joueur se penche d'un coup dans une direction (le geste de taper).
+func _elan(vers: Vector2) -> void:
+	if vers.x != 0.0:
+		joueur.sprite.flip_h = vers.x < 0.0
+	var dx := signf(vers.x) if vers.x != 0.0 else (1.0 if not joueur.sprite.flip_h else -1.0)
+	var tw: Tween = joueur.sprite.create_tween()
+	tw.tween_property(joueur.sprite, "position:x", dx * 30.0, 0.08)
+	tw.tween_property(joueur.sprite, "position:x", 0.0, 0.12)
+
+
 ## Un coup (B) : un cœur de moins pour le monstre, deux avec tapou (« coups 2 fois plus forts »).
 func taper(m) -> void:
 	if Partie.temps - _dernier_coup < ENTRE_DEUX_COUPS:
 		return
 	_dernier_coup = Partie.temps
 	# Le joueur se penche vers le monstre (petit élan).
-	var vers: Vector2 = (m.global_position - joueur.global_position).normalized()
-	if vers.x != 0.0:
-		joueur.sprite.flip_h = vers.x < 0.0
-	var tw: Tween = joueur.sprite.create_tween()
-	tw.tween_property(joueur.sprite, "position:x", vers.x * 30.0, 0.08)
-	tw.tween_property(joueur.sprite, "position:x", 0.0, 0.12)
+	_elan((m.global_position - joueur.global_position).normalized())
 	var message: String = m.frapper(2 if Partie.a_effet("tapou") else 1, joueur.global_position)
 	if message != "" and potions:
 		potions.dire(message)
