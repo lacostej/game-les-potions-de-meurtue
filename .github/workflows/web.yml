@@ -45,7 +45,7 @@ jobs:
           for t in test_deplacements test_texte_elena test_table test_commandes \
                    test_ramasser test_potions "test_godmode -- --godmode" "test_monde -- --godmode" \
                    "test_carte_peinte -- --godmode" test_sauvegarde "test_qui_bouge -- --godmode" \
-                   "test_combat -- --godmode"; do
+                   "test_combat -- --godmode" "test_betises -- --godmode"; do
             set -- $t
             echo "::group::$1"
             if timeout 300 godot --headless --path . --script "res://tests/$1.gd" "${@:2}" > journal.txt 2>&1 \

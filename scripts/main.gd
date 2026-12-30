@@ -86,6 +86,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_sauvegarde_auto(delta)
+	if tri:
+		_surveiller_le_jardin(delta)
 	if tri and Partie.est_la_nuit() != _nuit_avec_monstres:
 		_monstres_de_la_nuit(Partie.est_la_nuit())
 	# Après un coup : le joueur clignote tant qu'il est protégé.
@@ -301,10 +303,13 @@ func _creer_monde() -> void:
 	monde.add_child(_obstacle_rect("BordGauche", Rect2(-e, 0, e, taille.y)))
 	monde.add_child(_obstacle_rect("BordDroite", Rect2(taille.x, 0, e, taille.y)))
 
-	# Les arbres que Meurtue a déjà rendus gris (sauvegarde).
+	# Les arbres et buissons déjà abîmés, les rochers de Caibu, le jardin (sauvegarde).
 	for o in tri.get_children():
-		if est_un_arbre(o) and cle_objet(o) in Partie.arbres_abimes:
-			_griser(o, true)
+		if (est_un_arbre(o) or est_un_arbuste(o)) and Partie.arbres_abimes.has(cle_objet(o)):
+			_appliquer_etat(o, Partie.arbres_abimes[cle_objet(o)])
+	for r in Partie.rochers_caibu:
+		_creer_rocher(Vector2(r[0], r[1]))
+	_creer_jardin_casse()
 
 	# La carte peinte dans le mode test (gardée dans ce navigateur).
 	if carte_peinte:
@@ -856,37 +861,150 @@ func est_un_arbre(o: Node) -> bool:
 	return s != null and s.texture != null and s.texture.resource_path.get_file().begins_with("arbre_")
 
 
+func est_un_arbuste(o: Node) -> bool:
+	var s := o.get_node_or_null("Sprite") as Sprite2D
+	return s != null and s.texture != null and s.texture.resource_path.get_file().begins_with("arbuste")
+
+
 func est_abime(arbre: Node2D) -> bool:
-	return cle_objet(arbre) in Partie.arbres_abimes
+	return Partie.arbres_abimes.has(cle_objet(arbre))
 
 
 ## Meurtue touche un arbre : il devient gris (document du jeu § 8 ; demandé par Elena).
 func abimer_arbre(arbre: Node2D) -> void:
-	if est_abime(arbre):
+	abimer(arbre, "gris")
+
+
+## Un arbre ou un buisson abîmé par un méchant (document du jeu § 2, les bêtises) :
+## "gris" (Meurtue), "sucre" (Mailliau, sucre d'orge), "barbe" (Mailliau, barbe à papa).
+func abimer(o: Node2D, etat: String) -> void:
+	if est_abime(o):
 		return
-	Partie.arbres_abimes.append(cle_objet(arbre))
+	Partie.arbres_abimes[cle_objet(o)] = etat
 	Partie.change.emit()
-	_griser(arbre, true)
+	_appliquer_etat(o, etat)
 
 
 ## sylvo répare les arbres : ils retrouvent leurs couleurs. Renvoie combien.
 func reparer_arbres(ou: Vector2, rayon: float) -> int:
+	return _reparer(ou, rayon, est_un_arbre)
+
+
+## florie répare les buissons (et le jardin, voir reparer_jardin).
+func reparer_buissons(ou: Vector2, rayon: float) -> int:
+	return _reparer(ou, rayon, est_un_arbuste)
+
+
+func _reparer(ou: Vector2, rayon: float, sorte: Callable) -> int:
 	var n := 0
 	for o in tri.get_children():
-		if est_un_arbre(o) and est_abime(o) and o.global_position.distance_to(ou) < rayon:
+		if sorte.call(o) and est_abime(o) and o.global_position.distance_to(ou) < rayon:
 			Partie.arbres_abimes.erase(cle_objet(o))
-			_griser(o, false)
+			_appliquer_etat(o, "")
 			n += 1
 	if n > 0:
 		Partie.change.emit()
 	return n
 
 
-func _griser(arbre: Node2D, gris: bool) -> void:
-	if _materiau_gris == null:
-		_materiau_gris = ShaderMaterial.new()
-		_materiau_gris.shader = GRIS
-	(arbre.get_node("Sprite") as Sprite2D).material = _materiau_gris if gris else null
+var _materiaux := {}
+func _appliquer_etat(o: Node2D, etat: String) -> void:
+	var mode: int = {"gris": 0, "sucre": 1, "barbe": 2}.get(etat, -1)
+	if mode >= 0 and not _materiaux.has(mode):
+		var mat := ShaderMaterial.new()
+		mat.shader = GRIS
+		mat.set_shader_parameter("mode", mode)
+		_materiaux[mode] = mat
+	(o.get_node("Sprite") as Sprite2D).material = _materiaux.get(mode, null)
+
+
+# ---------------------------------------------------------------- le jardin (Meurtue)
+
+const JARDIN_NUIT := 15.0     # secondes dans la maison, la nuit, avant que Meurtue casse le jardin
+var _dans_maison_la_nuit := 0.0
+var _jardin_gris: Polygon2D
+var _dire_jardin := false
+
+
+## Le jardin (zone « jardin » et ses carottes et fraises) : là où Meurtue casse tout.
+func rect_jardin() -> Rect2:
+	var r := Rect2()
+	if zones.has("jardin"):
+		r = zones["jardin"]["boite"]
+	for e in donnees.get("ingredients", []):
+		if e["id"] in ["carotte", "fraise"] and e.has("rect"):
+			var x: Array = e["rect"]
+			r = r.merge(Rect2(x[0], x[1], x[2] - x[0], x[3] - x[1])) if r.has_area() else Rect2(x[0], x[1], x[2] - x[0], x[3] - x[1])
+	return r
+
+
+func _surveiller_le_jardin(delta: float) -> void:
+	if _dans_maison and Partie.est_la_nuit() and not Partie.jardin_casse and not Partie.a_effet("gardou"):
+		_dans_maison_la_nuit += delta * Partie.vitesse_temps
+		if _dans_maison_la_nuit > JARDIN_NUIT:
+			casser_jardin()
+			_dire_jardin = true
+	elif not _dans_maison:
+		_dans_maison_la_nuit = 0.0
+		if _dire_jardin and potions:
+			_dire_jardin = false
+			potions.dire("Meurtue a cassé ton jardin pendant que tu étais dans la maison ! Florie le répare.")
+
+
+func casser_jardin() -> void:
+	Partie.jardin_casse = true
+	Partie.change.emit()
+	_creer_jardin_casse()
+
+
+## florie lancée sur le jardin : il repousse.
+func reparer_jardin(ou: Vector2, rayon: float) -> bool:
+	if not Partie.jardin_casse or rect_jardin().grow(rayon).has_point(ou) == false:
+		return false
+	Partie.jardin_casse = false
+	Partie.change.emit()
+	_creer_jardin_casse()
+	return true
+
+
+func _creer_jardin_casse() -> void:
+	if _jardin_gris == null:
+		_jardin_gris = Polygon2D.new()
+		_jardin_gris.name = "JardinCasse"
+		var r := rect_jardin()
+		_jardin_gris.polygon = PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
+		_jardin_gris.color = Color(0.25, 0.22, 0.2, 0.55)
+		monde.add_child(_jardin_gris)
+		monde.move_child(_jardin_gris, tri.get_index())   # sous les objets
+	_jardin_gris.visible = Partie.jardin_casse
+
+
+# ---------------------------------------------------------------- les rochers de Caibu
+
+const ROCHERS_MAX := 8
+
+
+## Caibu pose un rocher (dessin d'Elena) pour bloquer le chemin. kasso le casse.
+func poser_rocher(p: Vector2) -> Node2D:
+	if Partie.rochers_caibu.size() >= ROCHERS_MAX or _bloque_ici(p):
+		return null
+	Partie.rochers_caibu.append([roundi(p.x), roundi(p.y)])
+	Partie.change.emit()
+	return _creer_rocher(p)
+
+
+func _creer_rocher(p: Vector2) -> Node2D:
+	var r := _creer_objet({"texture": "decor/obstacles/rocher.png", "x": p.x, "y": p.y, "type": "batiment"})
+	r.set_meta("caibu", [roundi(p.x), roundi(p.y)])
+	tri.add_child(r)
+	return r
+
+
+## kasso casse un rocher de Caibu : il ne revient pas.
+func casser_rocher_caibu(r: Node2D) -> void:
+	Partie.rochers_caibu.erase(r.get_meta("caibu"))
+	Partie.change.emit()
+	r.queue_free()
 
 
 ## La nuit, Meurtue laisse des monstres en plus : MONSTRES_EN_PLUS_LA_NUIT de chaque,

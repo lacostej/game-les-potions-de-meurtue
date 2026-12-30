@@ -369,6 +369,55 @@ func abimer_arbres_ici() -> void:
 				scene.abimer_arbre(o)
 
 
+func betise_mailliau() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("abimer"):
+		for o in scene.tri.get_children():
+			if o.global_position.distance_to(scene.joueur.global_position) < 700.0:
+				if scene.est_un_arbre(o):
+					scene.abimer(o, "sucre")
+				elif scene.est_un_arbuste(o):
+					scene.abimer(o, "barbe")
+
+
+func betise_scorpio() -> void:
+	var scene := get_tree().current_scene
+	if scene and "tri" in scene and scene.tri:
+		for o in scene.tri.get_children():
+			if "genre" in o and o.genre in ["oiseau", "hibou", "escargot"]:
+				o.endormir()
+
+
+func betise_jardin() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("casser_jardin"):
+		scene.casser_jardin()
+
+
+func betise_caibu() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("poser_rocher"):
+		var j = scene.joueur
+		scene.poser_rocher(j.global_position + (j.regard if j.regard != Vector2.ZERO else Vector2.RIGHT) * 230.0)
+
+
+## Tout réparer : arbres, buissons, animaux, jardin, rochers de Caibu.
+func tout_reparer() -> void:
+	var scene := get_tree().current_scene
+	if scene == null or not scene.has_method("reparer_arbres"):
+		return
+	scene.reparer_arbres(scene.joueur.global_position, 1.0e9)
+	scene.reparer_buissons(scene.joueur.global_position, 1.0e9)
+	for o in scene.tri.get_children():
+		if "endormi" in o and o.endormi:
+			o.reveiller()
+		elif o.has_meta("caibu"):
+			scene.casser_rocher_caibu(o)
+	Partie.jardin_casse = false
+	scene._creer_jardin_casse()
+	Partie.change.emit()
+
+
 func reparer_tous_les_arbres() -> void:
 	var scene := get_tree().current_scene
 	if scene and scene.has_method("reparer_arbres"):
@@ -430,6 +479,8 @@ func _creer_menu() -> void:
 			["Battre le monstre le plus proche", monstre_ko], ["Les monstres reviennent", monstres_reviennent],
 			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours],
 			["Meurtue abîme les arbres ici", abimer_arbres_ici], ["Réparer tous les arbres", reparer_tous_les_arbres]]],
+		["Bêtises", [["Mailliau : sucre d'orge et barbe à papa ici", betise_mailliau], ["Scorpio endort les animaux", betise_scorpio],
+			["Meurtue casse le jardin", betise_jardin], ["Caibu : un rocher devant moi", betise_caibu], ["Tout réparer", tout_reparer]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],
 		["Potions", [["3 de chaque potion", donner_potions], ["Plus d'effets", finir_effets], ["Crédits", montrer_credits]]],
 		["Commandes", [["Joystick et boutons X Y A B", basculer_tactile], ["Pause", mettre_pause], ["Plein écran", plein_ecran]]],

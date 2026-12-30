@@ -74,6 +74,8 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 #### Les bêtises des monstres et comment on les répare (décidé)
 
+**Déjà dans le jeu** (rappelées par Elena) : Mailliau (sucre d'orge, barbe à papa), Scorpio (il endort l'oiseau, le hibou et l'escargot ; « Zzz »), Caibu (il pose des rochers devant nous quand il nous poursuit), et Meurtue qui **casse le jardin si on reste dans la maison la nuit** (les carottes et les fraises disparaissent ; florie le répare, gardou le protège). Pour l'instant, le sucre d'orge et la barbe à papa sont les dessins d'Elena recoloriés en rouge et rose : Elena peut dessiner un arbre en sucre d'orge et un buisson en barbe à papa. Pas encore : Goutu qui bloque la rivière, Caibu qui casse les arbres, Mailliau qui endort l'ours, Caspied qui brûle les arbres.
+
 | Monstre | Ses bêtises | Comment on répare |
 |---|---|---|
 | **Goutu** (eau) | Il **détruit les nénuphars** (de la potion plouf). | **Relancer plouf** |
@@ -346,6 +348,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Potions** : 3 de chaque potion, arrêter tous les effets, la page des crédits.
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
+- **Bêtises** : Mailliau ici, Scorpio endort les animaux, Meurtue casse le jardin, un rocher de Caibu, tout réparer.
 - **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; rendre gris les arbres autour ; réparer tous les arbres ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).

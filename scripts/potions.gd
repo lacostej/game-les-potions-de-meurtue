@@ -195,10 +195,26 @@ func _effet_lance(nom: String, ou: Vector2) -> String:
 				var s := o.get_node_or_null("Sprite") as Sprite2D
 				if s and s.texture and "/obstacles/" in s.texture.resource_path \
 						and o.global_position.distance_to(ou) < RAYON_EFFET:
-					Partie.obstacles_casses.append(main.cle_objet(o))
-					o.queue_free()
+					if o.has_meta("caibu"):
+						main.casser_rocher_caibu(o)
+					else:
+						Partie.obstacles_casses.append(main.cle_objet(o))
+						o.queue_free()
 					casses += 1
 			return "Crac ! Le chemin est libre." if casses > 0 else "Kasso casse les murs et les rochers : vise-les !"
+		"florie":
+			var n: int = main.reparer_buissons(ou, RAYON_EFFET)
+			var jardin: bool = main.reparer_jardin(ou, RAYON_EFFET)
+			if jardin:
+				return "Ton jardin repousse !"
+			return "Les buissons retrouvent leurs couleurs !" if n > 0 else "Florie répare les buissons et le jardin : vise-les !"
+		"savora":
+			var n := 0
+			for o in main.tri.get_children():
+				if "endormi" in o and o.endormi and o.global_position.distance_to(ou) < RAYON_EFFET:
+					o.reveiller()
+					n += 1
+			return "Les animaux se réveillent !" if n > 0 else "Savora réveille les animaux endormis : vise-les !"
 		"sylvo":
 			var n: int = main.reparer_arbres(ou, RAYON_EFFET)
 			return "Les arbres retrouvent leurs couleurs !" if n > 0 else "Sylvo répare les arbres abîmés : vise-les !"

@@ -113,6 +113,8 @@ func _visible(piece: Dictionary) -> bool:
 		return false
 	if main.carte_peinte and main.carte_peinte.bloque(piece["noeud"].position):
 		return false   # dans l'eau peinte (éditeur de carte)
+	if Partie.jardin_casse and piece["id"] in ["carotte", "fraise"]:
+		return false   # Meurtue a cassé le jardin (florie le répare)
 	match piece["quand"]:
 		"nuit":
 			return Partie.est_la_nuit()

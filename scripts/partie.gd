@@ -36,7 +36,10 @@ var monstres_absents: Dictionary = {}       ## monstre battu -> numéro de la nu
 var nuits := 0                    ## combien de nuits ont commencé depuis le début de la partie
 var jours := 0                    ## combien de matins
 var _etait_nuit := false          ## pour voir quand la nuit (ou le jour) commence, même avec NUIT / JOUR
-var arbres_abimes: Array[String] = []   ## arbres que Meurtue a rendus gris (main.cle_objet)
+var arbres_abimes: Dictionary = {}      ## arbre ou buisson abîmé (main.cle_objet) -> "gris", "sucre" ou "barbe"
+var animaux_endormis: Array[String] = [] ## animaux endormis par Scorpio (QuiBouge.cle)
+var jardin_casse := false               ## Meurtue a cassé le jardin (florie le répare)
+var rochers_caibu: Array = []           ## rochers posés par Caibu : [x, y]
 const MIEL_PAR_JOUR := 2          ## l'ours donne du miel deux fois par jour (choix d'Elena)
 var miel_ours_donnes := 0         ## combien de fois aujourd'hui
 var miel_ours_jour := -1          ## le jour (jours) où on a compté
@@ -110,6 +113,9 @@ func nouvelle_partie() -> void:
 	miel_ours_donnes = 0
 	miel_ours_jour = -1
 	arbres_abimes.clear()
+	animaux_endormis.clear()
+	jardin_casse = false
+	rochers_caibu.clear()
 	personnage = "feuille"
 	position_joueur = null
 	dans_maison = false
@@ -129,7 +135,8 @@ func vers_dictionnaire() -> Dictionary:
 		"effets": effets, "pouvoirs": pouvoirs, "obstacles_casses": obstacles_casses,
 		"monstres_absents": monstres_absents, "miel_ours_donnes": miel_ours_donnes, "miel_ours_jour": miel_ours_jour,
 		"nuits": nuits, "jours": jours,
-		"arbres_abimes": arbres_abimes,
+		"arbres_abimes": arbres_abimes, "animaux_endormis": animaux_endormis,
+		"jardin_casse": jardin_casse, "rochers_caibu": rochers_caibu,
 		"personnage": personnage, "dans_maison": dans_maison,
 		"position_joueur": null if position_joueur == null else [position_joueur.x, position_joueur.y],
 	}
@@ -165,7 +172,16 @@ func depuis_dictionnaire(d: Dictionary) -> void:
 		monstres_absents[k] = int(v) if float(v) <= nuits + 1 else nuits + 1
 	miel_ours_donnes = int(d.get("miel_ours_donnes", 0))
 	miel_ours_jour = int(d.get("miel_ours_jour", -1))
-	arbres_abimes.assign(d.get("arbres_abimes", []))
+	var ab = d.get("arbres_abimes", {})
+	arbres_abimes = {}
+	if ab is Array:   # anciennes sauvegardes : une liste d'arbres gris
+		for k in ab:
+			arbres_abimes[k] = "gris"
+	elif ab is Dictionary:
+		arbres_abimes = ab
+	animaux_endormis.assign(d.get("animaux_endormis", []))
+	jardin_casse = bool(d.get("jardin_casse", false))
+	rochers_caibu = d.get("rochers_caibu", [])
 	_etait_nuit = est_la_nuit()
 	personnage = String(d.get("personnage", "feuille"))
 	dans_maison = bool(d.get("dans_maison", false))

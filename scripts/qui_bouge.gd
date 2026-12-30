@@ -35,6 +35,16 @@ const PROTEGES := {"goutu": "Goutu glisse comme de l'eau ! Il faut la potion plo
 ## Battu, chaque monstre donne une page du livre (le papier dessiné par Elena) :
 ## Caspied donne sylvo ; les autres, une page qu'on n'a pas encore, au hasard (choix d'Elena).
 const PAGE_DE := {"caspied": "sylvo"}
+
+## Les bêtises des monstres (document du jeu § 2, décidé par Elena) :
+##  Mailliau change les arbres en sucre d'orge et les buissons en barbe à papa (sylvo, florie) ;
+##  Scorpio endort les animaux (savora les réveille) ; Caibu pose des rochers devant le joueur (kasso).
+const BETISES := {"mailliau": {"arbre": "sucre", "arbuste": "barbe"}, "scorpio": {"animal": "dort"}}
+const RAYON_BETISES := 2600.0   ## ils vont faire des bêtises jusque-là autour de chez eux
+const ENTRE_DEUX_ROCHERS := 9.0
+var _prochain_rocher := 0.0
+var endormi := false            ## un animal endormi par Scorpio
+var _zzz: Node2D
 var derniere_page := ""      ## la page donnée la dernière fois qu'il a été battu
 
 static var figes := false    ## mode test et tests : tout le monde s'arrête
@@ -120,6 +130,16 @@ func _physics_process(delta: float) -> void:
 		_coeurs.visible = Partie.temps < _coeurs_jusqua
 		if not _montrer_si_present():
 			return
+		if not figes and BETISES.has(nom):
+			_faire_des_betises()
+	if genre in ["oiseau", "hibou", "escargot"]:
+		var dort: bool = cle() in Partie.animaux_endormis
+		if dort != endormi:
+			_dormir(dort)
+		if endormi:
+			_poser("debout", Vector2.ZERO)
+			_zzz.position.y = -_textures["debout"][1].y - 40.0 - sin(Partie.temps * 2.0) * 8.0
+			return
 	if figes:
 		_poser("debout", Vector2.ZERO)
 		return
@@ -172,6 +192,10 @@ func _avancer(delta: float) -> void:
 			if d > MEURTUE_LANCE[0] and d < MEURTUE_LANCE[1] and Partie.temps >= _prochain_lancer:
 				_prochain_lancer = Partie.temps + ENTRE_DEUX_LANCERS
 				lancer_potion(j)
+	# Caibu : quand il poursuit le joueur, il pose des rochers devant lui pour le bloquer.
+	if nom == "caibu" and poursuit and not de_nuit and Partie.temps >= _prochain_rocher:
+		_prochain_rocher = Partie.temps + ENTRE_DEUX_ROCHERS
+		poser_rocher_devant()
 	if _cible == Vector2.INF:
 		_attente -= delta * Partie.vitesse_temps
 		_poser("debout", Vector2.ZERO)
@@ -249,6 +273,94 @@ func _montrer_lance(vers: Vector2) -> void:
 	_poser("lance", vers - global_position)
 
 
+# ---------------------------------------------------------------- les bêtises
+
+## Pour retrouver un animal (endormi) après une sauvegarde : son dessin et sa place de départ.
+func cle() -> String:
+	return "%s@%d,%d" % [nom, roundi(maison.x), roundi(maison.y)]
+
+
+## Caibu pose un rocher un peu devant le joueur, là où il va.
+func poser_rocher_devant() -> Node2D:
+	var j = main.joueur
+	var dir: Vector2 = j.regard if j.regard != Vector2.ZERO else (j.global_position - global_position).normalized()
+	return main.poser_rocher(j.global_position + dir.normalized() * 230.0)
+
+
+## Mailliau et Scorpio abîment ce qu'ils touchent.
+func _faire_des_betises() -> void:
+	var b: Dictionary = BETISES[nom]
+	for o in main.tri.get_children():
+		if o.global_position.distance_squared_to(global_position) > TOUCHE_ARBRE * TOUCHE_ARBRE:
+			continue
+		if b.has("arbre") and main.est_un_arbre(o):
+			main.abimer(o, b["arbre"])
+		elif b.has("arbuste") and main.est_un_arbuste(o):
+			main.abimer(o, b["arbuste"])
+		elif b.has("animal") and o != self and "genre" in o and o.genre in ["oiseau", "hibou", "escargot"]:
+			o.endormir()
+
+
+## Où aller faire une bêtise (arbre, buisson ou animal pas encore abîmé), ou INF.
+func _betise_a_faire() -> Vector2:
+	var b: Dictionary = BETISES.get(nom, {"arbre": "gris"} if genre == "meurtue" else {})
+	if b.is_empty():
+		return Vector2.INF
+	var rayon: float = RAYON_BETISES if genre == "monstre" else GENRES[genre]["rayon"]
+	var choix: Array = []
+	for o in main.tri.get_children():
+		var p: Vector2 = o.global_position
+		if p.distance_to(maison) > rayon or p.distance_to(global_position) > 1500.0:
+			continue
+		var ok := false
+		if b.has("arbre") and main.est_un_arbre(o) and not main.est_abime(o):
+			ok = true
+		elif b.has("arbuste") and main.est_un_arbuste(o) and not main.est_abime(o):
+			ok = true
+		elif b.has("animal") and "genre" in o and o.genre in ["oiseau", "hibou", "escargot"] and not o.endormi:
+			ok = true
+		if ok:
+			choix.append(p)
+	if choix.is_empty():
+		return Vector2.INF
+	return choix[_rng.randi() % choix.size()] + Vector2(_rng.randf_range(-40, 40), 30)
+
+
+func endormir() -> void:
+	if cle() not in Partie.animaux_endormis:
+		Partie.animaux_endormis.append(cle())
+		Partie.change.emit()
+	_dormir(true)
+
+
+func reveiller() -> void:
+	Partie.animaux_endormis.erase(cle())
+	Partie.change.emit()
+	_dormir(false)
+
+
+## Endormi : il ne bouge plus, il se pose, et des « Zzz » (lettres d'Elena) flottent au-dessus.
+func _dormir(oui: bool) -> void:
+	endormi = oui
+	if oui:
+		_cible = Vector2.INF
+		velocity = Vector2.ZERO
+		if _zzz == null:
+			_zzz = Node2D.new()
+			_zzz.z_index = 50
+			_zzz.z_as_relative = false
+			var t = load("res://scripts/texte_elena.gd").new()
+			t.couleurs = PackedStringArray(["bleu"])
+			t.taille = 34.0
+			t.contour = 3.0
+			t.texte = "Zzz"
+			t.position = Vector2(-t.size.x / 2.0, -t.size.y)
+			_zzz.add_child(t)
+			add_child(_zzz)
+	if _zzz:
+		_zzz.visible = oui
+
+
 ## Meurtue abîme les arbres qu'il touche.
 func _toucher_les_arbres() -> void:
 	for o in main.tri.get_children():
@@ -272,8 +384,8 @@ func _arbre_a_abimer(rayon: float) -> Vector2:
 
 ## Un endroit au hasard autour de chez lui, où on peut aller (pas dans l'eau, dans le monde).
 func _nouvelle_cible(rayon: float) -> Vector2:
-	if genre == "meurtue" and _rng.randf() < 0.7:
-		var a := _arbre_a_abimer(rayon)
+	if (genre == "meurtue" or BETISES.has(nom)) and _rng.randf() < 0.65:
+		var a := _betise_a_faire()
 		if a != Vector2.INF:
 			return a
 	for essai in 12:
