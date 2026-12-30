@@ -166,11 +166,12 @@ func _creer_commandes() -> void:
 		joy.axis = axes[action][0]
 		joy.axis_value = axes[action][1]
 		InputMap.action_add_event(action, joy)
-	# Les boutons (document du jeu § À résoudre A.5) : A agir, B retour, X boire, Y lancer,
+	# Les boutons (document du jeu § À résoudre A.5) : A agir, B retour (et taper dans le monde,
+	# choix d'Elena), X boire, Y lancer,
 	# pause, plein écran. Sur tablette, les mêmes boutons sont à l'écran (commandes_tactiles.gd).
 	var boutons := {
 		"agir": [[KEY_SPACE, KEY_E], JOY_BUTTON_A],
-		"retour": [[KEY_ESCAPE], JOY_BUTTON_B],
+		"retour": [[KEY_ESCAPE, KEY_B], JOY_BUTTON_B],
 		"boire": [[KEY_X], JOY_BUTTON_X],
 		"lancer": [[KEY_C], JOY_BUTTON_Y],
 		"pause": [[KEY_P, KEY_ESCAPE], JOY_BUTTON_START],
@@ -201,6 +202,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("agir"):
 		agir()
+		return
+	# B dans le monde : taper le monstre le plus proche (les menus prennent B avant).
+	if event.is_action_pressed("retour") and not _dans_maison and joueur:
+		var m = monstre_a_portee()
+		if m:
+			taper(m)
 		return
 	# Touche Tab : changer de personnage (pour tester avec Elena).
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_TAB:
@@ -781,11 +788,7 @@ func _total(d: Dictionary) -> int:
 ## Plus tard : ramasser, parler aux gentils, s'asseoir…
 func agir() -> void:
 	if not _dans_maison:
-		# Un monstre tout près : A le tape. Sinon, A ramasse.
-		var m = monstre_a_portee()
-		if m:
-			taper(m)
-		elif ingredients_monde:
+		if ingredients_monde:
 			ingredients_monde.ramasser_le_plus_proche()
 		return
 	if joueur.position.distance_to(COFFRE) < 230.0:
@@ -823,7 +826,7 @@ func monstre_a_portee():
 	return meilleur
 
 
-## Un coup (A) : un cœur de moins pour le monstre, deux avec tapou (« coups 2 fois plus forts »).
+## Un coup (B) : un cœur de moins pour le monstre, deux avec tapou (« coups 2 fois plus forts »).
 func taper(m) -> void:
 	if Partie.temps - _dernier_coup < ENTRE_DEUX_COUPS:
 		return

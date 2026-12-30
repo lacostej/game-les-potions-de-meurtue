@@ -1,9 +1,9 @@
 extends SceneTree
 ## Test automatique du combat (scripts/qui_bouge.gd, scripts/main.gd, scripts/potions.gd) :
 ##   godot --headless --path . --script res://tests/test_combat.gd -- --godmode
-## Vérifie : A tape un monstre tout près (un cœur, deux avec tapou) ; sans cœurs il est battu
+## Vérifie : B tape un monstre tout près (un cœur, deux avec tapou) ; sans cœurs il est battu
 ## (points, un ingrédient de monstre) ; une potion de mort le bat tout de suite ;
-## battu, il revient la nuit suivante ; Goutu ne se tape pas sans plouf ; loin d'un monstre, A ramasse.
+## battu, il revient la nuit suivante ; Goutu ne se tape pas sans plouf ; A ne tape pas (il ramasse).
 
 var main
 var P
@@ -32,11 +32,19 @@ func _attendre(secondes: float) -> void:
 	await create_timer(secondes, true, true).timeout
 
 
-## Un coup : A, comme le joueur (en attendant entre deux coups).
+## Un coup : le bouton B, comme le joueur (en attendant entre deux coups).
 func _taper() -> void:
 	main._dernier_coup = -10.0
-	main.agir()
+	var ev := InputEventAction.new()
+	ev.action = "retour"
+	ev.pressed = true
+	root.push_input(ev)
 	await _attendre(0.05)
+	ev = InputEventAction.new()
+	ev.action = "retour"
+	ev.pressed = false
+	root.push_input(ev)
+	await _attendre(0.02)
 
 
 func _tester() -> void:
@@ -48,7 +56,11 @@ func _tester() -> void:
 	verifier(main.monstre_a_portee() == c, "Caspied est à portée de coup")
 
 	await _taper()
-	verifier(c.vie == QB.VIE - 1, "A : Caspied perd un cœur (%d)" % c.vie)
+	verifier(c.vie == QB.VIE - 1, "B : Caspied perd un cœur (%d)" % c.vie)
+	# A ne tape pas : il sert à ramasser.
+	main._dernier_coup = -10.0
+	main.agir()
+	verifier(c.vie == QB.VIE - 1, "A ne tape pas (il ramasse)")
 	verifier(c.get_node("Coeurs").visible, "ses cœurs s'affichent au-dessus de lui")
 	main.aller_a(c.global_position + Vector2(-180, 0))   # il a reculé
 	await _taper()
@@ -96,7 +108,7 @@ func _tester() -> void:
 	# Loin des monstres, A ramasse comme avant.
 	main.aller_a(Vector2(10483, 4800))
 	await _attendre(0.1)
-	verifier(main.monstre_a_portee() == null, "loin des monstres, A ne tape personne")
+	verifier(main.monstre_a_portee() == null, "loin des monstres, B ne tape personne")
 
 	# Mille points : un cœur en plus.
 	var maxi: float = P.coeurs_max
