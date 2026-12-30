@@ -89,8 +89,10 @@ func _tester() -> void:
 	msg = main.potions._effet_lance("pikou", g.global_position)
 	verifier(g.visible and "plouf" in msg, "potion de mort sur Goutu : il faut plouf (« %s »)" % msg)
 
-	# La nuit suivante, il revient.
-	P.temps += P.avant_la_nuit() + 1.0
+	# Encore le jour : il n'est pas revenu.
+	await _attendre(0.1)
+	verifier(not c.visible, "le jour, Caspied battu n'est pas encore revenu")
+	# La nuit suivante (comme avec le code NUIT : on change juste l'heure), il revient.
 	P.heure = P.DUREE_JOUR + 1.0
 	await _attendre(0.1)
 	verifier(c.visible and c.vie == QB.VIE and c.global_position.distance_to(c.maison) < 1.0, "la nuit suivante, Caspied revient chez lui, cœurs pleins")
@@ -123,7 +125,11 @@ func _tester() -> void:
 	verifier(P.sac.get("miel", 0) == miel + 2, "une deuxième fois")
 	await _taper()
 	verifier(P.sac.get("miel", 0) == miel + 2, "pas plus de deux fois par jour")
-	P.temps += P.avant_le_matin() + 1.0
+	# Le lendemain (comme avec les codes NUIT puis JOUR).
+	P.heure = P.DUREE_JOUR + 10.0
+	await _attendre(0.05)
+	P.heure = 10.0
+	await _attendre(0.05)
 	await _taper()
 	verifier(P.sac.get("miel", 0) == miel + 3, "le lendemain, encore du miel")
 

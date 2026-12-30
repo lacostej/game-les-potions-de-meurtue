@@ -330,7 +330,7 @@ func _poser(pose: String, direction: Vector2) -> void:
 func _montrer_si_present() -> bool:
 	if de_nuit:
 		return visible
-	var absent: bool = Partie.temps < float(Partie.monstres_absents.get(nom, -1.0))
+	var absent: bool = Partie.monstres_absents.has(nom) and Partie.nuits < int(Partie.monstres_absents[nom])
 	if absent == visible:
 		visible = not absent
 		if forme:
@@ -379,7 +379,7 @@ func battre() -> bool:
 			forme.set_deferred("disabled", true)
 		queue_free()
 		return true
-	Partie.monstres_absents[nom] = Partie.temps + Partie.avant_la_nuit()
+	Partie.monstres_absents[nom] = Partie.nuits + 1   # il revient quand la prochaine nuit commence
 	_recompenses()
 	_montrer_si_present()
 	return true

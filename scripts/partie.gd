@@ -32,11 +32,14 @@ var potion_choisie := ""          ## la potion qu'on va boire (X) ou lancer (Y)
 var effets: Dictionary = {}       ## potion en cours d'effet -> temps de fin
 var pouvoirs: Array[String] = []  ## les effets « pour toujours » (costo, bavardo)
 var obstacles_casses: Array[String] = []   ## murs et rochers cassés par kasso
-var monstres_absents: Dictionary = {}       ## monstre battu -> temps où il revient (la nuit suivante)
+var monstres_absents: Dictionary = {}       ## monstre battu -> numéro de la nuit où il revient
+var nuits := 0                    ## combien de nuits ont commencé depuis le début de la partie
+var jours := 0                    ## combien de matins
+var _etait_nuit := false          ## pour voir quand la nuit (ou le jour) commence, même avec NUIT / JOUR
 var arbres_abimes: Array[String] = []   ## arbres que Meurtue a rendus gris (main.cle_objet)
 const MIEL_PAR_JOUR := 2          ## l'ours donne du miel deux fois par jour (choix d'Elena)
 var miel_ours_donnes := 0         ## combien de fois aujourd'hui
-var miel_ours_jusqua := 0.0       ## temps du prochain matin : alors, on recompte
+var miel_ours_jour := -1          ## le jour (jours) où on a compté
 var personnage := "feuille"       ## la feuille ou la pastèque
 var position_joueur = null        ## Vector2 dehors (null = au départ), gardée par la sauvegarde
 var dans_maison := false
@@ -63,6 +66,19 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	heure = fmod(heure + delta * vitesse_temps, DUREE_JOUR + DUREE_NUIT)
 	temps += delta * vitesse_temps
+	compter_jours_et_nuits()
+
+
+## La nuit ou le jour vient de commencer (aussi quand le mode test change l'heure d'un coup).
+func compter_jours_et_nuits() -> void:
+	var nuit := est_la_nuit()
+	if nuit != _etait_nuit:
+		_etait_nuit = nuit
+		if nuit:
+			nuits += 1
+		else:
+			jours += 1
+		change.emit()
 
 
 ## Le début du jeu : livre presque vide (pages de tapou et pikou), coffre vide.
@@ -88,8 +104,11 @@ func nouvelle_partie() -> void:
 	pouvoirs.clear()
 	obstacles_casses.clear()
 	monstres_absents.clear()
+	nuits = 0
+	jours = 0
+	_etait_nuit = false
 	miel_ours_donnes = 0
-	miel_ours_jusqua = 0.0
+	miel_ours_jour = -1
 	arbres_abimes.clear()
 	personnage = "feuille"
 	position_joueur = null
@@ -108,7 +127,8 @@ func vers_dictionnaire() -> Dictionary:
 		"coeurs": coeurs, "coeurs_max": coeurs_max, "points": points,
 		"heure": heure, "temps": temps, "ramasses": ramasses, "potion_choisie": potion_choisie,
 		"effets": effets, "pouvoirs": pouvoirs, "obstacles_casses": obstacles_casses,
-		"monstres_absents": monstres_absents, "miel_ours_donnes": miel_ours_donnes, "miel_ours_jusqua": miel_ours_jusqua,
+		"monstres_absents": monstres_absents, "miel_ours_donnes": miel_ours_donnes, "miel_ours_jour": miel_ours_jour,
+		"nuits": nuits, "jours": jours,
 		"arbres_abimes": arbres_abimes,
 		"personnage": personnage, "dans_maison": dans_maison,
 		"position_joueur": null if position_joueur == null else [position_joueur.x, position_joueur.y],
@@ -136,10 +156,17 @@ func depuis_dictionnaire(d: Dictionary) -> void:
 	effets = d.get("effets", {})
 	pouvoirs.assign(d.get("pouvoirs", []))
 	obstacles_casses.assign(d.get("obstacles_casses", []))
-	monstres_absents = d.get("monstres_absents", {})
+	monstres_absents = {}
+	nuits = int(d.get("nuits", 0))
+	jours = int(d.get("jours", 0))
+	for k in d.get("monstres_absents", {}):
+		# Anciennes sauvegardes (un temps) : il revient à la prochaine nuit.
+		var v = d["monstres_absents"][k]
+		monstres_absents[k] = int(v) if float(v) <= nuits + 1 else nuits + 1
 	miel_ours_donnes = int(d.get("miel_ours_donnes", 0))
-	miel_ours_jusqua = float(d.get("miel_ours_jusqua", 0.0))
+	miel_ours_jour = int(d.get("miel_ours_jour", -1))
 	arbres_abimes.assign(d.get("arbres_abimes", []))
+	_etait_nuit = est_la_nuit()
 	personnage = String(d.get("personnage", "feuille"))
 	dans_maison = bool(d.get("dans_maison", false))
 	var p = d.get("position_joueur")
@@ -197,9 +224,9 @@ func avant_la_nuit() -> float:
 
 ## L'ours donne-t-il du miel maintenant ? (MIEL_PAR_JOUR fois par jour.) Si oui, on le compte.
 func prendre_miel_ours() -> bool:
-	if temps >= miel_ours_jusqua:
+	if miel_ours_jour != jours:
 		miel_ours_donnes = 0
-		miel_ours_jusqua = temps + avant_le_matin()
+		miel_ours_jour = jours
 	if miel_ours_donnes >= MIEL_PAR_JOUR:
 		return false
 	miel_ours_donnes += 1
