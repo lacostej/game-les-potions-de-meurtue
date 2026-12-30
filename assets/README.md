@@ -7,14 +7,16 @@ Tous les dessins sont d'Elena. Ils ont été photographiés, puis détourés et 
 | Dossier | Contenu |
 |---|---|
 | `personnages/joueur/` | La pastèque et la feuille : `assis`, `debout`, `court` |
-| `personnages/meurtue/` | Meurtue : `debout`, `court` |
+| `personnages/meurtue/` | Meurtue : `debout`, `court`, `lance` (il lance une potion) |
 | `personnages/monstres/` | Caspied (forêt), Mailliau (magie), Scorpio (désert), Goutu (eau), Caibu (montagne) |
-| `personnages/gentils/` | Noï, Plana, Labo, Patata, Casrol, Cascoutau, l'ours |
+| `personnages/gentils/` | Noï, Plana, Labo, Patata, Casrol, Cascoutau, l'ours (`ours_content` : avec ses cœurs et le pot de miel, après une caresse) |
 | `personnages/animaux/` | Oiseau et hibou (posés et `_vole`), escargot |
 | `decor/` | Arbres, arbuste, maisons (dont la grotte de l'ours), poké-coffre, nénuphar, tronc ; `decor/fleurs/` : petites fleurs ; `decor/obstacles/` : rocher, mur |
 | `objets/ingredients/` | Icônes d'ingrédients (128 px max) |
-| `objets/potions/` | Les 5 flacons de catégorie (160 px max) |
-| `objets/nourriture/` | Ce qui se mange (poisson mort…) |
+| `objets/potions/` | Les 5 flacons de catégorie (160 px max) ; `potion_meurtue` (la potion orange que lance Meurtue) |
+| `objets/nourriture/` | Ce qui se mange (poisson mort, saumon grillé dans la poêle) |
+| `objets/peche/` | La canne à pêche et le poisson vivant (pas encore utilisés) |
+| `objets/papiers/` | `papier_monstre` : le papier que donne chaque monstre (pas encore utilisé) |
 | `lettres/` | Les lettres d'Elena (une image par caractère, majuscules à 200 px de haut ; le w minuscule est le W en petit, le tréma deux points) + `lettres.json` : ligne d'écriture de chaque caractère, accents, espace, palette de 12 couleurs. Aperçu : `python3 outils/ecrire_elena.py` |
 | `interface/livre_ouvert.png` | Le livre ouvert, deux pages blanches (1600 px de large) |
 | `interface/sac.png`, `interface/fiole_vide.png` | Le sac (200 px de haut) et la fiole vide (400 px, l'intérieur est blanc comme du verre) |

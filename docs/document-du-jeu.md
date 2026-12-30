@@ -422,4 +422,6 @@ Une page de crédits, depuis la pause :
 - [x] **Les objets du jeu** : gros rocher (forcho), mur de briques (kasso), nénuphar (plouf), tronc d'arbre (pour s'asseoir)
 - [x] **Le chapeau noir** des gentils (haut-de-forme avec un ruban rouge)
 - [x] **Les animaux** : l'oiseau et le hibou (posés et qui volent), l'escargot
+- [x] **La pêche et la cuisine** : la canne à pêche, le poisson, le saumon grillé dans la poêle
+- [x] **L'ours content** (avec des cœurs et son pot de miel), **Meurtue qui lance une potion** (la potion orange), **le papier que donne chaque monstre**
 - [x] **Le titre** « Les potions de Meurtue », avec une potion, une étoile et les deux personnages du joueur (la feuille et la pastèque)

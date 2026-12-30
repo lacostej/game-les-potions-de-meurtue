@@ -214,7 +214,8 @@ func _arrive(r: Dictionary) -> void:
 func lancer_potion(vers: Vector2) -> Sprite2D:
 	var fiole := Sprite2D.new()
 	fiole.name = "PotionDeMeurtue"
-	fiole.texture = load("res://assets/objets/potions/mort.png")   # le flacon jaune à pois rouges d'Elena
+	fiole.texture = load("res://assets/objets/potions/potion_meurtue.png")   # la potion orange du dessin d'Elena
+	_montrer_lance(vers)
 	fiole.scale = Vector2.ONE * (64.0 / fiole.texture.get_height())
 	fiole.z_index = 45
 	fiole.z_as_relative = false
@@ -232,6 +233,16 @@ func lancer_potion(vers: Vector2) -> Sprite2D:
 		if main.joueur.global_position.distance_to(vers) < POTION_TOUCHE and not main._dans_maison:
 			main.blesser(POTION_COEURS))
 	return fiole
+
+
+## Meurtue qui lance (dessin d'Elena), un petit moment.
+var _lance_jusqua := 0.0
+func _montrer_lance(vers: Vector2) -> void:
+	if not _textures.has("lance"):
+		var p := "personnages/meurtue/lance.png"
+		_textures["lance"] = [load("res://assets/" + p), Vector2(main.manifest[p]["pieds"][0], main.manifest[p]["pieds"][1])]
+	_lance_jusqua = Partie.temps + 0.6
+	_poser("lance", vers - global_position)
 
 
 ## Meurtue abîme les arbres qu'il touche.
@@ -282,6 +293,8 @@ func _bloque_ici(p: Vector2) -> bool:
 
 ## Change de dessin, se retourne et sautille quand il bouge.
 func _poser(pose: String, direction: Vector2) -> void:
+	if genre == "meurtue" and pose != "lance" and Partie.temps < _lance_jusqua:
+		pose = "lance"   # il finit son geste
 	var t: Array = _textures[pose]
 	var tex: Texture2D = t[0]
 	if sprite.texture != tex:

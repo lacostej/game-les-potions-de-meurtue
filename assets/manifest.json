@@ -1167,5 +1167,82 @@
    128
   ],
   "type": "interface"
+ },
+ "personnages/gentils/ours_content.png": {
+  "taille": [
+   278,
+   400
+  ],
+  "pieds": [
+   140,
+   394
+  ],
+  "type": "gentil"
+ },
+ "personnages/meurtue/lance.png": {
+  "taille": [
+   347,
+   250
+  ],
+  "pieds": [
+   130,
+   245
+  ],
+  "type": "mechant"
+ },
+ "objets/potions/potion_meurtue.png": {
+  "taille": [
+   138,
+   120
+  ],
+  "pieds": [
+   28,
+   114
+  ],
+  "type": "potion"
+ },
+ "objets/peche/canne_a_peche.png": {
+  "taille": [
+   262,
+   260
+  ],
+  "pieds": [
+   242,
+   254
+  ],
+  "type": "objet"
+ },
+ "objets/peche/poisson.png": {
+  "taille": [
+   233,
+   150
+  ],
+  "pieds": [
+   101,
+   145
+  ],
+  "type": "nourriture"
+ },
+ "objets/nourriture/saumon_grille.png": {
+  "taille": [
+   428,
+   220
+  ],
+  "pieds": [
+   287,
+   215
+  ],
+  "type": "nourriture"
+ },
+ "objets/papiers/papier_monstre.png": {
+  "taille": [
+   186,
+   200
+  ],
+  "pieds": [
+   107,
+   195
+  ],
+  "type": "objet"
  }
 }

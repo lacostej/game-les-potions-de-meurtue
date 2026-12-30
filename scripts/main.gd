@@ -936,7 +936,7 @@ func caresser_ours() -> String:
 	var o = tri.get_node_or_null("ours")
 	if o == null:
 		return ""
-	_coeurs_contents(o)
+	_ours_content(o)
 	var message := ""
 	if Partie.prendre_miel_ours():
 		Partie.ajouter_ingredient("miel")
@@ -948,6 +948,22 @@ func caresser_ours() -> String:
 	if potions:
 		potions.dire(message)
 	return message
+
+
+## L'ours content : le dessin d'Elena (avec ses cœurs et son pot de miel), un moment.
+func _ours_content(o: Node2D) -> void:
+	var s := o.get_node("Sprite") as Sprite2D
+	if not o.has_meta("texture_normale"):
+		o.set_meta("texture_normale", s.texture)
+		o.set_meta("offset_normal", s.offset)
+	var chemin := "personnages/gentils/ours_content.png"
+	s.texture = load("res://assets/" + chemin)
+	s.offset = -Vector2(manifest[chemin]["pieds"][0], manifest[chemin]["pieds"][1])
+	o.set_meta("content_jusqua", Partie.temps + 2.5)
+	get_tree().create_timer(2.6, false).timeout.connect(func() -> void:
+		if is_instance_valid(o) and Partie.temps >= float(o.get_meta("content_jusqua")):
+			s.texture = o.get_meta("texture_normale")
+			s.offset = o.get_meta("offset_normal"))
 
 
 ## Trois petits cœurs (dessin d'Elena) qui montent au-dessus de quelqu'un.
