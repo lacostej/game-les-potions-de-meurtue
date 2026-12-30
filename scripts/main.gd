@@ -210,14 +210,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("agir"):
 		agir()
 		return
-	# B dans le monde : taper le monstre le plus proche, ou une caresse à l'ours
-	# (les menus prennent B avant).
+	# B dans le monde : taper le monstre le plus proche (les menus prennent B avant).
+	# La caresse à l'ours, c'est Y (choix d'Elena : « B c'est frapper »), dans potions.gd.
 	if event.is_action_pressed("retour") and not _dans_maison and joueur:
 		var m = monstre_a_portee()
 		if m:
 			taper(m)
-		elif ours_a_portee():
-			caresser_ours()
 		else:
 			_elan(joueur.regard)   # personne à taper : on voit quand même le coup
 		return

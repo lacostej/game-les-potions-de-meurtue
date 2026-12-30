@@ -69,7 +69,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("boire"):
 		utiliser("boire")
 	elif event.is_action_pressed("lancer"):
-		utiliser("lancer")
+		# Près de l'ours, Y le caresse au lieu de lancer une potion (choix d'Elena).
+		if not main._dans_maison and main.ours_a_portee():
+			main.caresser_ours()
+		else:
+			utiliser("lancer")
 	elif event.is_action_pressed("potion_suivante"):
 		_changer_de_potion(1)
 	elif event.is_action_pressed("potion_precedente"):
