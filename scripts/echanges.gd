@@ -45,7 +45,28 @@ func _init(le_main) -> void:
 	name = "Echanges"
 
 
+## Un gentil qui a retrouvé son chapeau le met sur sa tête (choix d'Elena). Noï est déjà
+## dessiné avec le sien.
+const DEJA_UN_CHAPEAU := ["noi"]
+func mettre_les_chapeaux() -> void:
+	for nom in Partie.gentils_contents:
+		var o = main.tri.get_node_or_null(nom)
+		if o == null or nom in DEJA_UN_CHAPEAU:
+			continue
+		var s := o.get_node("Sprite") as Sprite2D
+		if s.has_node("Chapeau"):
+			continue
+		var c := Sprite2D.new()
+		c.name = "Chapeau"
+		c.texture = load("res://assets/" + CHAPEAU)
+		c.offset = Vector2(0, -c.texture.get_height() / 2.0)
+		c.scale = Vector2.ONE * clampf(s.texture.get_width() * 0.5 / c.texture.get_width(), 0.5, 1.4)
+		c.position = Vector2(0, s.offset.y + 25.0)   # en haut du dessin (l'origine est aux pieds)
+		s.add_child(c)
+
+
 func _ready() -> void:
+	mettre_les_chapeaux.call_deferred()
 	_bulle = _creer_bulle(BAIE, 85.0, "interface/ampoule.png", 100.0)
 	_bulle.visible = false
 	add_child(_bulle)
@@ -125,6 +146,7 @@ func rendre_chapeau(nom: String) -> String:
 		return "%s veut son chapeau, pas de baies ! Meurtue le lui a volé." % n
 	Partie.chapeaux -= 1
 	Partie.gentils_contents.append(nom)
+	mettre_les_chapeaux()
 	var manquantes: Array = Partie.recettes.keys().filter(func(p): return p not in Partie.pages and not Partie.pages_volees.has(p))
 	var t := "Merci ! %s a retrouvé son chapeau !" % n
 	if nom == "plana":

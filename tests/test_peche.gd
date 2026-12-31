@@ -44,6 +44,7 @@ func _initialize() -> void:
 	G.donner_chapeau()
 	t = main.echanges.echanger()
 	verifier(pe.a_la_canne() and "canne" in t, "Plana donne sa canne à pêche (« %s »)" % t)
+	verifier(plana.get_node_or_null("Sprite/Chapeau") != null, "Plana met son chapeau")
 
 	# Loin de l'eau : pas de pêche.
 	main.aller_a(Vector2(6000, 4000))
