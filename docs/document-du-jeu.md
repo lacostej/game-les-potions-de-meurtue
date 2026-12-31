@@ -60,6 +60,14 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Il vient **la nuit** : il casse le jardin, la forêt, et laisse des **petits monstres** qui font aussi des bêtises.
 - Il **ne casse pas la maison si on y est**, seulement si on n'y est pas.
 - Sa **maison** : ronde et jaune avec des cornes rouges (dessinée sur la carte).
+- **Son nez** (décidé par Elena) : sur le dessin qui court, il manquait le nez en petit pain ; c'est le nez du dessin debout, recopié (fait).
+
+#### La fin du jeu : le combat contre Meurtue (décidé par Elena)
+- **Si on bat Meurtue, on a fini le jeu.**
+- On ne peut **pas encore** le battre au début : il faut d'abord avoir **toutes les potions du jeu**.
+- Meurtue a **15 cœurs** (15 points de vie).
+- À la fin, quand on a toutes les potions, **Meurtue nous envoie dans un portail**, qui nous amène dans une **arène de combat** : c'est là qu'on se bat contre lui.
+- (Pas encore dans le jeu. À décider plus tard : à quoi ressemblent le portail et l'arène — Elena peut les dessiner —, et comment on tape Meurtue.)
 
 ### Les petits monstres (créés par Meurtue)
 **Un monstre par zone** (décidé). **La nuit, il y en a plus** (décidé par Elena, fait) : deux monstres en plus de chaque sorte, autour de chez eux ; le matin, ils s'en vont. **Ils bougent** (fait, demandé par Elena) : chacun se promène autour de chez lui ; si on s'approche, il nous **poursuit**, et il rentre si on s'éloigne trop de chez lui (comme dans Zelda ; choix de Claude, à confirmer par Elena). Quand on bat un monstre, il **revient** plus tard (Meurtue en laisse chaque nuit), mais **sans chapeau** : il refait des bêtises et laisse encore des ingrédients (décidé).
@@ -304,7 +312,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - Le **désert** est entre la montagne et le pré aux fleurs (décidé, d'après la tache brune de la carte).
 - La **zone magique** se trouve à côté de la maison du joueur ou dans la forêt (choix d'Elena). Comme Mailliau est un des 2 monstres les plus proches, plutôt **à côté de la maison** (à confirmer ; dans le jeu, elle est pour l'instant juste en dessous de la maison).
 - **Le monde du jeu** (premier essai, à tester) : **6 × 8 écrans**. La carte d'Elena donne seulement la place des grandes zones. Il faut environ 35 secondes pour le traverser à pied de gauche à droite.
-- Au début, la carte du jeu ne montre **que la maison** ; elle se révèle au fur et à mesure qu'on découvre le monde. Idée : le dessin d'Elena couvert de nuages qui disparaissent (proposition).
+- Au début, la carte du jeu ne montre **que la maison** (décidé par Elena) : pour l'avoir complète, il faut **explorer**. **À mesure qu'on va dans les paysages, ils apparaissent sur la carte.** Idée : le dessin d'Elena couvert de nuages qui disparaissent (proposition).
 
 ## 10. Comment on fabrique les images (décidé)
 
@@ -372,7 +380,7 @@ Une page de crédits, depuis la pause :
 
 1. [x] **Choisir l'outil** : Godot 4.8 + version Web sur GitHub Pages (voir § 11).
 2. **Premier prototype jouable** : l'écran test avec la pastèque ou la feuille qui court, caméra au milieu, collisions (eau, maison, jardin, personnages — voir § 12), entrer dans la maison avec l'écran noir.
-3. **L'histoire et le déroulement** : l'**animation du début** (Meurtue vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (combat contre Meurtue).
+3. **L'histoire et le déroulement** : l'**animation du début** (Meurtue vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (avec toutes les potions, un portail vers l'arène, Meurtue a 15 cœurs ; voir § 2).
 4. **La carte** : premier essai fait (6 × 8 écrans, zones, chemin, rivière, maisons, gentils, monstres, animaux ; voir § 9) — **à tester avec Elena**. Reste : les ingrédients à ramasser, les bords entre les zones, la carte avec les nuages.
 5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes : clavier, manette, et sur tablette ou téléphone un **joystick visible** à l'écran et les boutons **X, Y, A, B** (décidé). Les boutons : **A** agir (ramasser, parler, entrer, s'asseoir), **B** retour (fermer, se relever) et **taper les monstres** (décidé par Elena), **X** boire, **Y** lancer (décidé). On **ramasse avec A** (décidé). Au clavier : Espace ou E, Échap, X, C ; pause P ou Échap ; plein écran F11 (fait).
 6. **Les potions, le sac et le livre** : l'écran de la table, ramasser et ranger dans le coffre sont faits (voir § 4 et § 5) ; l'utilisation des potions aussi (§ 6) ; tous les ingrédients se trouvent maintenant dans le monde (le lait pourri dans la montagne, les plumes sur le chemin de Meurtue). Le miel de l'ours (une caresse) et les ingrédients des monstres sont faits.
@@ -391,7 +399,7 @@ Une page de crédits, depuis la pause :
    - Combien de chapeaux sur les monstres, combien dans les coffres ? Les monstres portent-ils le chapeau sur leur dessin (l'ordinateur peut le poser sur leur tête) ?
    - **Noï** est dessiné **avec** son chapeau noir : faut-il un dessin de Noï sans chapeau ? Et des gentils **tristes** (dessins ou juste une petite larme) ?
    - Avant, on donnait de la **nourriture** aux gentils : c'est remplacé par le chapeau, ou on garde les deux ?
-2. **La fin** : le combat se passe-t-il à la maison de Meurtue ? Faut-il une super-potion ? Sa maison est-elle visible sur la carte dès le début ?
+2. **La fin** : décidé (§ 2) — il faut toutes les potions, puis Meurtue nous envoie par un portail dans une arène, où il a 15 cœurs. Reste : le portail, l'arène, comment on le tape. Sa maison est-elle visible sur la carte dès le début ?
 3. *(Optionnel)* **S'asseoir** fait-il regagner de la vie ?
 4. [x] **Battre un monstre** : décidé (§ 7) — on le tape avec B jusqu'à ce qu'il n'ait plus de cœurs, ou on lui lance une potion de mort. Reste : les effets propres à chaque potion de mort (nuage puant de fumor, flaque collante de collou…) et les chapeaux sur la tête des monstres.
 5. *(Plus tard)* **Les chiffres du jeu** : combien de points pour un monstre battu ? Combien de choses dans le sac avant costo ? Combien de temps pour qu'une plante repousse ?
