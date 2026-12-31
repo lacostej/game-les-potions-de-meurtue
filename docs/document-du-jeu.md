@@ -126,10 +126,12 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - L'arrivée de l'escalier.
 - Un **tapis** (blanc avec un cœur).
 - Le **lit** : orange, oreiller rouge, couverture jaune.
-- Un **four** (avec une casserole dessus).
+- Un **four** (avec une casserole dessus) : on y **cuit le poisson** (A devant le four : les poissons deviennent des saumons grillés ; choix d'Elena, fait).
 - Un **frigo** et un **congélateur** (armoire bleue « F » et « C »).
 - Une **table orange avec 2 chaises**.
 - Une **cheminée** (verte, avec un feu de bois, une hotte vert foncé marquée « CHEMINÉE » et de la fumée jaune) et une **bibliothèque** (avec les livres « Potions », « Cool », « Bien »…), pour **décorer** (décidé ; dessinées par Elena). Elles seront placées quand on pourra monter à l'étage, plutôt sur le mur vide à gauche (proposition).
+
+**On peut monter à l'étage** (fait) : par l'escalier en haut à gauche du rez-de-chaussée ; on redescend par l'arrivée de l'escalier à gauche de l'étage.
 
 **Début du jeu** : on apparaît à l'étage, dans le lit. On descend et on trouve le livre des potions sur la table : Meurtue a volé presque toutes les pages, il n'en reste que quelques-unes.
 
@@ -304,6 +306,12 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **1000 points = 1 cœur en plus**.
 - **Quand on n'a plus de cœurs** (décidé) : on **se réveille dans son lit**, sans rien perdre. Comme ça, on n'est jamais bloqué. (Fait ; en attendant qu'on puisse monter à l'étage, on se réveille au rez-de-chaussée.)
 - Pour regagner des cœurs perdus : **manger** (poisson, baies…), **se soigner, dormir** (ou s'asseoir, proposition).
+- **Manger** (décidé par Elena, fait) : la nourriture est dans la rangée du bas avec les potions ; on la choisit et on appuie sur **X**. Le **poisson** rend **1 cœur**, le **saumon grillé** rend **tous les cœurs**. La nourriture et les baies restent dans le sac (elles ne vont pas dans le coffre).
+
+### La pêche (décidé par Elena, fait)
+- **Plana** donne sa **canne à pêche** quand on lui **rend son chapeau** (sa bulle montre chapeau ➜ canne).
+- **Au bord de l'eau** (lac, mer, rivière), on appuie sur **P** (ou **A** sur tablette, s'il n'y a rien à ramasser) : on voit la canne d'Elena, on **attend sans bouger**, et **le poisson arrive** dans le sac. Si on bouge, il s'en va.
+- On le **cuit au four de l'étage** (saumon grillé), ou on le mange tout de suite.
 
 ## 8. La nuit
 
@@ -370,6 +378,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Potions** : 3 de chaque potion, arrêter tous les effets, la page des crédits.
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
+- **Pêche** : la canne à pêche, aller au bord du lac, 3 poissons, monter à l'étage.
 - **Échanges** : 10 baies, un chapeau, aller voir Noï, aller voir l'oiseau.
 - **Bêtises** : Mailliau ici, Scorpio endort les animaux, Meurtue casse le jardin, un rocher de Caibu, tout réparer.
 - **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; un monstre vole une page ; battre Meurtue (le combat dans l'arène) ; rendre gris les arbres autour ; réparer tous les arbres ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
@@ -397,7 +406,7 @@ Une page de crédits, depuis la pause :
 2. **Premier prototype jouable** : l'écran test avec la pastèque ou la feuille qui court, caméra au milieu, collisions (eau, maison, jardin, personnages — voir § 12), entrer dans la maison avec l'écran noir.
 3. **L'histoire et le déroulement** : l'**animation du début** (Meurtue vole les chapeaux des gentils), le réveil dans le lit, le livre des potions presque vide (il reste les pages de tapou et pikou pour battre les 2 premiers monstres), les chapeaux à rendre aux gentils, l'ordre dans lequel on découvre les zones, et la fin (avec toutes les potions, un portail vers l'arène, Meurtue a 15 cœurs ; voir § 2).
 4. **La carte** : premier essai fait (6 × 8 écrans, zones, chemin, rivière, maisons, gentils, monstres, animaux ; voir § 9) — **à tester avec Elena**. Reste : les ingrédients à ramasser, les bords entre les zones, la carte avec les nuages.
-5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes : clavier, manette, et sur tablette ou téléphone un **joystick visible** à l'écran et les boutons **X, Y, A, B** (décidé). Les boutons : **A** agir (ramasser, parler, entrer, s'asseoir), **B** retour (fermer, se relever) et **taper les monstres** (décidé par Elena), **X** boire, **Y** lancer (décidé). On **ramasse avec A** (décidé). Au clavier : Espace ou E, Échap, X, C ; pause P ou Échap ; plein écran F11 (fait).
+5. **Les déplacements des joueurs** : caméra au milieu, vitesse, s'asseoir, entrer et sortir des maisons, animations (sautillement pour courir), commandes : clavier, manette, et sur tablette ou téléphone un **joystick visible** à l'écran et les boutons **X, Y, A, B** (décidé). Les boutons : **A** agir (ramasser, parler, entrer, s'asseoir), **B** retour (fermer, se relever) et **taper les monstres** (décidé par Elena), **X** boire, **Y** lancer (décidé). On **ramasse avec A** (décidé). Au clavier : Espace ou E, Échap, X, C ; pause Échap ; **P pour pêcher** (choix d'Elena) ; plein écran F11 (fait).
 6. **Les potions, le sac et le livre** : l'écran de la table, ramasser et ranger dans le coffre sont faits (voir § 4 et § 5) ; l'utilisation des potions aussi (§ 6) ; tous les ingrédients se trouvent maintenant dans le monde (le lait pourri dans la montagne, les plumes sur le chemin de Meurtue). Le miel de l'ours (une caresse) et les ingrédients des monstres sont faits.
 7. **Les combats et les monstres** : comment on tape, points et cœurs. Les monstres, Meurtue et les animaux **bougent** déjà (fait : promenade, poursuite ; l'oiseau vole le jour, le hibou la nuit, l'escargot avance tout doucement).
 8. **Le jour, la nuit et Meurtue** : jour de 15 min et nuit de 10 min (voir § 8), ce que Meurtue casse, monstres de la nuit, réparation.

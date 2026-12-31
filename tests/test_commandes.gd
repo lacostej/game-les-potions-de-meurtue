@@ -38,14 +38,18 @@ func _tester() -> void:
 		ev.physical_keycode = t[0]
 		ev.pressed = true
 		verifier(InputMap.event_is_action(ev, t[1]), "la touche %s fait « %s »" % [OS.get_keycode_string(t[0]), t[1]])
-	# Pause avec P, reprise avec P.
-	_touche(KEY_P); _touche(KEY_P, false)
+	# P, c'est pêcher (choix d'Elena) ; la pause, c'est Échap.
+	var evp := InputEventKey.new()
+	evp.physical_keycode = KEY_P
+	evp.pressed = true
+	verifier(InputMap.event_is_action(evp, "pecher") and not InputMap.event_is_action(evp, "pause"), "P fait « pêcher »")
+	_touche(KEY_ESCAPE); _touche(KEY_ESCAPE, false)
 	await process_frame
-	verifier(paused and main.get_node_or_null("EcranPause") != null, "P met le jeu en pause")
-	_touche(KEY_P); _touche(KEY_P, false)
+	verifier(paused and main.get_node_or_null("EcranPause") != null, "Échap met le jeu en pause")
+	_touche(KEY_ESCAPE); _touche(KEY_ESCAPE, false)
 	await process_frame
 	await process_frame
-	verifier(not paused and main.get_node_or_null("EcranPause") == null, "P reprend le jeu")
+	verifier(not paused and main.get_node_or_null("EcranPause") == null, "Échap reprend le jeu")
 	# A près de la table : l'écran de la table s'ouvre.
 	main._entrer_maison()
 	await create_timer(1.0).timeout

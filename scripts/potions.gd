@@ -115,6 +115,10 @@ func _process(_delta: float) -> void:
 ## X (boire) ou Y (lancer) : utilise la potion choisie. Renvoie le message affiché.
 func utiliser(geste: String) -> String:
 	var nom := Partie.potion_choisie
+	if Partie.NOURRITURE.has(nom):
+		if geste != "boire":
+			return dire("Ça se mange : bouton X !")
+		return dire(Partie.manger(nom))
 	if nom == "" or Partie.potions.get(nom, 0) < 1:
 		return dire("Tu n'as pas de potion. Fabrique-en à la table !")
 	var r: Dictionary = Partie.recettes[nom]
@@ -278,6 +282,9 @@ func dire(t: String, duree := 3.0) -> String:
 func _noms() -> Array:
 	var noms: Array = Partie.potions.keys()
 	noms.sort()
+	for id in Partie.NOURRITURE:
+		if Partie.sac.get(id, 0) > 0:
+			noms.append(id)   # la nourriture, à la fin de la rangée
 	return noms
 
 
@@ -307,7 +314,8 @@ func _rafraichir() -> void:
 		_rangee.remove_child(c)
 		c.queue_free()
 	for nom in _noms():
-		var r: Dictionary = Partie.recettes[nom]
+		var nourriture: bool = Partie.NOURRITURE.has(nom)
+		var r: Dictionary = {} if nourriture else Partie.recettes[nom]
 		var case := Panel.new()
 		case.custom_minimum_size = Vector2(CASE, CASE + 26)
 		var style := StyleBoxFlat.new()
@@ -317,17 +325,18 @@ func _rafraichir() -> void:
 		style.set_corner_radius_all(14)
 		case.add_theme_stylebox_override("panel", style)
 		var f := TextureRect.new()
-		f.texture = load("res://assets/objets/potions/%s.png" % r["categorie"])
+		f.texture = load("res://assets/" + Partie.NOURRITURE[nom]["image"]) if nourriture \
+			else load("res://assets/objets/potions/%s.png" % r["categorie"])
 		f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		f.position = Vector2(8, 6)
 		f.size = Vector2(CASE - 16, 62)
 		f.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		case.add_child(f)
-		var n = _texte("×%d" % Partie.potions[nom], ["noir"], 22.0)
+		var n = _texte("×%d" % (Partie.sac[nom] if nourriture else Partie.potions[nom]), ["noir"], 22.0)
 		n.position = Vector2(CASE - n.size.x - 6, 46)
 		case.add_child(n)
-		var t = _texte(nom, [COULEUR_CATEGORIE[r["categorie"]]], 22.0)
+		var t = _texte(Partie.NOURRITURE[nom]["nom"] if nourriture else nom, ["orange" if nourriture else COULEUR_CATEGORIE[r["categorie"]]], 22.0)
 		if t.size.x > CASE - 8:
 			t.taille = 22.0 * (CASE - 8) / t.size.x
 		t.position = Vector2((CASE - t.size.x) / 2.0, 80)

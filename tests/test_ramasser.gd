@@ -95,7 +95,7 @@ func _tester() -> void:
 	await create_timer(1.0).timeout
 	main.joueur.position = main.COFFRE + Vector2(0, 120)
 	main.agir()
-	verifier(P.sac.is_empty() and P.coffre.get("noisette", 0) == 1 and P.coffre.get("fraise", 0) == 2, "A au coffre : le sac se vide dans le coffre")
+	verifier(P.sac.keys().all(func(id): return id in P.RESTE_DANS_LE_SAC) and P.coffre.get("noisette", 0) == 1 and P.coffre.get("fraise", 0) == 2, "A au coffre : le sac se vide dans le coffre")
 	verifier(main.get_node_or_null("EcranTable") == null, "au coffre, A n'ouvre pas la table")
 	print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 	quit(1 if echecs > 0 else 0)

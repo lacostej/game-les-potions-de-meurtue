@@ -34,7 +34,13 @@ var heure: float = 0.0            ## secondes depuis le début du jour (0 = mati
 var vitesse_temps: float = 1.0    ## le mode test peut accélérer le temps
 var temps: float = 0.0            ## secondes de jeu depuis le début de la partie (ne revient jamais à 0)
 var ramasses: Dictionary = {}     ## ingrédient ramassé dans le monde -> temps où il repousse
-var potion_choisie := ""          ## la potion qu'on va boire (X) ou lancer (Y)
+var potion_choisie := ""          ## la potion qu'on va boire (X) ou lancer (Y) — ou la nourriture à manger (X)
+## La nourriture (choix d'Elena) : dans le sac, dans la rangée du bas, X pour manger.
+const NOURRITURE := {
+	"poisson": {"nom": "poisson", "image": "objets/peche/poisson.png", "coeurs": 1.0},
+	"saumon_grille": {"nom": "saumon grillé", "image": "objets/nourriture/saumon_grille.png", "coeurs": 99.0},
+}
+const RESTE_DANS_LE_SAC := ["poisson", "saumon_grille", "baie"]   ## pas dans le coffre
 var effets: Dictionary = {}       ## potion en cours d'effet -> temps de fin
 var pouvoirs: Array[String] = []  ## les effets « pour toujours » (costo, bavardo)
 var obstacles_casses: Array[String] = []   ## murs et rochers cassés par kasso
@@ -176,7 +182,7 @@ func depuis_dictionnaire(d: Dictionary) -> void:
 	temps = float(d.get("temps", 0.0))
 	ramasses = d.get("ramasses", {})
 	potion_choisie = String(d.get("potion_choisie", ""))
-	if potions.get(potion_choisie, 0) < 1:
+	if potions.get(potion_choisie, 0) < 1 and sac.get(potion_choisie, 0) < 1:
 		potion_choisie = potions.keys()[0] if potions.size() > 0 else ""
 	effets = d.get("effets", {})
 	pouvoirs.assign(d.get("pouvoirs", []))
@@ -353,10 +359,12 @@ func est_ramasse(cle: String) -> bool:
 ## Au coffre : tout le sac passe dans le coffre. Renvoie combien d'ingrédients.
 func vider_sac_dans_coffre() -> int:
 	var n := 0
-	for id in sac:
+	for id in sac.keys():
+		if id in RESTE_DANS_LE_SAC:
+			continue   # la nourriture et les baies restent dans le sac
 		coffre[id] = coffre.get(id, 0) + sac[id]
 		n += sac[id]
-	sac.clear()
+		sac.erase(id)
 	change.emit()
 	return n
 
@@ -399,8 +407,25 @@ func ajouter_potion(nom: String, nombre := 1) -> void:
 	change.emit()
 
 
+## Manger (X) : le poisson rend 1 cœur, le saumon grillé tous les cœurs (choix d'Elena).
+func manger(id: String) -> String:
+	if sac.get(id, 0) < 1:
+		return "Tu n'en as plus."
+	sac[id] -= 1
+	if sac[id] == 0:
+		sac.erase(id)
+		if potion_choisie == id:
+			potion_choisie = potions.keys()[0] if potions.size() > 0 else ""
+	var avant := coeurs
+	coeurs = minf(coeurs + NOURRITURE[id]["coeurs"], coeurs_max)
+	change.emit()
+	if NOURRITURE[id]["coeurs"] >= 99.0:
+		return "Miam, le saumon grillé ! Tous tes cœurs !"
+	return "Miam, le poisson ! +%s cœur." % ("1" if coeurs - avant >= 1.0 else str(snappedf(coeurs - avant, 0.5)))
+
+
 func choisir_potion(nom: String) -> void:
-	if potions.get(nom, 0) > 0:
+	if potions.get(nom, 0) > 0 or (NOURRITURE.has(nom) and sac.get(nom, 0) > 0):
 		potion_choisie = nom
 		change.emit()
 

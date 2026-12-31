@@ -37,6 +37,7 @@ var main
 var proche: Node2D = null      ## le marchand tout près (ou null)
 var _bulle: Node2D
 var _bulle_chapeau: Node2D
+var _bulle_canne: Node2D     ## Plana : chapeau ➜ canne à pêche
 
 
 func _init(le_main) -> void:
@@ -49,6 +50,10 @@ func _ready() -> void:
 	_bulle.visible = false
 	add_child(_bulle)
 	_bulle_chapeau = _creer_bulle(CHAPEAU, 70.0, PAGE, 95.0)
+	_bulle_canne = _creer_bulle(CHAPEAU, 70.0, "objets/peche/canne_a_peche.png", 100.0)
+	_bulle_canne.name = "BulleCanne"
+	_bulle_canne.visible = false
+	add_child(_bulle_canne)
 	_bulle_chapeau.name = "BulleChapeau"
 	_bulle_chapeau.visible = false
 	add_child(_bulle_chapeau)
@@ -57,11 +62,13 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	proche = marchand_proche()
 	var animal := proche != null and String(proche.name) in ANIMAUX
+	var plana := proche != null and String(proche.name) == "plana"
 	_bulle.visible = animal
-	_bulle_chapeau.visible = proche != null and not animal
+	_bulle_chapeau.visible = proche != null and not animal and not plana
+	_bulle_canne.visible = plana
 	if proche:
 		var haut: float = (proche.get_node("Sprite") as Sprite2D).texture.get_height()
-		var b := _bulle if animal else _bulle_chapeau
+		var b := _bulle if animal else (_bulle_canne if plana else _bulle_chapeau)
 		b.global_position = proche.global_position + Vector2(40, -haut - 10.0)
 
 
@@ -120,7 +127,14 @@ func rendre_chapeau(nom: String) -> String:
 	Partie.gentils_contents.append(nom)
 	var manquantes: Array = Partie.recettes.keys().filter(func(p): return p not in Partie.pages and not Partie.pages_volees.has(p))
 	var t := "Merci ! %s a retrouvé son chapeau !" % n
-	if not manquantes.is_empty():
+	if nom == "plana":
+		# Plana donne sa canne à pêche (choix d'Elena).
+		if not "canne" in Partie.pouvoirs:
+			Partie.pouvoirs.append("canne")
+		t += " Elle te donne sa canne à pêche ! Au bord de l'eau, appuie sur P."
+		if main.ingredients_monde:
+			main.ingredients_monde.montrer_au_dessus("canne", "objets/peche/canne_a_peche.png", 0.0, "+1")
+	elif not manquantes.is_empty():
 		var page: String = manquantes[randi() % manquantes.size()]
 		Partie.donner_page(page)
 		t += " Nouvelle page : %s." % page

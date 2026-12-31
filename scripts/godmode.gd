@@ -419,6 +419,33 @@ func donner_baies() -> void:
 	Partie.ajouter_ingredient("baie", 10)
 
 
+func donner_canne() -> void:
+	if not "canne" in Partie.pouvoirs:
+		Partie.pouvoirs.append("canne")
+	Partie.change.emit()
+
+
+func donner_poissons() -> void:
+	Partie.ajouter_ingredient("poisson", 3)
+
+
+## Au bord du lac, côté droit (là où on peut pêcher).
+func aller_au_lac() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("aller_a"):
+		_menu.visible = false
+		scene.aller_a(Vector2(5376 + 1190 + 120, 7813))
+
+
+func aller_a_l_etage() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("_mettre_a_l_etage"):
+		_menu.visible = false
+		if not scene._dans_maison:
+			scene._mettre_dans_maison()
+		scene._mettre_a_l_etage()
+
+
 func donner_chapeau() -> void:
 	Partie.chapeaux += 1
 	Partie.change.emit()
@@ -538,6 +565,7 @@ func _creer_menu() -> void:
 			["Un monstre vole une page", monstre_vole_page], ["Battre Meurtue", battre_meurtue],
 			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours],
 			["Meurtue abîme les arbres ici", abimer_arbres_ici], ["Réparer tous les arbres", reparer_tous_les_arbres]]],
+		["Pêche", [["La canne à pêche", donner_canne], ["Aller au bord du lac", aller_au_lac], ["3 poissons", donner_poissons], ["Monter à l'étage", aller_a_l_etage]]],
 		["Échanges", [["10 baies", donner_baies], ["Un chapeau", donner_chapeau], ["Aller voir Noï", aller_voir_noi], ["Aller voir l'oiseau", aller_voir_oiseau]]],
 		["Bêtises", [["Mailliau : sucre d'orge et barbe à papa ici", betise_mailliau], ["Scorpio endort les animaux", betise_scorpio], ["Scorpio endort l'ours", betise_ours],
 			["Meurtue casse le jardin", betise_jardin], ["Caibu : un rocher sur le chemin", betise_caibu], ["Tout réparer", tout_reparer]]],

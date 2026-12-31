@@ -47,6 +47,7 @@ godot --headless --path . --script res://tests/test_qui_bouge.gd -- --godmode
 godot --headless --path . --script res://tests/test_combat.gd -- --godmode
 godot --headless --path . --script res://tests/test_betises.gd -- --godmode
 godot --headless --path . --script res://tests/test_echanges.gd -- --godmode
+godot --headless --path . --script res://tests/test_peche.gd -- --godmode
 godot --headless --path . --script res://tests/test_texte_elena.gd
 godot --headless --path . --script res://tests/test_table.gd
 godot --headless --path . --script res://tests/test_commandes.gd

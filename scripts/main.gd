@@ -13,6 +13,7 @@ const CartePeinte := preload("res://scripts/carte_peinte.gd")
 const QuiBouge := preload("res://scripts/qui_bouge.gd")
 const Arene := preload("res://scripts/arene.gd")
 const Echanges := preload("res://scripts/echanges.gd")
+const Peche := preload("res://scripts/peche.gd")
 const Potions := preload("res://scripts/potions.gd")
 ## Le poké-coffre du rez-de-chaussée, à côté de la table (ses pieds, dans le dessin de la pièce).
 const COFFRE := Vector2(1490, 1090)
@@ -31,6 +32,8 @@ var donnees: Dictionary
 var monde: Node2D            # l'extérieur
 var tri: Node2D              # tout ce qui est trié par profondeur (Y-sort)
 var interieur: Node2D        # le rez-de-chaussée de la maison
+var etage: Node2D            # l'étage (le four, le lit…)
+var a_l_etage := false
 var joueur: CharacterBody2D
 var fondu: ColorRect
 var aide: Label
@@ -52,6 +55,7 @@ var _rng := RandomNumberGenerator.new()
 # La carte du mode test (touche M) : tout le monde en un écran, clic = y aller.
 var arene                  # scripts/arene.gd : le combat contre Meurtue
 var echanges               # scripts/echanges.gd : baies contre indices
+var peche                  # scripts/peche.gd : la canne de Plana, les poissons
 var carte_ouverte := false
 var _camera_carte: Camera2D
 var _etiquettes: Node2D
@@ -86,6 +90,8 @@ func _ready() -> void:
 	add_child(arene)
 	echanges = Echanges.new(self)
 	monde.add_child(echanges)
+	peche = Peche.new(self)
+	add_child(peche)
 	_creer_carte()
 	if reprise and Partie.dans_maison:
 		_mettre_dans_maison()
@@ -193,7 +199,8 @@ func _creer_commandes() -> void:
 		"retour": [[KEY_ESCAPE, KEY_B], JOY_BUTTON_B],
 		"boire": [[KEY_X], JOY_BUTTON_X],
 		"lancer": [[KEY_C, KEY_Y], JOY_BUTTON_Y],   # Y comme le bouton Y (Elena le cherchait)
-		"pause": [[KEY_P, KEY_ESCAPE], JOY_BUTTON_START],
+		"pause": [[KEY_ESCAPE], JOY_BUTTON_START],
+		"pecher": [[KEY_P], JOY_BUTTON_RIGHT_STICK],   # P comme pêcher (choix d'Elena)
 		"plein_ecran": [[KEY_F11], -1],
 		"potion_precedente": [[], JOY_BUTTON_LEFT_SHOULDER],
 		"potion_suivante": [[], JOY_BUTTON_RIGHT_SHOULDER],
@@ -233,6 +240,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("agir"):
 		agir()
 		return
+	if event.is_action_pressed("pecher") and peche:
+		peche.pecher()
+		return
 	# B dans le monde : taper le monstre le plus proche (les menus prennent B avant).
 	# La caresse à l'ours, c'est Y (choix d'Elena : « B c'est frapper »), dans potions.gd.
 	if event.is_action_pressed("retour") and not _dans_maison and joueur:
@@ -251,7 +261,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Partie.personnage = autre
 		_a_sauver = true
 	# Dans la maison : un clic sur la table ouvre l'écran pour fabriquer les potions.
-	if _dans_maison and event is InputEventMouseButton and event.pressed \
+	if _dans_maison and not a_l_etage and event is InputEventMouseButton and event.pressed \
 			and event.button_index == MOUSE_BUTTON_LEFT and TABLE.has_point(interieur.get_local_mouse_position()):
 		ouvrir_table()
 		return
@@ -593,11 +603,98 @@ func _creer_interieur() -> void:
 
 	# Sortie : en redescendant tout en bas de la pièce.
 	interieur.add_child(_zone("Sortie", Rect2(0, t.y - 40, t.x, 40), _sortir_maison))
+	# L'escalier (en haut à gauche du dessin d'Elena) : on monte à l'étage.
+	interieur.add_child(_zone("Escalier", ESCALIER_REZ, monter))
 
 	var cam := Camera2D.new()
 	cam.name = "CameraPiece"
 	cam.position = t / 2.0
 	interieur.add_child(cam)
+	_creer_etage()
+
+
+## L'étage (dessin d'Elena) : l'arrivée de l'escalier à gauche, le lit, le four (pour cuire
+## le poisson, choix d'Elena), le frigo, la table. On redescend par l'escalier.
+const ESCALIER_REZ := Rect2(40, 120, 230, 110)
+const ARRIVEE_REZ := Vector2(330, 340)
+const ESCALIER_ETAGE := Rect2(180, 640, 200, 230)
+const ARRIVEE_ETAGE := Vector2(560, 940)
+const FOUR := Vector2(1025, 880)
+func _creer_etage() -> void:
+	etage = Node2D.new()
+	etage.name = "Etage"
+	etage.position = Vector2(0, -10000)
+	etage.visible = false
+	add_child(etage)
+	var piece := Sprite2D.new()
+	piece.texture = load("res://assets/interieur/etage.png")
+	piece.centered = false
+	etage.add_child(piece)
+	var t := piece.texture.get_size()
+	var e := 100.0
+	etage.add_child(_obstacle_rect("MurHaut", Rect2(0, -e, t.x, e + 560)))   # la lampe, le mur
+	etage.add_child(_obstacle_rect("MurBas", Rect2(0, t.y, t.x, e)))
+	etage.add_child(_obstacle_rect("MurGauche", Rect2(-e, 0, e, t.y)))
+	etage.add_child(_obstacle_rect("MurDroite", Rect2(t.x, 0, e, t.y)))
+	etage.add_child(_zone("Escalier", ESCALIER_ETAGE, descendre))
+	var cam := Camera2D.new()
+	cam.name = "CameraPiece"
+	cam.position = t / 2.0
+	etage.add_child(cam)
+
+
+func monter() -> void:
+	if _en_transition or not _dans_maison or a_l_etage:
+		return
+	await _fondu_noir()
+	_mettre_a_l_etage()
+	await _fondu_clair()
+	if potions:
+		potions.dire("L'étage ! Le four est là : A pour cuire ton poisson.")
+
+
+func _mettre_a_l_etage() -> void:
+	a_l_etage = true
+	interieur.visible = false
+	etage.visible = true
+	joueur.reparent(etage, false)
+	joueur.position = ARRIVEE_ETAGE
+	(etage.get_node("CameraPiece") as Camera2D).make_current()
+
+
+func descendre() -> void:
+	if _en_transition or not a_l_etage:
+		return
+	await _fondu_noir()
+	a_l_etage = false
+	etage.visible = false
+	interieur.visible = true
+	joueur.reparent(interieur, false)
+	joueur.position = ARRIVEE_REZ
+	(interieur.get_node("CameraPiece") as Camera2D).make_current()
+	await _fondu_clair()
+
+
+## Le piece où est le joueur dans la maison (rez-de-chaussée ou étage).
+func piece_actuelle() -> Node2D:
+	return etage if a_l_etage else interieur
+
+
+## Le four de l'étage (choix d'Elena) : tous les poissons du sac deviennent des saumons grillés.
+func cuire() -> String:
+	var n: int = Partie.sac.get("poisson", 0)
+	var t := ""
+	if n == 0:
+		t = "Le four est chaud, mais tu n'as pas de poisson. Va pêcher !"
+	else:
+		Partie.sac.erase("poisson")
+		Partie.ajouter_ingredient("saumon_grille", n)
+		t = "Miam ! %d saumon%s grillé%s !" % [n, "s" if n > 1 else "", "s" if n > 1 else ""]
+		if ingredients_monde:
+			ingredients_monde.montrer_au_dessus("saumon_grille", "objets/nourriture/saumon_grille.png", 0.0, "+%d" % n)
+	if potions:
+		potions.dire(t)
+	return t
 
 
 func _entrer_maison() -> void:
@@ -611,6 +708,8 @@ func _entrer_maison() -> void:
 ## Dans la maison, sans fondu (aussi quand on reprend une partie sauvegardée dans la maison).
 func _mettre_dans_maison() -> void:
 	_dans_maison = true
+	a_l_etage = false
+	etage.visible = false
 	monde.visible = false
 	monde.process_mode = Node.PROCESS_MODE_DISABLED
 	interieur.visible = true
@@ -672,7 +771,7 @@ func _creer_fondu() -> void:
 	fondu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	calque.add_child(fondu)
 	aide = Label.new()
-	aide.text = "ZQSD : bouger  •  E : ramasser  •  B : taper  •  X : boire  •  Y : lancer  •  Tab : personnage"
+	aide.text = "ZQSD : bouger  •  E : ramasser  •  B : taper  •  X : boire, manger  •  Y : lancer  •  P : pêcher  •  Tab : personnage"
 	if Godmode.actif:
 		aide.text += "  •  F1 : test"
 	# La version (écrite par la CI dans data/version.json) : pour savoir si le navigateur a la dernière.
@@ -847,8 +946,14 @@ func agir() -> void:
 			reprendre_page(pv)
 		elif echanges and echanges.marchand_proche():
 			echanges.echanger()   # une baie contre un indice (choix d'Elena)
-		elif ingredients_monde:
-			ingredients_monde.ramasser_le_plus_proche()
+		elif ingredients_monde and ingredients_monde.ramasser_le_plus_proche() != "":
+			pass
+		elif peche and peche.a_la_canne():
+			peche.pecher()   # A au bord de l'eau pêche aussi (tablette : pas de touche P)
+		return
+	if a_l_etage:
+		if joueur.position.distance_to(FOUR) < 260.0:
+			cuire()
 		return
 	if joueur.position.distance_to(COFFRE) < 230.0:
 		var n: int = Partie.vider_sac_dans_coffre()
@@ -1557,10 +1662,12 @@ func basculer_carte() -> void:
 		_brouillard.queue_redraw()
 		monde.visible = true
 		interieur.visible = false
+		etage.visible = false
 		monde.process_mode = Node.PROCESS_MODE_DISABLED   # les monstres attendent
 	else:
 		monde.visible = not _dans_maison
-		interieur.visible = _dans_maison
+		interieur.visible = _dans_maison and not a_l_etage
+		etage.visible = _dans_maison and a_l_etage
 		monde.process_mode = Node.PROCESS_MODE_DISABLED if _dans_maison else Node.PROCESS_MODE_INHERIT
 	if carte_ouverte:
 		var vue := get_viewport_rect().size
@@ -1572,7 +1679,7 @@ func basculer_carte() -> void:
 	else:
 		_camera_carte.enabled = false
 		if _dans_maison:
-			(interieur.get_node("CameraPiece") as Camera2D).make_current()
+			(piece_actuelle().get_node("CameraPiece") as Camera2D).make_current()
 		else:
 			joueur.camera.make_current()
 			joueur.camera.reset_smoothing()
@@ -1651,6 +1758,8 @@ func aller_au_lieu(nom: String) -> void:
 
 func _quitter_maison_directement() -> void:
 	_dans_maison = false
+	a_l_etage = false
+	etage.visible = false
 	interieur.visible = false
 	monde.visible = true
 	monde.process_mode = Node.PROCESS_MODE_INHERIT
