@@ -532,15 +532,11 @@ func message_battu() -> String:
 	return t
 
 
-## La page que ce monstre donne : celle qu'il nous a volée, sinon la sienne (PAGE_DE),
-## sinon une qu'on n'a pas, au hasard.
+## La page que ce monstre donne : la sienne (PAGE_DE), sinon une qu'on n'a pas, au hasard
+## (pas une page volée : elles sont devant la maison de Meurtue).
 func page_a_donner() -> String:
-	# D'abord la page qu'il nous a volée (choix d'Elena : les monstres volent des pages).
-	var volee := Partie.page_volee_par(nom)
-	if volee != "":
-		return volee
 	var sienne: String = PAGE_DE.get(nom, "")
-	if sienne != "" and sienne not in Partie.pages:
+	if sienne != "" and sienne not in Partie.pages and not Partie.pages_volees.has(sienne):
 		return sienne
 	var manquantes: Array = []
 	for p in Partie.recettes:

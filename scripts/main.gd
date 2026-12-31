@@ -89,6 +89,7 @@ func _process(delta: float) -> void:
 	if tri:
 		_surveiller_le_jardin(delta)
 		_surveiller_les_pages(delta)
+		_rafraichir_papiers()
 		_montrer_ours_endormi()
 	if tri and Partie.est_la_nuit() != _nuit_avec_monstres:
 		_monstres_de_la_nuit(Partie.est_la_nuit())
@@ -817,7 +818,10 @@ func _total(d: Dictionary) -> int:
 ## Plus tard : ramasser, parler aux gentils, s'asseoir…
 func agir() -> void:
 	if not _dans_maison:
-		if ingredients_monde:
+		var pv := page_volee_proche()
+		if pv != "":
+			reprendre_page(pv)
+		elif ingredients_monde:
 			ingredients_monde.ramasser_le_plus_proche()
 		return
 	if joueur.position.distance_to(COFFRE) < 230.0:
@@ -1282,7 +1286,7 @@ func voler_la_nuit() -> String:
 	var p := Partie.voler_page(nom)
 	if p == "":
 		return ""
-	_vol_a_dire = "Pendant que tu n'étais pas à la maison, %s a volé la page de %s dans le livre ! Bats-le pour la reprendre." % [nom.capitalize(), p]
+	_vol_a_dire = "Pendant que tu n'étais pas à la maison, %s a volé la page de %s dans le livre ! Elle est devant la maison de Meurtue." % [nom.capitalize(), p]
 	return _vol_a_dire
 
 
@@ -1291,7 +1295,71 @@ func voler_une_page(nom: String) -> String:
 	var p := Partie.voler_page(nom)
 	if p == "":
 		return ""
-	return "%s t'a volé la page de %s ! Bats-le pour la reprendre." % [nom.capitalize(), p]
+	return "%s t'a volé la page de %s ! Elle est devant la maison de Meurtue." % [nom.capitalize(), p]
+
+
+## Les pages volées sont par terre devant la maison de Meurtue (choix d'Elena) :
+## le papier d'Elena, et A pour la reprendre.
+const PAGES_DEVANT_MEURTUE := Vector2(1440, 2230)
+const PORTEE_PAPIER := 130.0
+var _papiers := {}   # page -> Node2D
+
+
+func _rafraichir_papiers() -> void:
+	for p in _papiers.keys():
+		if not Partie.pages_volees.has(p):
+			_papiers[p].queue_free()
+			_papiers.erase(p)
+	for p in Partie.pages_volees:
+		if not _papiers.has(p):
+			_papiers[p] = _creer_papier(p)
+		# Rangés devant la porte, toujours à la même place pour la même page (25 places).
+		var k: int = maxi(0, Partie.recettes.keys().find(p))
+		_papiers[p].position = PAGES_DEVANT_MEURTUE + Vector2(((k % 5) - 2) * 120.0, (k / 5) * 90.0)
+		var pres: bool = _papiers[p].position.distance_to(joueur.global_position) < PORTEE_PAPIER and not _dans_maison
+		_papiers[p].get_node("A").visible = pres
+
+
+func _creer_papier(page: String) -> Node2D:
+	var n := Node2D.new()
+	n.name = "PageVolee_" + page
+	var s := Sprite2D.new()
+	s.texture = load("res://assets/objets/papiers/papier_monstre.png")
+	var t := s.texture.get_size()
+	var k := 80.0 / maxf(t.x, t.y)
+	s.scale = Vector2(k, k)
+	s.offset = Vector2(0, -t.y / 2.0)
+	n.add_child(s)
+	var a := TexteElena.new()
+	a.name = "A"
+	a.couleurs = PackedStringArray(["vert"])
+	a.taille = 40.0
+	a.contour = 4.0
+	a.texte = "A"
+	a.position = Vector2(-12, -150)
+	a.visible = false
+	n.add_child(a)
+	tri.add_child(n)
+	return n
+
+
+## La page volée la plus proche (à portée de A), ou "".
+func page_volee_proche() -> String:
+	if _dans_maison or joueur == null:
+		return ""
+	for p in _papiers:
+		if _papiers[p].position.distance_to(joueur.global_position) < PORTEE_PAPIER:
+			return p
+	return ""
+
+
+func reprendre_page(p: String) -> void:
+	Partie.donner_page(p)
+	if ingredients_monde:
+		ingredients_monde.montrer_au_dessus("page", "objets/papiers/papier_monstre.png", 0.0, p)
+	if potions:
+		potions.dire("Tu as repris ta page : %s !" % p)
+	_rafraichir_papiers()
 
 
 # ---------------------------------------------------------------- sauvegarde

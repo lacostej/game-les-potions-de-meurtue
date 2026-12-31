@@ -170,14 +170,23 @@ func _tester() -> void:
 	verifier("zoum" not in P.pages and P.pages_volees.get("zoum", "") == "caspied", "plus de cœurs : Caspied vole la page de zoum")
 	verifier("tapou" in P.pages and "pikou" in P.pages, "tapou et pikou restent dans le livre")
 	await _attendre(1.5)
-	# On la reprend en battant ce monstre.
+	# Elle est par terre devant la maison de Meurtue : A la reprend.
 	main._sortir_maison()
 	await _attendre(1.0)
-	main.aller_a(cas.global_position + Vector2(-400, 0))
+	await _attendre(0.05)
+	var papier: Node2D = main._papiers.get("zoum")
+	verifier(papier != null and papier.position.distance_to(main.PAGES_DEVANT_MEURTUE) < 400.0, "la page volée est devant la maison de Meurtue")
 	cas.battre()
-	verifier("zoum" in P.pages and P.pages_volees.is_empty(), "battre Caspied : on reprend la page (« %s »)" % cas.message_battu())
+	verifier("zoum" not in P.pages, "battre Caspied ne rend pas la page (elle est chez Meurtue)")
 	root.get_node("Godmode").monstres_reviennent()
+	QB.figes = true
+	main.aller_a(papier.position + Vector2(0, 40))
 	await _attendre(0.1)
+	verifier(main.page_volee_proche() == "zoum" and papier.get_node("A").visible, "tout près : un « A » au-dessus du papier")
+	main.agir()
+	await _attendre(0.05)
+	verifier("zoum" in P.pages and P.pages_volees.is_empty() and main._papiers.is_empty(), "A : on reprend la page")
+	QB.figes = false
 	# La nuit, dehors trop longtemps : un monstre vole une page dans la maison (une fois par nuit).
 	P.pages.assign(["tapou", "pikou", "zoum", "lumio"])
 	P.heure = P.DUREE_JOUR + 10.0
