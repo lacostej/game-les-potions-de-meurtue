@@ -22,6 +22,9 @@ const BLOQUANTS := ["eau"]
 const GOMME := ""
 
 static var fichier := "user://carte_peinte.json"   ## les tests en utilisent un autre
+## La carte peinte du jeu de base (une carte qu'Elena a peinte et envoyée à Claude) :
+## utilisée quand ce navigateur n'a pas encore de carte peinte à lui.
+static var de_base := "res://data/carte_peinte.json"
 
 var main                       ## scripts/main.gd
 var cases := {}                ## Vector2i -> nom du sol peint
@@ -112,9 +115,15 @@ func peindre_ligne(a: Vector2, b: Vector2, sol: String) -> void:
 
 func charger() -> void:
 	cases.clear()
-	if not FileAccess.file_exists(fichier):
-		return
-	var d = JSON.parse_string(FileAccess.get_file_as_string(fichier))
+	if FileAccess.file_exists(fichier):
+		_lire(fichier)
+	elif FileAccess.file_exists(de_base):
+		_lire(de_base)
+	queue_redraw()
+
+
+func _lire(chemin: String) -> void:
+	var d = JSON.parse_string(FileAccess.get_file_as_string(chemin))
 	if not (d is Dictionary) or int(d.get("case", 0)) != int(CASE):
 		push_warning("Carte peinte illisible ou d'une autre taille de case : ignorée.")
 		return
@@ -123,27 +132,46 @@ func charger() -> void:
 		var sol: String = d["cases"][cle]
 		if xy.size() == 2 and sol in SOLS:
 			cases[Vector2i(int(xy[0]), int(xy[1]))] = sol
-	queue_redraw()
 
 
-func sauver() -> void:
+func en_texte() -> String:
 	var d := {}
 	for c in cases:
 		d["%d,%d" % [c.x, c.y]] = cases[c]
+	return JSON.stringify({"version": 1, "case": int(CASE), "cases": d})
+
+
+func sauver() -> void:
 	var f := FileAccess.open(fichier, FileAccess.WRITE)
 	if f == null:
 		push_warning("Impossible de garder la carte peinte (%s)." % fichier)
 		return
-	f.store_string(JSON.stringify({"version": 1, "case": int(CASE), "cases": d}))
+	f.store_string(en_texte())
 	f.close()
 
 
-## Revenir à la carte d'origine (data/monde.json) et oublier la carte peinte.
+## « Envoyer la carte à Claude » (demandé par Elena) : télécharge la carte peinte dans un
+## fichier carte_peinte.json (sur le Web), à envoyer à Claude pour la mettre dans le jeu de base
+## (data/carte_peinte.json). Ailleurs, le fichier est écrit dans user://. Renvoie le texte.
+func exporter() -> String:
+	var t := en_texte()
+	if OS.has_feature("web"):
+		JavaScriptBridge.download_buffer(t.to_utf8_buffer(), "carte_peinte.json", "application/json")
+	else:
+		var f := FileAccess.open("user://carte_peinte_export.json", FileAccess.WRITE)
+		if f:
+			f.store_string(t)
+			f.close()
+	DisplayServer.clipboard_set(t)
+	return t
+
+
+## Revenir à la carte d'origine (data/monde.json, et la carte peinte du jeu de base s'il y en a
+## une) et oublier la carte peinte de ce navigateur.
 func carte_d_origine() -> void:
-	cases.clear()
 	if FileAccess.file_exists(fichier):
 		DirAccess.remove_absolute(fichier)
-	queue_redraw()
+	charger()
 	appliquer(false)
 
 
@@ -411,6 +439,12 @@ func _creer_palette() -> void:
 	origine.focus_mode = Control.FOCUS_NONE
 	origine.pressed.connect(carte_d_origine)
 	colonne.add_child(origine)
+	var envoyer := Button.new()
+	envoyer.text = "Envoyer à Claude"
+	envoyer.tooltip_text = "Télécharge carte_peinte.json : envoie ce fichier à Claude pour le jeu de base"
+	envoyer.focus_mode = Control.FOCUS_NONE
+	envoyer.pressed.connect(exporter)
+	colonne.add_child(envoyer)
 	var fermer := Button.new()
 	fermer.text = "Fermer (M)"
 	fermer.focus_mode = Control.FOCUS_NONE

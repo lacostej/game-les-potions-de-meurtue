@@ -18,6 +18,9 @@ var arbre: Node2D
 
 func _initialize() -> void:
 	CartePeinte.fichier = FICHIER
+	CartePeinte.de_base = "user://test_carte_de_base.json"
+	if FileAccess.file_exists(CartePeinte.de_base):
+		DirAccess.remove_absolute(CartePeinte.de_base)
 	if FileAccess.file_exists(FICHIER):
 		DirAccess.remove_absolute(FICHIER)
 	_nouveau_main()
@@ -117,10 +120,20 @@ func _physics_process(_delta: float) -> bool:
 			main.basculer_carte()
 		22:
 			verifier(not cp.edition and not cp._palette.visible and not cp._grille.visible, "fermer la carte ferme l'éditeur")
+			# « Envoyer à Claude » : la carte peinte dans un fichier (téléchargé sur le Web).
+			var t: String = cp.exporter()
+			verifier("14,35" in t and FileAccess.file_exists("user://carte_peinte_export.json"), "« Envoyer à Claude » : le fichier de la carte peinte")
 			root.get_node("Godmode").carte_d_origine()
 			verifier(cp.cases.is_empty() and not FileAccess.file_exists(FICHIER), "« Carte d'origine » efface la carte peinte")
 		24:
 			verifier(not bloque_ici(p_eau) and bloque_ici(p_lac), "« Carte d'origine » : l'herbe et le lac d'origine reviennent")
+			# La carte peinte du jeu de base (data/carte_peinte.json) : utilisée s'il n'y en a pas d'autre.
+			var f := FileAccess.open(CartePeinte.de_base, FileAccess.WRITE)
+			f.store_string('{"version": 1, "case": 120, "cases": {"3,4": "desert"}}')
+			f.close()
+			cp.carte_d_origine()
+			verifier(cp.cases.get(Vector2i(3, 4), "") == "desert", "la carte peinte du jeu de base est chargée")
+			DirAccess.remove_absolute(CartePeinte.de_base)
 			print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 			quit(1 if echecs > 0 else 0)
 	return false

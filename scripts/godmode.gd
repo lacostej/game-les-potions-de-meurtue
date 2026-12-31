@@ -198,6 +198,13 @@ func peindre_la_carte() -> void:
 
 
 ## Oublier la carte peinte et revenir à celle de data/monde.json.
+## Télécharge la carte peinte (carte_peinte.json) pour l'envoyer à Claude (demandé par Elena).
+func envoyer_la_carte() -> void:
+	var scene := get_tree().current_scene
+	if scene and "carte_peinte" in scene and scene.carte_peinte:
+		scene.carte_peinte.exporter()
+
+
 func carte_d_origine() -> void:
 	var scene := get_tree().current_scene
 	if scene and "carte_peinte" in scene and scene.carte_peinte:
@@ -557,7 +564,7 @@ func _creer_menu() -> void:
 		["Cœurs", [["Pleins", coeurs_pleins], ["½ cœur", demi_coeur], ["Invincible", basculer_invincible]]],
 		["Temps", [["Jour", mettre_jour], ["Nuit", mettre_nuit], ["×30", basculer_temps_rapide]]],
 		["Aller", [["Dans la maison", aller_dans_la_maison], ["Dehors", aller_dehors], ["Carte (M)", basculer_carte]]],
-		["Carte", [["Peindre la carte", peindre_la_carte], ["Carte d'origine", carte_d_origine], ["Découvrir toute la carte", decouvrir_la_carte]]],
+		["Carte", [["Peindre la carte", peindre_la_carte], ["Carte d'origine", carte_d_origine], ["Envoyer la carte peinte à Claude", envoyer_la_carte], ["Découvrir toute la carte", decouvrir_la_carte]]],
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
 		["Personnages", [["Arrêter / faire bouger", basculer_personnages], ["Aller voir Goutu", aller_voir_goutu],

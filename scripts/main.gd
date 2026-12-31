@@ -613,13 +613,13 @@ func _creer_interieur() -> void:
 	_creer_etage()
 
 
-## L'étage (dessin d'Elena) : l'arrivée de l'escalier à gauche, le lit, le four (pour cuire
-## le poisson, choix d'Elena), le frigo, la table. On redescend par l'escalier.
+## L'étage (2ᵉ dessin d'Elena) : l'escalier à gauche, le lit, le four (pour cuire le poisson,
+## choix d'Elena), le frigo et le congélateur, la cheminée, le tapis, la table. On redescend par l'escalier.
 const ESCALIER_REZ := Rect2(40, 120, 230, 110)
 const ARRIVEE_REZ := Vector2(330, 340)
-const ESCALIER_ETAGE := Rect2(180, 640, 200, 230)
-const ARRIVEE_ETAGE := Vector2(560, 940)
-const FOUR := Vector2(1025, 880)
+const ESCALIER_ETAGE := Rect2(170, 505, 190, 70)
+const ARRIVEE_ETAGE := Vector2(450, 820)
+const FOUR := Vector2(870, 600)
 func _creer_etage() -> void:
 	etage = Node2D.new()
 	etage.name = "Etage"
@@ -632,7 +632,7 @@ func _creer_etage() -> void:
 	etage.add_child(piece)
 	var t := piece.texture.get_size()
 	var e := 100.0
-	etage.add_child(_obstacle_rect("MurHaut", Rect2(0, -e, t.x, e + 560)))   # la lampe, le mur
+	etage.add_child(_obstacle_rect("MurHaut", Rect2(0, -e, t.x, e + 505)))   # les meubles, contre le mur
 	etage.add_child(_obstacle_rect("MurBas", Rect2(0, t.y, t.x, e)))
 	etage.add_child(_obstacle_rect("MurGauche", Rect2(-e, 0, e, t.y)))
 	etage.add_child(_obstacle_rect("MurDroite", Rect2(t.x, 0, e, t.y)))

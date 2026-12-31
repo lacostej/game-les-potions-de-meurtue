@@ -121,7 +121,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - L'accès à l'**escalier** vers l'étage.
 - **À côté de la table** : le **coffre à ingrédients**, où on range les ingrédients (décidé). C'est le **poké-coffre** d'Elena (rouge et blanc, avec un bouton jaune). Le même dessin sert peut-être aussi pour les **coffres du monde** où sont cachés des chapeaux (à confirmer).
 
-**Étage** (dessiné par Elena)
+**Étage** (dessiné par Elena ; **2ᵉ version** dans le jeu : l'escalier à gauche, le lit, le four avec sa casserole, le frigo et le congélateur, la cheminée, le tapis au cœur et la table)
 - Une **lampe** au plafond.
 - L'arrivée de l'escalier.
 - Un **tapis** (blanc avec un cœur).
@@ -372,7 +372,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - Pour tester facilement, le jeu a un **mode test** (« godmode »). Il n'existe que si on ouvre la version Web avec **`?godmode=true`** à la fin de l'adresse (ou quand Jerome lance le jeu depuis Godot).
 - **F1** ouvre le menu de test : donner des pages du livre et des ingrédients, remplir ou vider les cœurs, mettre le jour ou la nuit, accélérer le temps, aller dans la maison, **traverser tout**, **vue de loin**, **aller à un lieu** (maison, forêt, plage, lac…), recommencer une partie.
 - Sur la **carte** (M, pour tout le monde), en mode test : tous les noms des lieux, **un clic** emmène le joueur à cet endroit, et « Découvrir toute la carte » enlève les nuages.
-- **Peindre la carte** (décidé) : sur la carte, on choisit un sol (herbe, terre, désert, plage, eau, montagne, magie) et on peint le monde case par case, comme du pixel art (clic gauche ; clic droit = gomme). L'eau peinte bloque le passage et fait disparaître les arbres et les ingrédients qui sont dessus. La carte peinte est gardée dans le navigateur ; **« Carte d'origine »** revient à la carte du jeu.
+- **Peindre la carte** (décidé) : sur la carte, on choisit un sol (herbe, terre, désert, plage, eau, montagne, magie) et on peint le monde case par case, comme du pixel art (clic gauche ; clic droit = gomme). L'eau peinte bloque le passage et fait disparaître les arbres et les ingrédients qui sont dessus. La carte peinte est gardée dans le navigateur ; **« Carte d'origine »** revient à la carte du jeu. **« Envoyer à Claude »** (demandé par Elena) télécharge la carte peinte dans un fichier `carte_peinte.json` : on l'envoie à Claude, qui la met dans **le jeu de base** (`data/carte_peinte.json`, la carte de tout le monde).
 - **Essai des lettres d'Elena** : une page qui montre des textes écrits avec ses lettres.
 - **Commandes** : afficher le joystick et les boutons X Y A B sur PC, pause, plein écran.
 - **Potions** : 3 de chaque potion, arrêter tous les effets, la page des crédits.
