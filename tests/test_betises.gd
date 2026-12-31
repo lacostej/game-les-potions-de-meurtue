@@ -3,7 +3,7 @@ extends SceneTree
 ##   godot --headless --path . --script res://tests/test_betises.gd -- --godmode
 ## Mailliau : arbres en sucre d'orge, buissons en barbe à papa (sylvo, florie réparent) ;
 ## Scorpio endort les animaux (savora) ; Meurtue casse le jardin si on reste dans la maison
-## la nuit (florie, gardou) ; Caibu pose des rochers devant le joueur (kasso).
+## la nuit (florie, gardou) ; Caibu pose des rochers sur le chemin de terre (kasso).
 
 var main
 var P
@@ -127,13 +127,16 @@ func _tester() -> void:
 	P.effets.clear()
 	P.heure = 60.0
 
-	# Caibu pose un rocher devant le joueur ; kasso le casse.
+	# Caibu pose un rocher sur le chemin de terre ; kasso le casse.
 	var caibu = main.tri.get_node("caibu_debout")
 	caibu.global_position = caibu.maison
 	main.aller_a(caibu.maison + Vector2(300, 0))
 	caibu._prochain_rocher = 0.0
 	await _attendre(0.3)
 	verifier(P.rochers_caibu.size() >= 1, "Caibu pose un rocher pour bloquer le joueur (%d)" % P.rochers_caibu.size())
+	var pr: Array = P.rochers_caibu[0]
+	var pos_r := Vector2(pr[0], pr[1])
+	verifier(main.sur_le_chemin_de_terre(pos_r).distance_to(pos_r) < 2.0, "le rocher est sur le chemin de terre (choix d'Elena)")
 	QB.figes = true
 	var rocher = _proche(func(o): return o.has_meta("caibu"), main.joueur.global_position)
 	msg = main.potions._effet_lance("kasso", rocher.global_position)

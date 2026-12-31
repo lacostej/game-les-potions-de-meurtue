@@ -404,7 +404,7 @@ func betise_caibu() -> void:
 	var scene := get_tree().current_scene
 	if scene and scene.has_method("poser_rocher"):
 		var j = scene.joueur
-		scene.poser_rocher(j.global_position + (j.regard if j.regard != Vector2.ZERO else Vector2.RIGHT) * 230.0)
+		scene.poser_rocher(scene.sur_le_chemin_de_terre(j.global_position + (j.regard if j.regard != Vector2.ZERO else Vector2.RIGHT) * 230.0))
 
 
 ## Tout réparer : arbres, buissons, animaux, jardin, rochers de Caibu.
@@ -487,7 +487,7 @@ func _creer_menu() -> void:
 			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours],
 			["Meurtue abîme les arbres ici", abimer_arbres_ici], ["Réparer tous les arbres", reparer_tous_les_arbres]]],
 		["Bêtises", [["Mailliau : sucre d'orge et barbe à papa ici", betise_mailliau], ["Scorpio endort les animaux", betise_scorpio], ["Scorpio endort l'ours", betise_ours],
-			["Meurtue casse le jardin", betise_jardin], ["Caibu : un rocher devant moi", betise_caibu], ["Tout réparer", tout_reparer]]],
+			["Meurtue casse le jardin", betise_jardin], ["Caibu : un rocher sur le chemin", betise_caibu], ["Tout réparer", tout_reparer]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],
 		["Potions", [["3 de chaque potion", donner_potions], ["Plus d'effets", finir_effets], ["Crédits", montrer_credits]]],
 		["Commandes", [["Joystick et boutons X Y A B", basculer_tactile], ["Pause", mettre_pause], ["Plein écran", plein_ecran]]],

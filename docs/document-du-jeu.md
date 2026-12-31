@@ -74,13 +74,13 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 #### Les bêtises des monstres et comment on les répare (décidé)
 
-**Déjà dans le jeu** (rappelées par Elena) : Mailliau (sucre d'orge, barbe à papa), Scorpio (il endort l'oiseau, le hibou, l'escargot et l'ours ; « Zzz »), Caibu (il pose des rochers devant nous quand il nous poursuit), et Meurtue qui **casse le jardin si on reste dans la maison la nuit** (les carottes et les fraises disparaissent ; florie le répare, gardou le protège). Pour l'instant, le sucre d'orge et la barbe à papa sont les dessins d'Elena recoloriés en rouge et rose : Elena peut dessiner un arbre en sucre d'orge et un buisson en barbe à papa. Pas encore : Goutu qui bloque la rivière, Caibu qui casse les arbres, Caspied qui brûle les arbres.
+**Déjà dans le jeu** (rappelées par Elena) : Mailliau (sucre d'orge, barbe à papa), Scorpio (il endort l'oiseau, le hibou, l'escargot et l'ours ; « Zzz »), Caibu (quand il nous poursuit, il pose des rochers **sur le chemin de terre**, là où on va ; choix d'Elena), et Meurtue qui **casse le jardin si on reste dans la maison la nuit** (les carottes et les fraises disparaissent ; florie le répare, gardou le protège). Pour l'instant, le sucre d'orge et la barbe à papa sont les dessins d'Elena recoloriés en rouge et rose : Elena peut dessiner un arbre en sucre d'orge et un buisson en barbe à papa. Pas encore : Goutu qui bloque la rivière, Caibu qui casse les arbres, Caspied qui brûle les arbres.
 
 | Monstre | Ses bêtises | Comment on répare |
 |---|---|---|
 | **Goutu** (eau) | Il **détruit les nénuphars** (de la potion plouf). | **Relancer plouf** |
 | | Il **bloque la rivière** : il n'y a plus d'eau dans la maison, et il faut aller chercher de l'eau au **lac** avec une **fiole** de potion. | **Battre Goutu** : la rivière se débloque |
-| **Caibu** (montagne) | Il **bloque les chemins**. | **kasso** (casse ce qui bloque le chemin) |
+| **Caibu** (montagne) | Il **bloque les chemins** : il pose des rochers sur le chemin de terre (choix d'Elena). | **kasso** (casse ce qui bloque le chemin) |
 | | Il fait un **tremblement de terre** qui **casse les arbres**. | **sylvo** |
 | **Scorpio** (désert) | Il **coupe les arbustes** : les fruits ne poussent plus sur cet arbuste pendant un moment. | **florie** |
 | | Son **venin endort les animaux**, et **l'ours** aussi (choix d'Elena) : l'ours ne donne plus de miel. | **savora**, ou attendre le matin pour l'ours |

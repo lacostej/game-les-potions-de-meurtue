@@ -994,6 +994,23 @@ func poser_rocher(p: Vector2) -> Node2D:
 	return _creer_rocher(p)
 
 
+## Caibu pose ses rochers sur le chemin de terre (choix d'Elena) : le point du chemin
+## le plus proche de p.
+func sur_le_chemin_de_terre(p: Vector2) -> Vector2:
+	var meilleur := p
+	var d_min := INF
+	for c in chemins:
+		if c["bloque"] or c["sol"] != "terre":
+			continue
+		var pts: Array = c["points"]
+		for i in pts.size() - 1:
+			var q := Geometry2D.get_closest_point_to_segment(p, pts[i], pts[i + 1])
+			if q.distance_squared_to(p) < d_min:
+				d_min = q.distance_squared_to(p)
+				meilleur = q
+	return meilleur
+
+
 func _creer_rocher(p: Vector2) -> Node2D:
 	var r := _creer_objet({"texture": "decor/obstacles/rocher.png", "x": p.x, "y": p.y, "type": "batiment"})
 	r.set_meta("caibu", [roundi(p.x), roundi(p.y)])

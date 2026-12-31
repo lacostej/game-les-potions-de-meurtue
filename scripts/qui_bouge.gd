@@ -286,7 +286,8 @@ func cle() -> String:
 func poser_rocher_devant() -> Node2D:
 	var j = main.joueur
 	var dir: Vector2 = j.regard if j.regard != Vector2.ZERO else (j.global_position - global_position).normalized()
-	return main.poser_rocher(j.global_position + dir.normalized() * 230.0)
+	# Sur le chemin de terre (choix d'Elena), là où le joueur va.
+	return main.poser_rocher(main.sur_le_chemin_de_terre(j.global_position + dir.normalized() * 230.0))
 
 
 ## Mailliau et Scorpio abîment ce qu'ils touchent.
