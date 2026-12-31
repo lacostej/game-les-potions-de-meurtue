@@ -146,6 +146,23 @@ func _tester() -> void:
 	P.ajouter_points(1000)
 	verifier(is_equal_approx(P.coeurs_max, maxi + 1.0), "1000 points : un cœur en plus")
 
+	# La nuit, les monstres en plus ne sont pas les uns dans les autres (bug : Goutu partait à la plage).
+	P.heure = P.DUREE_JOUR + 30.0
+	await _attendre(0.1)
+	var goutus: Array = main.tri.get_children().filter(func(o): return "nom" in o and o.nom == "goutu")
+	var serres := false
+	for i in goutus.size():
+		for k in range(i + 1, goutus.size()):
+			if goutus[i].global_position.distance_to(goutus[k].global_position) < 200.0:
+				serres = true
+	verifier(goutus.size() == 3 and not serres, "la nuit : 3 Goutu, chacun à sa place")
+	await _attendre(2.0)
+	var loin_de_chez_lui := false
+	for gt in goutus:
+		if gt.global_position.distance_to(gt.maison) > 900.0:
+			loin_de_chez_lui = true
+	verifier(not loin_de_chez_lui, "les Goutu de la nuit restent près de chez eux (pas à la plage)")
+
 	# Mode test : battre le monstre le plus proche (de jour : pas de monstres de la nuit).
 	P.heure = 60.0
 	root.get_node("Godmode").monstres_reviennent()

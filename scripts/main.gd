@@ -1061,18 +1061,39 @@ func _monstres_de_la_nuit(nuit: bool) -> void:
 	for o in donnees.get("objets", []):
 		if o.get("type") != "personnage" or QuiBouge.genre_de(o["texture"]) != "monstre":
 			continue
+		var places: Array = [Vector2(o["x"], o["y"])]
 		for k in MONSTRES_EN_PLUS_LA_NUIT:
 			var copie: Dictionary = o.duplicate()
-			var angle := TAU * (k + 0.5) / MONSTRES_EN_PLUS_LA_NUIT + 0.7
-			var p := Vector2(o["x"], o["y"]) + Vector2.from_angle(angle) * 320.0
-			if _bloque_ici(p):
-				p = Vector2(o["x"], o["y"]) + Vector2.from_angle(angle + PI) * 320.0
+			var p = _place_libre(Vector2(o["x"], o["y"]), TAU * (k + 0.5) / MONSTRES_EN_PLUS_LA_NUIT + 0.7, places)
+			if p == null:
+				continue
+			places.append(p)
 			copie["x"] = p.x
 			copie["y"] = p.y
 			var m := _creer_objet(copie)
 			m.name = "%s_nuit_%d" % [m.name, k]
 			m.de_nuit = true
 			tri.add_child(m)
+
+
+## Une place pour un monstre de la nuit autour de `centre` : pas dans l'eau ni dans un
+## obstacle, et loin des autres (deux monstres l'un dans l'autre se repoussent très fort :
+## c'est comme ça que les copies de Goutu partaient jusqu'à la plage en sautant).
+func _place_libre(centre: Vector2, angle: float, autres: Array):
+	for essai in 16:
+		var a := angle + essai * TAU / 7.0
+		var r := 320.0 + (essai / 7) * 160.0
+		var p := centre + Vector2.from_angle(a) * r
+		if not Rect2(Vector2(150, 150), _taille() - Vector2(300, 300)).has_point(p) or _bloque_ici(p):
+			continue
+		var loin := true
+		for q in autres:
+			if p.distance_to(q) < 260.0:
+				loin = false
+				break
+		if loin:
+			return p
+	return null
 
 
 func _bloque_ici(p: Vector2) -> bool:
