@@ -1,12 +1,16 @@
 extends Node2D
-## Les échanges (idée d'Elena) : près de l'oiseau, du hibou ou d'un gentil (Noï, Casrol, Labo,
-## Cascoutau, Patata, Plana), une grosse bulle apparaît au-dessus de lui : baies ➜ ampoule.
+## Les échanges (idée d'Elena) : près de l'oiseau ou du hibou, une grosse bulle apparaît
+## au-dessus de lui : baies ➜ ampoule. Les gentils (Noï, Casrol, Labo, Cascoutau, Patata,
+## Plana) ne veulent pas de baies mais leur chapeau (choix d'Elena) : chapeau ➜ page.
 ## Avec A, on lui donne une baie et il donne un indice (l'ampoule) : où trouver un ingrédient
 ## qui nous manque. Les baies se ramassent sur les buissons avec A (ingredients_monde.gd).
 ## Créé par scripts/main.gd (enfant de « Monde »).
 
 const TexteElena := preload("res://scripts/texte_elena.gd")
 const MARCHANDS := ["oiseau", "hibou", "noi", "casrol", "labo", "cascoutau", "patata", "plana"]
+const ANIMAUX := ["oiseau", "hibou"]       ## eux veulent des baies
+const CHAPEAU := "objets/chapeau_noir.png"
+const PAGE := "objets/papiers/papier_monstre.png"
 const PORTEE := 260.0          ## distance (de pieds à pieds) pour que la bulle apparaisse
 const BAIE := "objets/nourriture/baies.png"
 
@@ -32,6 +36,7 @@ const OU := {
 var main
 var proche: Node2D = null      ## le marchand tout près (ou null)
 var _bulle: Node2D
+var _bulle_chapeau: Node2D
 
 
 func _init(le_main) -> void:
@@ -40,17 +45,24 @@ func _init(le_main) -> void:
 
 
 func _ready() -> void:
-	_bulle = _creer_bulle()
+	_bulle = _creer_bulle(BAIE, 85.0, "interface/ampoule.png", 100.0)
 	_bulle.visible = false
 	add_child(_bulle)
+	_bulle_chapeau = _creer_bulle(CHAPEAU, 70.0, PAGE, 95.0)
+	_bulle_chapeau.name = "BulleChapeau"
+	_bulle_chapeau.visible = false
+	add_child(_bulle_chapeau)
 
 
 func _process(_delta: float) -> void:
 	proche = marchand_proche()
-	_bulle.visible = proche != null
+	var animal := proche != null and String(proche.name) in ANIMAUX
+	_bulle.visible = animal
+	_bulle_chapeau.visible = proche != null and not animal
 	if proche:
 		var haut: float = (proche.get_node("Sprite") as Sprite2D).texture.get_height()
-		_bulle.global_position = proche.global_position + Vector2(40, -haut - 10.0)
+		var b := _bulle if animal else _bulle_chapeau
+		b.global_position = proche.global_position + Vector2(40, -haut - 10.0)
 
 
 func marchand_proche() -> Node2D:
@@ -61,8 +73,8 @@ func marchand_proche() -> Node2D:
 	var d_min := PORTEE
 	for nom in MARCHANDS:
 		var o = main.tri.get_node_or_null(nom)
-		if o == null or not o.visible:
-			continue
+		if o == null or not o.visible or nom in Partie.gentils_contents:
+			continue   # un gentil qui a retrouvé son chapeau ne demande plus rien
 		var d: float = o.global_position.distance_to(j)
 		if d < d_min:
 			d_min = d
@@ -76,6 +88,11 @@ func echanger() -> String:
 	if m == null:
 		return ""
 	var t := ""
+	if not String(m.name) in ANIMAUX:
+		t = rendre_chapeau(String(m.name))
+		if main.potions:
+			main.potions.dire(t, 6.0)
+		return t
 	if "endormi" in m and m.endormi:
 		t = "Il dort ! Réveille-le avec savora."
 	elif Partie.sac.get("baie", 0) < 1:
@@ -90,6 +107,26 @@ func echanger() -> String:
 			main.ingredients_monde.montrer_au_dessus("baie", BAIE, 0.0, "-1")
 	if main.potions:
 		main.potions.dire(t, 7.0)
+	return t
+
+
+## Un gentil retrouve son chapeau (document du jeu § 2) : il est content et donne une page
+## du livre qu'on n'a pas encore (laquelle, pour chaque gentil : pas encore décidé).
+func rendre_chapeau(nom: String) -> String:
+	var n: String = {"noi": "Noï"}.get(nom, nom.capitalize())
+	if Partie.chapeaux < 1:
+		return "%s veut son chapeau, pas de baies ! Meurtue le lui a volé." % n
+	Partie.chapeaux -= 1
+	Partie.gentils_contents.append(nom)
+	var manquantes: Array = Partie.recettes.keys().filter(func(p): return p not in Partie.pages and not Partie.pages_volees.has(p))
+	var t := "Merci ! %s a retrouvé son chapeau !" % n
+	if not manquantes.is_empty():
+		var page: String = manquantes[randi() % manquantes.size()]
+		Partie.donner_page(page)
+		t += " Nouvelle page : %s." % page
+		if main.ingredients_monde:
+			main.ingredients_monde.montrer_au_dessus("page", PAGE, 0.0, page)
+	Partie.change.emit()
 	return t
 
 
@@ -113,10 +150,11 @@ func indice() -> String:
 	return "Indice : %s, c'est %s." % [nom, OU.get(id, "quelque part dans le monde")]
 
 
-## La bulle (dessins d'Elena) : sa bulle vide, avec ses baies ➜ sa flèche ➜ son ampoule.
+## La bulle (dessins d'Elena) : sa bulle vide, avec ses baies ➜ sa flèche ➜ son ampoule
+## (ou, pour les gentils, son chapeau ➜ sa flèche ➜ son papier de page).
 ## La pointe de la bulle (en bas à gauche) montre celui qui fait l'échange.
 const LARGEUR_BULLE := 360.0
-func _creer_bulle() -> Node2D:
+func _creer_bulle(gauche: String, h_gauche: float, droite: String, h_droite: float) -> Node2D:
 	var bulle := Node2D.new()
 	bulle.name = "Bulle"
 	bulle.z_index = 70
@@ -132,7 +170,7 @@ func _creer_bulle() -> Node2D:
 	fond.position = Vector2(-0.08 * t.x, -t.y)
 	bulle.add_child(fond)
 	var milieu := Vector2(fond.position.x + t.x * 0.5, fond.position.y + t.y * 0.42)
-	for e in [["objets/nourriture/baies.png", 85.0, -115.0], ["interface/fleche.png", 40.0, 0.0], ["interface/ampoule.png", 100.0, 110.0]]:
+	for e in [[gauche, h_gauche, -115.0], ["interface/fleche.png", 40.0, 0.0], [droite, h_droite, 110.0]]:
 		var s := Sprite2D.new()
 		s.texture = load("res://assets/" + e[0])
 		s.scale = Vector2.ONE * (e[1] / s.texture.get_height())

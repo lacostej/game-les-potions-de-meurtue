@@ -419,6 +419,19 @@ func donner_baies() -> void:
 	Partie.ajouter_ingredient("baie", 10)
 
 
+func donner_chapeau() -> void:
+	Partie.chapeaux += 1
+	Partie.change.emit()
+
+
+func aller_voir_oiseau() -> void:
+	var scene := get_tree().current_scene
+	if scene and "tri" in scene and scene.tri.get_node_or_null("oiseau"):
+		_menu.visible = false
+		var o = scene.tri.get_node("oiseau")
+		scene.aller_a(o.global_position + Vector2(-180, 40))
+
+
 func aller_voir_noi() -> void:
 	var scene := get_tree().current_scene
 	if scene and "tri" in scene and scene.tri.get_node_or_null("noi"):
@@ -525,7 +538,7 @@ func _creer_menu() -> void:
 			["Un monstre vole une page", monstre_vole_page], ["Battre Meurtue", battre_meurtue],
 			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours],
 			["Meurtue abîme les arbres ici", abimer_arbres_ici], ["Réparer tous les arbres", reparer_tous_les_arbres]]],
-		["Échanges", [["10 baies", donner_baies], ["Aller voir Noï", aller_voir_noi]]],
+		["Échanges", [["10 baies", donner_baies], ["Un chapeau", donner_chapeau], ["Aller voir Noï", aller_voir_noi], ["Aller voir l'oiseau", aller_voir_oiseau]]],
 		["Bêtises", [["Mailliau : sucre d'orge et barbe à papa ici", betise_mailliau], ["Scorpio endort les animaux", betise_scorpio], ["Scorpio endort l'ours", betise_ours],
 			["Meurtue casse le jardin", betise_jardin], ["Caibu : un rocher sur le chemin", betise_caibu], ["Tout réparer", tout_reparer]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],

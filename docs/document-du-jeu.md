@@ -258,7 +258,8 @@ Le **caillou brillant** est le caillou dessiné par Elena.
 
 ### Les échanges (décidé par Elena, fait)
 - Les **baies** (dessin d'Elena) poussent **sur tous les buissons** (devant, on les ramasse de tout autour) ; on les ramasse avec **A** et elles repoussent. Un buisson en barbe à papa n'a plus de baies.
-- Près de **l'oiseau, du hibou, de Noï, Casrol, Labo, Cascoutau, Patata ou Plana**, une **grosse bulle** apparaît (la bulle d'Elena) avec **baies ➜ ampoule**.
+- Près de **l'oiseau** ou du **hibou**, une **grosse bulle** apparaît (la bulle d'Elena) avec **baies ➜ ampoule**.
+- **Les gentils** (Noï, Casrol, Labo, Cascoutau, Patata, Plana) **ne veulent pas de baies : ils veulent leur chapeau** (décidé par Elena, fait). Leur bulle montre **chapeau ➜ page**. Si on a un chapeau, **A** le leur rend : ils sont contents et donnent **une page** du livre (laquelle pour chaque gentil : à décider ; pour l'instant, une page qu'on n'a pas). Après, ils ne demandent plus rien. On ne peut pas encore trouver de chapeaux dans le jeu (sur les monstres et dans les coffres : à faire).
 - Avec **A**, on donne une baie, et on reçoit **un indice** (l'ampoule) : où trouver un ingrédient qui nous manque, d'abord ceux des recettes qu'on a.
 - Si l'oiseau ou le hibou dort (Scorpio), il faut d'abord le réveiller avec savora.
 
@@ -369,7 +370,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Potions** : 3 de chaque potion, arrêter tous les effets, la page des crédits.
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
-- **Échanges** : 10 baies, aller voir Noï.
+- **Échanges** : 10 baies, un chapeau, aller voir Noï, aller voir l'oiseau.
 - **Bêtises** : Mailliau ici, Scorpio endort les animaux, Meurtue casse le jardin, un rocher de Caibu, tout réparer.
 - **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; un monstre vole une page ; battre Meurtue (le combat dans l'arène) ; rendre gris les arbres autour ; réparer tous les arbres ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).

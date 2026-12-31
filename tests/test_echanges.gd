@@ -45,26 +45,40 @@ func _initialize() -> void:
 	verifier(not b2["noeud"].visible, "buisson en barbe à papa : plus de baies")
 	main.reparer_buissons(b2["buisson"].position, 50.0)
 
-	# Près de Noï : la bulle. A : une baie contre un indice.
-	root.get_node("Godmode").aller_voir_noi()
+	# Près de l'oiseau : la bulle baies ➜ ampoule. A : une baie contre un indice.
+	root.get_node("Godmode").aller_voir_oiseau()
 	await _attendre(0.1)
 	var e = main.echanges
-	verifier(e.marchand_proche() != null and e.marchand_proche().name == "noi", "Noï est tout près")
-	verifier(e._bulle.visible, "la bulle baies ➜ ampoule apparaît")
+	verifier(e.marchand_proche() != null and e.marchand_proche().name == "oiseau", "l'oiseau est tout près")
+	verifier(e._bulle.visible and not e._bulle_chapeau.visible, "la bulle baies ➜ ampoule apparaît")
 	verifier(e._bulle.get_node("Fond").texture.resource_path.ends_with("bulle.png"), "c'est la bulle d'Elena")
 	P.pages.assign(["tapou", "pikou"])
 	main.agir()
 	var t: String = e.indice()
-	verifier(P.sac.get("baie", 0) == 0, "A : Noï prend la baie")
+	verifier(P.sac.get("baie", 0) == 0, "A : l'oiseau prend la baie")
 	verifier(t.begins_with("Indice"), "… et donne un indice (« %s »)" % t)
 	var sans: String = e.echanger()
 	verifier("baie" in sans, "sans baie, il en demande une (« %s »)" % sans)
 	root.get_node("Godmode").donner_baies()
 	verifier(P.sac.get("baie", 0) == 10, "mode test : « 10 baies »")
+
+	# Les gentils veulent leur chapeau, pas de baies (choix d'Elena).
+	root.get_node("Godmode").aller_voir_noi()
+	await _attendre(0.1)
+	verifier(e.marchand_proche() != null and e.marchand_proche().name == "noi", "Noï est tout près")
+	verifier(e._bulle_chapeau.visible and not e._bulle.visible, "chez Noï : la bulle chapeau ➜ page")
+	var non: String = e.echanger()
+	verifier(P.sac.get("baie", 0) == 10 and "chapeau" in non, "sans chapeau : il ne prend pas de baie (« %s »)" % non)
+	root.get_node("Godmode").donner_chapeau()
+	var pages_avant: int = P.pages.size()
+	var oui: String = e.echanger()
+	verifier(P.chapeaux == 0 and "noi" in P.gentils_contents and P.pages.size() == pages_avant + 1, "avec le chapeau : Noï est content et donne une page (« %s »)" % oui)
+	await _attendre(0.1)
+	verifier(not e._bulle_chapeau.visible, "Noï ne demande plus rien")
 	# Loin de tout le monde : pas de bulle.
 	main.aller_a(Vector2(900, 1200))
 	await _attendre(0.1)
-	verifier(not e._bulle.visible, "loin : pas de bulle")
+	verifier(not e._bulle.visible and not e._bulle_chapeau.visible, "loin : pas de bulle")
 
 	print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 	quit(1 if echecs > 0 else 0)
