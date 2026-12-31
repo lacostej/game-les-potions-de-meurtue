@@ -48,6 +48,7 @@ var _prochain_rocher := 0.0
 var endormi := false            ## un animal endormi par Scorpio
 var _zzz: Node2D
 var derniere_page := ""      ## la page donnée la dernière fois qu'il a été battu
+var page_reprise := false    ## … et c'était une page qu'il nous avait volée
 
 static var figes := false    ## mode test et tests : tout le monde s'arrête
 
@@ -511,6 +512,7 @@ func _recompenses() -> String:
 	var id: String = BUTIN[randi() % BUTIN.size()]
 	Partie.ajouter_ingredient(id)
 	var page := page_a_donner()
+	page_reprise = page != "" and Partie.pages_volees.has(page)
 	if page != "":
 		Partie.donner_page(page)
 	if main.ingredients_monde:
@@ -523,19 +525,26 @@ func _recompenses() -> String:
 
 func message_battu() -> String:
 	var t := "Bravo ! Tu as battu %s !" % nom.capitalize()
-	if derniere_page != "":
+	if derniere_page != "" and page_reprise:
+		t += " Tu reprends ta page : %s." % derniere_page
+	elif derniere_page != "":
 		t += " Nouvelle page : %s." % derniere_page
 	return t
 
 
-## La page que ce monstre donne : la sienne (PAGE_DE), sinon une qu'on n'a pas, au hasard.
+## La page que ce monstre donne : celle qu'il nous a volée, sinon la sienne (PAGE_DE),
+## sinon une qu'on n'a pas, au hasard.
 func page_a_donner() -> String:
+	# D'abord la page qu'il nous a volée (choix d'Elena : les monstres volent des pages).
+	var volee := Partie.page_volee_par(nom)
+	if volee != "":
+		return volee
 	var sienne: String = PAGE_DE.get(nom, "")
 	if sienne != "" and sienne not in Partie.pages:
 		return sienne
 	var manquantes: Array = []
 	for p in Partie.recettes:
-		if p not in Partie.pages:
+		if p not in Partie.pages and not Partie.pages_volees.has(p):
 			manquantes.append(p)
 	if manquantes.is_empty():
 		return ""

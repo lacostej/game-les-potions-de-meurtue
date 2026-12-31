@@ -18,6 +18,9 @@ var sac: Dictionary = {}          ## identifiant d'ingrédient -> nombre
 var coffre: Dictionary = {}       ## le coffre à ingrédients de la maison
 var potions: Dictionary = {}      ## nom de potion -> nombre de fioles prêtes
 var pages: Array[String] = []     ## pages du livre qu'on possède
+var pages_volees: Dictionary = {} ## page -> monstre qui l'a volée (on la reprend en le battant)
+var page_volee_nuit := -1         ## la nuit (numéro) où un monstre a volé une page dans la maison
+const PAGES_PROTEGEES := ["tapou", "pikou"]   ## jamais volées : on peut toujours battre un monstre
 var chapeaux: int = 0             ## chapeaux récupérés, pas encore rendus
 var gentils_contents: Array[String] = []   ## gentils à qui on a rendu le chapeau
 var monstres_battus: Dictionary = {}       ## nom -> nombre de fois
@@ -91,6 +94,8 @@ func nouvelle_partie() -> void:
 	coffre.clear()
 	potions.clear()
 	pages.clear()
+	pages_volees.clear()
+	page_volee_nuit = -1
 	for p in ["tapou", "pikou"]:
 		pages.append(p)
 	chapeaux = 0
@@ -131,6 +136,7 @@ func vers_dictionnaire() -> Dictionary:
 	return {
 		"version": VERSION_SAUVEGARDE,
 		"sac": sac, "coffre": coffre, "potions": potions, "pages": pages,
+		"pages_volees": pages_volees, "page_volee_nuit": page_volee_nuit,
 		"chapeaux": chapeaux, "gentils_contents": gentils_contents, "monstres_battus": monstres_battus,
 		"coeurs": coeurs, "coeurs_max": coeurs_max, "points": points,
 		"heure": heure, "temps": temps, "ramasses": ramasses, "potion_choisie": potion_choisie,
@@ -150,6 +156,8 @@ func depuis_dictionnaire(d: Dictionary) -> void:
 	coffre = _nombres(d.get("coffre", {}))
 	potions = _nombres(d.get("potions", {}))
 	pages.assign(d.get("pages", pages))
+	pages_volees = d.get("pages_volees", {})
+	page_volee_nuit = int(d.get("page_volee_nuit", -1))
 	chapeaux = int(d.get("chapeaux", 0))
 	gentils_contents.assign(d.get("gentils_contents", []))
 	monstres_battus = _nombres(d.get("monstres_battus", {}))
@@ -297,9 +305,31 @@ func ajouter_ingredient(id: String, nombre := 1) -> void:
 
 
 func donner_page(nom: String) -> void:
+	pages_volees.erase(nom)
 	if nom in recettes and nom not in pages:
 		pages.append(nom)
 		change.emit()
+
+
+## Un monstre vole une page du livre (choix d'Elena) : une au hasard, sauf tapou et pikou.
+## Renvoie la page volée, ou "" s'il n'y en a pas à voler.
+func voler_page(monstre: String) -> String:
+	var possibles: Array = pages.filter(func(p): return p not in PAGES_PROTEGEES)
+	if possibles.is_empty():
+		return ""
+	var p: String = possibles[randi() % possibles.size()]
+	pages.erase(p)
+	pages_volees[p] = monstre
+	change.emit()
+	return p
+
+
+## La page que ce monstre nous a volée (la première), ou "".
+func page_volee_par(monstre: String) -> String:
+	for p in pages_volees:
+		if pages_volees[p] == monstre:
+			return p
+	return ""
 
 
 ## Ramasser un ingrédient dans le monde : il va dans le sac et repousse plus tard.

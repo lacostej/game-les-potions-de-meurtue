@@ -157,5 +157,45 @@ func _tester() -> void:
 	root.get_node("Godmode").monstres_reviennent()
 	verifier(P.monstres_absents.is_empty(), "mode test : « Les monstres reviennent »")
 
+	# Les monstres volent des pages (choix d'Elena), jamais tapou ni pikou.
+	P.pages.assign(["tapou", "pikou"])
+	verifier(P.voler_page("caspied") == "", "tapou et pikou ne se volent pas")
+	P.pages.assign(["tapou", "pikou", "zoum"])
+	# Plus de cœurs à cause d'un monstre : il vole une page.
+	var cas = main.tri.get_node("caspied_debout")
+	main.aller_a(cas.global_position + Vector2(-400, 0))
+	P.coeurs = 0.5
+	main._protege_jusqua = -10.0
+	main.touche_par_un_monstre(cas)
+	verifier("zoum" not in P.pages and P.pages_volees.get("zoum", "") == "caspied", "plus de cœurs : Caspied vole la page de zoum")
+	verifier("tapou" in P.pages and "pikou" in P.pages, "tapou et pikou restent dans le livre")
+	await _attendre(1.5)
+	# On la reprend en battant ce monstre.
+	main._sortir_maison()
+	await _attendre(1.0)
+	main.aller_a(cas.global_position + Vector2(-400, 0))
+	cas.battre()
+	verifier("zoum" in P.pages and P.pages_volees.is_empty(), "battre Caspied : on reprend la page (« %s »)" % cas.message_battu())
+	root.get_node("Godmode").monstres_reviennent()
+	await _attendre(0.1)
+	# La nuit, dehors trop longtemps : un monstre vole une page dans la maison (une fois par nuit).
+	P.pages.assign(["tapou", "pikou", "zoum", "lumio"])
+	P.heure = P.DUREE_JOUR + 10.0
+	await _attendre(0.05)
+	main._dehors_la_nuit = main.PAGE_NUIT + 1.0
+	await _attendre(0.1)
+	verifier(P.pages.size() == 3 and P.pages_volees.size() == 1, "la nuit dehors : un monstre vole une page (%s)" % str(P.pages_volees))
+	main._dehors_la_nuit = main.PAGE_NUIT + 1.0
+	await _attendre(0.1)
+	verifier(P.pages.size() == 3, "une seule fois par nuit")
+	verifier(main._vol_a_dire != "", "on le découvre en rentrant")
+	P.heure = 60.0
+	await _attendre(0.05)
+	# Sauvegardé.
+	var d: Dictionary = P.vers_dictionnaire()
+	verifier(d.has("pages_volees") and d["pages_volees"].size() == 1, "les pages volées sont sauvegardées")
+	root.get_node("Godmode").monstre_vole_page()
+	verifier(P.pages_volees.size() == 2, "mode test : « Un monstre vole une page »")
+
 	print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 	quit(1 if echecs > 0 else 0)

@@ -88,6 +88,7 @@ func _process(delta: float) -> void:
 	_sauvegarde_auto(delta)
 	if tri:
 		_surveiller_le_jardin(delta)
+		_surveiller_les_pages(delta)
 		_montrer_ours_endormi()
 	if tri and Partie.est_la_nuit() != _nuit_avec_monstres:
 		_monstres_de_la_nuit(Partie.est_la_nuit())
@@ -603,6 +604,9 @@ func _mettre_dans_maison() -> void:
 	joueur.camera.enabled = false
 	(interieur.get_node("CameraPiece") as Camera2D).make_current()
 	_a_sauver = true
+	if _vol_a_dire != "" and potions:
+		potions.dire(_vol_a_dire)
+		_vol_a_dire = ""
 
 
 func _sortir_maison() -> void:
@@ -1212,33 +1216,82 @@ func taper(m) -> void:
 
 ## Un monstre touche le joueur : un demi-cœur de moins (document du jeu § 7),
 ## puis PROTECTION secondes sans en perdre d'autre. Plus de cœurs : on se réveille à la maison.
-func touche_par_un_monstre(_monstre) -> void:
-	blesser(0.5)
+func touche_par_un_monstre(monstre) -> void:
+	blesser(0.5, monstre)
 
 
 ## Le joueur perd des cœurs (pas pendant la protection, ni avec bouclo ou en mode invincible).
 ## Plus de cœurs : on se réveille à la maison. Renvoie vrai s'il a perdu quelque chose.
-func blesser(combien: float) -> bool:
+## Si c'est un petit monstre qui nous enlève le dernier cœur, il vole une page du livre (choix d'Elena).
+func blesser(combien: float, qui = null) -> bool:
 	if Partie.temps < _protege_jusqua or _en_transition or _dans_maison:
 		return false
 	_protege_jusqua = Partie.temps + PROTECTION
 	var avant := Partie.coeurs
 	Partie.perdre_coeur(combien)
 	if Partie.coeurs < avant and Partie.coeurs <= 0.0:
-		_se_reveiller_a_la_maison()
+		var vol := ""
+		if qui != null and "genre" in qui and qui.genre == "monstre":
+			vol = voler_une_page(qui.nom)
+		_se_reveiller_a_la_maison(vol)
 	return Partie.coeurs < avant
 
 
 ## Plus de cœurs (document du jeu § 7) : on se réveille chez soi, sans rien perdre.
 ## (Le lit est à l'étage, qu'on ne peut pas encore visiter : en attendant, au rez-de-chaussée.)
-func _se_reveiller_a_la_maison() -> void:
+func _se_reveiller_a_la_maison(vol := "") -> void:
 	await _fondu_noir()
 	Partie.coeurs = Partie.coeurs_max
 	Partie.change.emit()
 	_mettre_dans_maison()
 	await _fondu_clair()
 	if potions:
-		potions.dire("Tu te réveilles à la maison.")
+		potions.dire(("Tu te réveilles à la maison. " + vol).strip_edges())
+
+
+# ---------------------------------------------------------------- pages volées
+
+## La nuit, si on n'est pas à la maison pendant PAGE_NUIT secondes, un monstre vient voler
+## une page du livre (une fois par nuit ; choix d'Elena). On le découvre en rentrant.
+const PAGE_NUIT := 90.0
+var _dehors_la_nuit := 0.0
+var _vol_a_dire := ""
+
+
+func _surveiller_les_pages(delta: float) -> void:
+	if not Partie.est_la_nuit():
+		_dehors_la_nuit = 0.0
+		return
+	if _dans_maison or Partie.page_volee_nuit == Partie.nuits:
+		return
+	_dehors_la_nuit += delta * Partie.vitesse_temps
+	if _dehors_la_nuit > PAGE_NUIT:
+		voler_la_nuit()
+
+
+## Un monstre (au hasard, parmi ceux qui sont là) vole une page dans la maison.
+func voler_la_nuit() -> String:
+	Partie.page_volee_nuit = Partie.nuits
+	var noms: Array = []
+	for o in tri.get_children():
+		if "genre" in o and o.genre == "monstre" and not o.de_nuit and o.visible and o.nom not in noms:
+			noms.append(o.nom)
+	if noms.is_empty():
+		return ""
+	var nom: String = noms[randi() % noms.size()]
+	var p := Partie.voler_page(nom)
+	if p == "":
+		return ""
+	_vol_a_dire = "Pendant que tu n'étais pas à la maison, %s a volé la page de %s dans le livre ! Bats-le pour la reprendre." % [nom.capitalize(), p]
+	return _vol_a_dire
+
+
+## Le monstre `nom` vole une page : renvoie la phrase à dire (ou "" s'il n'y a rien à voler).
+func voler_une_page(nom: String) -> String:
+	var p := Partie.voler_page(nom)
+	if p == "":
+		return ""
+	return "%s t'a volé la page de %s ! Bats-le pour la reprendre." % [nom.capitalize(), p]
 
 
 # ---------------------------------------------------------------- sauvegarde

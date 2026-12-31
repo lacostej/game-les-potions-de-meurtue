@@ -331,6 +331,16 @@ func aller_voir_goutu() -> void:
 			scene.aller_a(g.global_position + Vector2(-700, 0))
 
 
+## Un monstre vole une page dans la maison (comme la nuit quand on n'y est pas).
+func monstre_vole_page() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("voler_la_nuit"):
+		var t: String = scene.voler_la_nuit()
+		if scene.potions:
+			scene.potions.dire(t if t != "" else "Il n'y a pas de page à voler (tapou et pikou sont protégées).")
+			scene._vol_a_dire = ""
+
+
 ## Battre le monstre le plus proche (comme s'il n'avait plus de cœurs).
 func monstre_ko() -> void:
 	var scene := get_tree().current_scene
@@ -484,6 +494,7 @@ func _creer_menu() -> void:
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
 		["Personnages", [["Arrêter / faire bouger", basculer_personnages], ["Aller voir Goutu", aller_voir_goutu],
 			["Battre le monstre le plus proche", monstre_ko], ["Les monstres reviennent", monstres_reviennent],
+			["Un monstre vole une page", monstre_vole_page],
 			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours],
 			["Meurtue abîme les arbres ici", abimer_arbres_ici], ["Réparer tous les arbres", reparer_tous_les_arbres]]],
 		["Bêtises", [["Mailliau : sucre d'orge et barbe à papa ici", betise_mailliau], ["Scorpio endort les animaux", betise_scorpio], ["Scorpio endort l'ours", betise_ours],

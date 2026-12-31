@@ -135,6 +135,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 ## 5. Le livre des potions
 
 - Meurtue a volé **presque toutes les pages**. Les **gentils** nous les rendent quand on leur rend leur chapeau (décidé). On ne peut fabriquer une potion que si on a sa page.
+- **Les monstres volent des pages** (décidé par Elena, fait) : quand un monstre nous enlève notre **dernier cœur**, il **vole une page** du livre ; et **la nuit**, si on n'est **pas à la maison** (plus d'une minute et demie), un monstre vient voler une page (une fois par nuit ; on le découvre en rentrant). Ils ne peuvent **jamais voler tapou et pikou** (décidé par Elena). On **reprend la page en battant ce monstre** (choix de Claude, à confirmer par Elena).
 - **Les monstres aussi donnent des pages** (décidé par Elena, fait) : quand on bat un monstre, il laisse un **papier** (dessiné par Elena) avec une page du livre. **Caspied donne la page de sylvo** ; les autres donnent **chaque fois une page différente** (une qu'on n'a pas encore).
 - **Les pages du début** (décidé) : il reste **quelques pages** dans le livre, juste celles qu'il faut pour **battre les 2 monstres les plus proches de la maison** : **Caspied** (forêt) et **Mailliau** (zone magique) (décidé). Comme ça, on récupère les premiers chapeaux et l'histoire peut commencer. Ce sont les pages de **tapou** 💪 et **pikou** ☠️ (décidé). Leurs ingrédients se trouvent **tout autour de la maison** (jardin et forêt) et **repoussent** : on peut toujours les refaire, on n'est **jamais bloqué**. Le coffre à ingrédients commence **vide**.
 - **Page 1** : la liste de toutes les potions avec leur nom, le symbole de leur catégorie et les symboles des ingrédients.
@@ -348,7 +349,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
 - **Bêtises** : Mailliau ici, Scorpio endort les animaux, Meurtue casse le jardin, un rocher de Caibu, tout réparer.
-- **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; rendre gris les arbres autour ; réparer tous les arbres ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
+- **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; un monstre vole une page ; rendre gris les arbres autour ; réparer tous les arbres ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
 
