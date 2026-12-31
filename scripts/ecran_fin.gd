@@ -1,10 +1,9 @@
 extends CanvasLayer
 ## La fin du jeu (décidé par Elena) : quand on bat Meurtue, on a fini le jeu.
 ## Provisoire : le combat dans l'arène n'existe pas encore ; on y arrive par le mode test
-## (« Battre Meurtue »). Meurtue est gris (comme les arbres qu'il abîme), le jeu est en pause.
+## (« Battre Meurtue »). On voit Meurtue qui a perdu (dessin d'Elena) ; le jeu est en pause.
 
 const TexteElena := preload("res://scripts/texte_elena.gd")
-const GRIS := preload("res://scripts/gris.gdshader")
 
 var _cadre: Control   ## dessiné pour 1920 × 1080, centré sur le vrai écran
 var _etait_en_pause := false
@@ -33,14 +32,11 @@ func _ready() -> void:
 	_cadre.add_child(t1)
 
 	var meurtue := TextureRect.new()
-	meurtue.texture = load("res://assets/personnages/meurtue/debout.png")
+	meurtue.texture = load("res://assets/personnages/meurtue/perdu.png")
 	meurtue.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	meurtue.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	meurtue.size = Vector2(360, 360)
 	meurtue.position = Vector2((1920 - 360) / 2.0, 340)
-	var m := ShaderMaterial.new()
-	m.shader = GRIS
-	meurtue.material = m
 	_cadre.add_child(meurtue)
 
 	var t2 = _texte("Tu as fini le jeu !", ["vert"], 64.0, 5.0)

@@ -1,0 +1,70 @@
+extends SceneTree
+## Les échanges (choix d'Elena) : les baies se ramassent sur les buissons avec A ;
+## près de l'oiseau, du hibou ou d'un gentil, une bulle « baies ➜ ampoule » apparaît ;
+## A donne une baie et on reçoit un indice.
+## godot --headless --path . --script res://tests/test_echanges.gd -- --godmode
+
+var echecs := 0
+var P
+var main
+
+
+func verifier(ok: bool, quoi: String) -> void:
+	print(("OK     " if ok else "ÉCHEC  ") + quoi)
+	if not ok:
+		echecs += 1
+
+
+func _attendre(s: float) -> void:
+	await create_timer(s, true, true).timeout
+
+
+func _initialize() -> void:
+	P = root.get_node("Partie")
+	change_scene_to_file("res://scenes/main.tscn")
+	await process_frame
+	await process_frame
+	main = current_scene
+	load("res://scripts/qui_bouge.gd").figes = true
+	P.heure = 60.0
+	await _attendre(0.1)
+
+	# Les baies sur les buissons.
+	var baies: Array = main.ingredients_monde.pieces.filter(func(p): return p["id"] == "baie")
+	verifier(baies.size() >= 20, "des baies sur les buissons (%d)" % baies.size())
+	var b: Dictionary = baies[0]
+	verifier(main.est_un_arbuste(b["buisson"]) and b["noeud"].position.distance_to(b["buisson"].position) < 60.0, "chaque baie est sur un buisson")
+	main.aller_a(b["noeud"].position + Vector2(0, 30))
+	await _attendre(0.1)
+	main.agir()
+	verifier(P.sac.get("baie", 0) == 1, "A ramasse une baie")
+	# Un buisson en barbe à papa (Mailliau) n'a plus de baies.
+	var b2: Dictionary = baies[1]
+	main.abimer(b2["buisson"], "barbe")
+	await _attendre(0.05)
+	verifier(not b2["noeud"].visible, "buisson en barbe à papa : plus de baies")
+	main.reparer_buissons(b2["buisson"].position, 50.0)
+
+	# Près de Noï : la bulle. A : une baie contre un indice.
+	root.get_node("Godmode").aller_voir_noi()
+	await _attendre(0.1)
+	var e = main.echanges
+	verifier(e.marchand_proche() != null and e.marchand_proche().name == "noi", "Noï est tout près")
+	verifier(e._bulle.visible, "la bulle baies ➜ ampoule apparaît")
+	verifier(e._bulle.get_node("Fond").texture.resource_path.ends_with("bulle.png"), "c'est la bulle d'Elena")
+	P.pages.assign(["tapou", "pikou"])
+	main.agir()
+	var t: String = e.indice()
+	verifier(P.sac.get("baie", 0) == 0, "A : Noï prend la baie")
+	verifier(t.begins_with("Indice"), "… et donne un indice (« %s »)" % t)
+	var sans: String = e.echanger()
+	verifier("baie" in sans, "sans baie, il en demande une (« %s »)" % sans)
+	root.get_node("Godmode").donner_baies()
+	verifier(P.sac.get("baie", 0) == 10, "mode test : « 10 baies »")
+	# Loin de tout le monde : pas de bulle.
+	main.aller_a(Vector2(900, 1200))
+	await _attendre(0.1)
+	verifier(not e._bulle.visible, "loin : pas de bulle")
+
+	print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
+	quit(1 if echecs > 0 else 0)

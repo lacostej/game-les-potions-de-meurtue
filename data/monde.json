@@ -735,6 +735,13 @@
    "nombre": 4,
    "quand": "nuit",
    "repousse": 90
+  },
+  {
+   "id": "baie",
+   "sur": "arbuste",
+   "image": "objets/nourriture/baies.png",
+   "nombre": 25,
+   "repousse": 120
   }
  ]
 }

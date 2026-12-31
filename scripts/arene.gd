@@ -1,6 +1,9 @@
 extends Node
 ## Le combat contre Meurtue (décidé par Elena, document du jeu § 2) :
-## Meurtue nous envoie par un portail dans une arène (sol magie, en attendant son dessin).
+## Meurtue nous envoie par un portail dans une arène : le dessin d'Elena, le froid (flocons,
+## glaçon, en bas à gauche) contre le chaud (soleil, en haut à droite). Ses traits à gauche
+## et à droite sont les bords de l'arène (assets/decor/arene.png ; le trait du milieu et les
+## textes ont été enlevés, comme elle l'a dit).
 ## Il a 15 cœurs ; il nous poursuit, nous lance ses potions et appelle des monstres.
 ## Chaque potion lancée sur lui lui enlève des cœurs (une potion de mort : 3, les autres : 1).
 ## S'il nous bat, on se réveille à la maison ; si on le bat, c'est la fin du jeu.
@@ -8,12 +11,14 @@ extends Node
 ## les monstres et les collisions marchent comme dehors.
 ## Pour l'instant, on y va avec le bouton « Battre Meurtue » du mode test.
 
-const Sol := preload("res://scripts/sol.gd")
 const TexteElena := preload("res://scripts/texte_elena.gd")
 const EcranFin := preload("res://scripts/ecran_fin.gd")
 
 const VIE_MEURTUE := 15
-const TAILLE := Vector2(2600, 1500)
+const DESSIN := "res://assets/decor/arene.png"
+const ECHELLE := 1.6
+## Les traits d'Elena (les bords), en pixels du dessin : haut-gauche, haut-droite, bas-droite, bas-gauche.
+const BORDS := [Vector2(90, 23), Vector2(1875, 23), Vector2(1762, 1503), Vector2(90, 1503)]
 const DEGATS_MORT := 3             ## une potion de mort lancée sur Meurtue
 const DEGATS := 1                  ## une autre potion
 const MONSTRES_MAX := 3            ## monstres appelés en même temps
@@ -36,8 +41,25 @@ func _init(le_main) -> void:
 	name = "Arene"
 
 
+var _taille_dessin := Vector2(2000, 1559)
+
+
+## Le dessin entier, dans le monde.
+func rect_dessin() -> Rect2:
+	var t := _taille_dessin * ECHELLE
+	return Rect2(centre - t / 2.0, t)
+
+
+## L'intérieur (entre les traits d'Elena).
 func rect() -> Rect2:
-	return Rect2(centre - TAILLE / 2.0, TAILLE)
+	var r := Rect2(_coin(BORDS[0]), Vector2.ZERO)
+	for b in BORDS:
+		r = r.expand(_coin(b))
+	return r
+
+
+func _coin(b: Vector2) -> Vector2:
+	return rect_dessin().position + b * ECHELLE
 
 
 ## Le portail : Meurtue nous envoie dans l'arène.
@@ -57,7 +79,7 @@ func entrer() -> void:
 		main._quitter_maison_directement()
 	_construire()
 	main._placer_joueur_dehors(centre + Vector2(-800, 0))
-	_limiter_camera(rect())
+	_limiter_camera(rect_dessin())
 	meurtue = main._creer_objet({"texture": "personnages/meurtue/debout.png",
 		"x": centre.x + 600.0, "y": centre.y, "type": "personnage"})
 	meurtue.name = "MeurtueArene"
@@ -193,28 +215,27 @@ func _rafraichir_barre() -> void:
 		_barre.add_child(c)
 
 
-## Le sol (magie, en attendant le dessin d'Elena) et des murs tout autour.
+## Le dessin de l'arène d'Elena, et des murs le long de ses traits.
 func _construire() -> void:
 	_racine = Node2D.new()
 	_racine.name = "Arene"
 	_racine.z_index = -1
 	main.monde.add_child(_racine)
-	var r := rect()
-	var poly := PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
-	_racine.add_child(Sol.polygone_de_sol("magie", poly))
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 15
-	_racine.add_child(Sol.motifs("magie", r, r.get_area(), func(_p: Vector2) -> bool: return true, main.manifest, rng))
+	var fond := Sprite2D.new()
+	fond.name = "Dessin"
+	fond.texture = load(DESSIN)
+	_taille_dessin = fond.texture.get_size()
+	fond.centered = false
+	fond.scale = Vector2.ONE * ECHELLE
+	fond.position = rect_dessin().position
+	_racine.add_child(fond)
 	var murs := StaticBody2D.new()
 	murs.name = "MursArene"
-	for b in [Rect2(r.position.x - 200, r.position.y - 200, r.size.x + 400, 200),
-			Rect2(r.position.x - 200, r.end.y, r.size.x + 400, 200),
-			Rect2(r.position.x - 200, r.position.y, 200, r.size.y),
-			Rect2(r.end.x, r.position.y, 200, r.size.y)]:
+	for i in BORDS.size():
 		var f := CollisionShape2D.new()
-		var s := RectangleShape2D.new()
-		s.size = b.size
+		var s := SegmentShape2D.new()
+		s.a = _coin(BORDS[i])
+		s.b = _coin(BORDS[(i + 1) % BORDS.size()])
 		f.shape = s
-		f.position = b.get_center()
 		murs.add_child(f)
 	_racine.add_child(murs)

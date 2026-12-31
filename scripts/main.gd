@@ -12,6 +12,7 @@ const IngredientsMonde := preload("res://scripts/ingredients_monde.gd")
 const CartePeinte := preload("res://scripts/carte_peinte.gd")
 const QuiBouge := preload("res://scripts/qui_bouge.gd")
 const Arene := preload("res://scripts/arene.gd")
+const Echanges := preload("res://scripts/echanges.gd")
 const Potions := preload("res://scripts/potions.gd")
 ## Le poké-coffre du rez-de-chaussée, à côté de la table (ses pieds, dans le dessin de la pièce).
 const COFFRE := Vector2(1490, 1090)
@@ -50,6 +51,7 @@ var _rng := RandomNumberGenerator.new()
 
 # La carte du mode test (touche M) : tout le monde en un écran, clic = y aller.
 var arene                  # scripts/arene.gd : le combat contre Meurtue
+var echanges               # scripts/echanges.gd : baies contre indices
 var carte_ouverte := false
 var _camera_carte: Camera2D
 var _etiquettes: Node2D
@@ -82,6 +84,8 @@ func _ready() -> void:
 	add_child(potions)
 	arene = Arene.new(self)
 	add_child(arene)
+	echanges = Echanges.new(self)
+	monde.add_child(echanges)
 	_creer_carte()
 	if reprise and Partie.dans_maison:
 		_mettre_dans_maison()
@@ -455,8 +459,8 @@ func _loin_des_objets(p: Vector2, ecart: float) -> bool:
 
 ## Le nom unique d'un objet du monde (pour se souvenir de ceux que kasso a cassés).
 func cle_objet(o: Node2D) -> String:
-	var s := o.get_node_or_null("Sprite") as Sprite2D
-	var nom: String = s.texture.resource_path.get_file().get_basename() if s and s.texture else String(o.name)
+	var dessin := _dessin_d_origine(o)
+	var nom: String = dessin.get_basename() if dessin != "" else String(o.name)
 	return "%s@%d,%d" % [nom, roundi(o.position.x), roundi(o.position.y)]
 
 
@@ -841,6 +845,8 @@ func agir() -> void:
 		var pv := page_volee_proche()
 		if pv != "":
 			reprendre_page(pv)
+		elif echanges and echanges.marchand_proche():
+			echanges.echanger()   # une baie contre un indice (choix d'Elena)
 		elif ingredients_monde:
 			ingredients_monde.ramasser_le_plus_proche()
 		return
@@ -886,13 +892,19 @@ var _materiau_gris: ShaderMaterial
 
 
 func est_un_arbre(o: Node) -> bool:
-	var s := o.get_node_or_null("Sprite") as Sprite2D
-	return s != null and s.texture != null and s.texture.resource_path.get_file().begins_with("arbre_")
+	return _dessin_d_origine(o).begins_with("arbre_")
 
 
 func est_un_arbuste(o: Node) -> bool:
+	return _dessin_d_origine(o).begins_with("arbuste")
+
+
+## Le nom du dessin de départ (avant le sucre d'orge ou la barbe à papa de Mailliau).
+func _dessin_d_origine(o: Node) -> String:
+	if o.has_meta("dessin_origine"):
+		return (o.get_meta("dessin_origine")[0] as Texture2D).resource_path.get_file()
 	var s := o.get_node_or_null("Sprite") as Sprite2D
-	return s != null and s.texture != null and s.texture.resource_path.get_file().begins_with("arbuste")
+	return s.texture.resource_path.get_file() if s != null and s.texture != null else ""
 
 
 func est_abime(arbre: Node2D) -> bool:
@@ -937,8 +949,31 @@ func _reparer(ou: Vector2, rayon: float, sorte: Callable) -> int:
 
 
 var _materiaux := {}
+## Mailliau : les dessins d'Elena de l'arbre en sucre d'orge et du buisson en barbe à papa,
+## à la même hauteur que le dessin d'origine. Meurtue : le dessin d'origine en gris (shader).
+const DESSIN_ABIME := {"sucre": "decor/sucre_dorge.png", "barbe": "decor/barbe_a_papa.png"}
+
+
 func _appliquer_etat(o: Node2D, etat: String) -> void:
-	var mode: int = {"gris": 0, "sucre": 1, "barbe": 2}.get(etat, -1)
+	var s := o.get_node("Sprite") as Sprite2D
+	if not o.has_meta("dessin_origine"):
+		o.set_meta("dessin_origine", [s.texture, s.offset, s.scale])
+	var origine: Array = o.get_meta("dessin_origine")
+	if DESSIN_ABIME.has(etat):
+		var chemin: String = DESSIN_ABIME[etat]
+		s.texture = load("res://assets/" + chemin)
+		var k: float = (origine[0] as Texture2D).get_height() * (origine[2] as Vector2).y / s.texture.get_height()
+		s.scale = Vector2(k, k)
+		var pieds := Vector2(manifest[chemin]["pieds"][0], manifest[chemin]["pieds"][1])
+		if s.flip_h:
+			pieds.x = s.texture.get_width() - pieds.x
+		s.offset = -pieds
+		s.material = null
+		return
+	s.texture = origine[0]
+	s.offset = origine[1]
+	s.scale = origine[2]
+	var mode: int = {"gris": 0}.get(etat, -1)
 	if mode >= 0 and not _materiaux.has(mode):
 		var mat := ShaderMaterial.new()
 		mat.shader = GRIS
@@ -1124,6 +1159,8 @@ func caresser_ours() -> String:
 	if _ours_dort_message():
 		return _ours_dort_message()
 	_ours_content(o)
+	if joueur.has_method("caresser"):
+		joueur.caresser(o.global_position)   # le dessin d'Elena : le joueur qui caresse
 	var message := "L'ours est content ! Appuie sur B pour lui demander du miel."
 	if potions:
 		potions.dire(message)
@@ -1161,7 +1198,6 @@ func demander_miel() -> String:
 
 
 ## Scorpio endort l'ours (choix d'Elena) : il dort jusqu'au matin suivant, ou savora.
-var _zzz_ours: Node2D
 func endormir_ours() -> void:
 	Partie.ours_dort_jusqua = Partie.jours + 1
 	Partie.change.emit()
@@ -1172,52 +1208,46 @@ func reveiller_ours() -> void:
 	Partie.change.emit()
 
 
-## Les « Zzz » (lettres d'Elena) au-dessus de l'ours quand il dort.
+## Les dessins de l'ours (choix d'Elena) : assis quand il ne fait rien ; debout quand on
+## vient tout près (pour le caresser) ; content (cœurs et miel) juste après une caresse ou
+## le miel, puis assis un moment ; dans son lit quand Scorpio l'endort (avec les Zzz d'Elena).
+const OURS_CONTENT := 2500    # ms (de vraies secondes)
+const OURS_ASSIS_APRES := 2500
+var _ours_content_jusqua := -1
+var _ours_assis_jusqua := -1
+
+
 func _montrer_ours_endormi() -> void:
 	var o = tri.get_node_or_null("ours")
 	if o == null:
 		return
-	if _zzz_ours == null:
-		_zzz_ours = Node2D.new()
-		_zzz_ours.z_index = 50
-		_zzz_ours.z_as_relative = false
-		var t = TexteElena.new()
-		t.couleurs = PackedStringArray(["bleu"])
-		t.taille = 44.0
-		t.contour = 4.0
-		t.texte = "Zzz"
-		t.position = Vector2(-t.size.x / 2.0, -t.size.y)
-		_zzz_ours.add_child(t)
-		o.add_child(_zzz_ours)
-	_zzz_ours.visible = Partie.ours_dort()
-	_zzz_ours.position.y = -(o.get_node("Sprite") as Sprite2D).texture.get_height() - 20.0 - sin(Partie.temps * 2.0) * 8.0
-
-
-## L'ours content : le dessin d'Elena (avec ses cœurs et son pot de miel), un moment.
-func _ours_content(o: Node2D) -> void:
+	var maintenant := Time.get_ticks_msec()
+	var dessin := "ours_assis"
+	if Partie.ours_dort():
+		dessin = "ours_dort"
+	elif maintenant < _ours_content_jusqua:
+		dessin = "ours_content"
+	elif maintenant < _ours_assis_jusqua:
+		dessin = "ours_assis"
+	elif joueur and not _dans_maison and o.global_position.distance_to(joueur.global_position) < PORTEE_COUP + 200.0:
+		dessin = "ours"
+	var chemin := "personnages/gentils/%s.png" % dessin
 	var s := o.get_node("Sprite") as Sprite2D
-	if not o.has_meta("texture_normale"):
-		o.set_meta("texture_normale", s.texture)
-		o.set_meta("offset_normal", s.offset)
-	var chemin := "personnages/gentils/ours_content.png"
-	s.texture = load("res://assets/" + chemin)
-	s.offset = -Vector2(manifest[chemin]["pieds"][0], manifest[chemin]["pieds"][1])
-	# Après 2,5 s (de vraies secondes), il revient à son dessin normal. Chaque caresse
-	# a son numéro : seule la dernière le remet comme avant.
-	var n: int = o.get_meta("caresse", 0) + 1
-	o.set_meta("caresse", n)
-	var tw := o.create_tween()
-	tw.tween_interval(2.5)
-	tw.tween_callback(func() -> void:
-		if is_instance_valid(o) and o.get_meta("caresse", 0) == n:
-			ours_normal(o))
+	if s.texture.resource_path != "res://assets/" + chemin:
+		s.texture = load("res://assets/" + chemin)
+		s.offset = -Vector2(manifest[chemin]["pieds"][0], manifest[chemin]["pieds"][1])
 
 
-func ours_normal(o: Node2D) -> void:
-	if o.has_meta("texture_normale"):
-		var s := o.get_node("Sprite") as Sprite2D
-		s.texture = o.get_meta("texture_normale")
-		s.offset = o.get_meta("offset_normal")
+func _ours_content(_o: Node2D) -> void:
+	_ours_content_jusqua = Time.get_ticks_msec() + OURS_CONTENT
+	_ours_assis_jusqua = _ours_content_jusqua + OURS_ASSIS_APRES
+	_montrer_ours_endormi()
+
+
+func ours_normal(_o: Node2D = null) -> void:
+	_ours_content_jusqua = -1
+	_ours_assis_jusqua = -1
+	_montrer_ours_endormi()
 
 
 ## Trois petits cœurs (dessin d'Elena) qui montent au-dessus de quelqu'un.

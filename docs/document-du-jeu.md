@@ -46,7 +46,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | Patata | Pomme de terre aux grands yeux | **Près du lac** |
 | Casrol | Casserole grise avec un manche et des petites pattes | **Sur le chemin** |
 | Cascoutau | Cactus vert à taches | Dans le **désert** |
-| L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; quand on lui fait une **caresse** (bouton Y), il est content ; quand on lui **demande du miel** (bouton B), il en donne (choix d'Elena), **deux fois par jour** (décidé par Elena, fait ; il n'a pas de chapeau à récupérer) | Dans sa **grotte** (en bas à droite de la carte) |
+| L'ours | Ours brun au ventre rose. Le seul à avoir une **maison** (une grotte) ; quand on lui fait une **caresse** (bouton Y), il est content ; quand on lui **demande du miel** (bouton B), il en donne (choix d'Elena), **deux fois par jour** (décidé par Elena, fait ; il n'a pas de chapeau à récupérer). **Ses dessins** (choix d'Elena, faits) : **assis** quand il ne fait rien, **debout** quand on vient tout près, **content** après une caresse ou le miel puis **assis** un moment, et **dans son lit** quand il dort. Le joueur a son dessin « caresser » (le bras levé) quand il le caresse | Dans sa **grotte** (en bas à droite de la carte) |
 
 ### Le méchant : Meurtue (« tu meurs »)
 - Une boule jaune avec des poils marron tout autour, sourcils fâchés, **nez en forme de petit pain**.
@@ -68,11 +68,11 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Meurtue a **15 cœurs** (15 points de vie).
 - À la fin, quand on a toutes les potions, **Meurtue nous envoie dans un portail**, qui nous amène dans une **arène de combat** : c'est là qu'on se bat contre lui.
 - **Le combat** (décidé par Elena, premier essai fait) :
-  - L'arène a le sol **magie** (en attendant le dessin d'Elena), avec des murs tout autour. Les 15 cœurs de Meurtue sont en haut de l'écran.
+  - L'arène est **le dessin d'Elena : le froid contre le chaud** (des flocons et un glaçon en bas à gauche, le soleil et la chaleur en haut à droite). Ses traits à gauche et à droite sont les bords de l'arène ; le trait du milieu et les textes sont enlevés (décidé par Elena). Les 15 cœurs de Meurtue sont en haut de l'écran.
   - **Chaque potion lancée** sur Meurtue lui enlève des cœurs : une **potion de mort** en enlève **3**, les autres **1** (choix de Claude pour les chiffres).
   - Meurtue **nous poursuit** (s'il nous touche : un cœur de moins), **lance ses potions** et **appelle des monstres** (Caspied, Mailliau, Scorpio, Caibu ; trois au plus).
   - **S'il nous bat**, on se réveille à la maison et on peut réessayer. Dans l'arène, les monstres ne volent pas de pages.
-  - **Si on le bat** : on revient devant la maison et c'est l'écran de la fin : « Bravo ! Tu as battu Meurtue ! Tu as fini le jeu ! », avec Meurtue tout gris, puis « Crédits » ou « Continuer ».
+  - **Si on le bat** : on revient devant la maison et c'est l'écran de la fin : « Bravo ! Tu as battu Meurtue ! Tu as fini le jeu ! », avec **Meurtue qui a perdu** (dessin d'Elena), puis « Crédits » ou « Continuer ».
   - Pour l'instant, on va dans l'arène avec le bouton **« Battre Meurtue »** du mode test (F1, demandé par Elena), qui donne aussi des potions si on n'en a pas. Plus tard : le portail s'ouvrira quand on aura toutes les potions.
 - (À décider plus tard : à quoi ressemblent le portail et l'arène — Elena peut les dessiner —, et ce qui se passe après la fin.)
 
@@ -89,7 +89,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 #### Les bêtises des monstres et comment on les répare (décidé)
 
-**Déjà dans le jeu** (rappelées par Elena) : Mailliau (sucre d'orge, barbe à papa), Scorpio (il endort l'oiseau, le hibou, l'escargot et l'ours ; « Zzz »), Caibu (quand il nous poursuit, il pose des rochers **sur le chemin de terre**, là où on va ; choix d'Elena), et Meurtue qui **casse le jardin si on reste dans la maison la nuit** (les carottes et les fraises disparaissent ; florie le répare, gardou le protège). Pour l'instant, le sucre d'orge et la barbe à papa sont les dessins d'Elena recoloriés en rouge et rose : Elena peut dessiner un arbre en sucre d'orge et un buisson en barbe à papa. Pas encore : Goutu qui bloque la rivière, Caibu qui casse les arbres, Caspied qui brûle les arbres.
+**Déjà dans le jeu** (rappelées par Elena) : Mailliau (sucre d'orge, barbe à papa), Scorpio (il endort l'oiseau, le hibou, l'escargot et l'ours ; « Zzz »), Caibu (quand il nous poursuit, il pose des rochers **sur le chemin de terre**, là où on va ; choix d'Elena), et Meurtue qui **casse le jardin si on reste dans la maison la nuit** (les carottes et les fraises disparaissent ; florie le répare, gardou le protège). Les arbres deviennent **le sucre d'orge d'Elena** (rouge et blanc) et les buissons **sa barbe à papa rose** (dessins faits). Pas encore : Goutu qui bloque la rivière, Caibu qui casse les arbres, Caspied qui brûle les arbres.
 
 | Monstre | Ses bêtises | Comment on répare |
 |---|---|---|
@@ -254,7 +254,13 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 Le **caillou brillant** est le caillou dessiné par Elena.
 
-**Nourriture (pas des ingrédients de potion)** : le **poisson mort** et les **baies de l'arbuste**. On les mange pour regagner de la vie, et les baies servent aussi à rendre service aux animaux.
+**Nourriture (pas des ingrédients de potion)** : le **poisson mort** et les **baies de l'arbuste**. On les mange pour regagner de la vie (pas encore fait), et les baies servent aussi aux **échanges** (fait, voir plus bas).
+
+### Les échanges (décidé par Elena, fait)
+- Les **baies** (dessin d'Elena) poussent **sur les buissons** ; on les ramasse avec **A** et elles repoussent. Un buisson en barbe à papa n'a plus de baies.
+- Près de **l'oiseau, du hibou, de Noï, Casrol, Labo, Cascoutau, Patata ou Plana**, une **grosse bulle** apparaît (la bulle d'Elena) avec **baies ➜ ampoule**.
+- Avec **A**, on donne une baie, et on reçoit **un indice** (l'ampoule) : où trouver un ingrédient qui nous manque, d'abord ceux des recettes qu'on a.
+- Si l'oiseau ou le hibou dort (Scorpio), il faut d'abord le réveiller avec savora.
 
 ### Comment on obtient les ingrédients d'animaux (décidé)
 On protège la nature : **on ne fait jamais de mal aux animaux**.
@@ -363,6 +369,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Potions** : 3 de chaque potion, arrêter tous les effets, la page des crédits.
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
+- **Échanges** : 10 baies, aller voir Noï.
 - **Bêtises** : Mailliau ici, Scorpio endort les animaux, Meurtue casse le jardin, un rocher de Caibu, tout réparer.
 - **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; un monstre vole une page ; battre Meurtue (le combat dans l'arène) ; rendre gris les arbres autour ; réparer tous les arbres ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
@@ -443,5 +450,6 @@ Une page de crédits, depuis la pause :
 - [x] **Le chapeau noir** des gentils (haut-de-forme avec un ruban rouge)
 - [x] **Les animaux** : l'oiseau et le hibou (posés et qui volent), l'escargot
 - [x] **La pêche et la cuisine** : la canne à pêche, le poisson, le saumon grillé dans la poêle
+- [x] **L'ours assis** et **l'ours qui dort** (dans son lit, avec les Zzz), **la feuille et la pastèque qui caressent**, **l'arbre en sucre d'orge** et **la barbe à papa**, **Meurtue qui a perdu**, **les baies**, **la bulle**, **l'ampoule** (et la flèche, prise dans son exemple de bulle), **l'arène** (le froid contre le chaud)
 - [x] **L'ours content** (avec des cœurs et son pot de miel), **Meurtue qui lance une potion** (la potion orange), **le papier que donne chaque monstre**
 - [x] **Le titre** « Les potions de Meurtue », avec une potion, une étoile et les deux personnages du joueur (la feuille et la pastèque)

@@ -31,14 +31,29 @@ func _ready() -> void:
 			var grand: PackedVector2Array = Geometry2D.offset_polygon(main.zones[nom]["poly"], 60.0)[0]
 			_bloquants.append([grand, Sol.boite(grand)])
 	for entree in main.donnees.get("ingredients", []):
+		var buissons: Array = []
+		if entree.get("sur", "") == "arbuste":
+			# Les baies (choix d'Elena) : sur les buissons, juste devant.
+			buissons = main.tri.get_children().filter(func(o): return main.est_un_arbuste(o))
+			buissons.sort_custom(func(a, b): return a.position.x < b.position.x or (a.position.x == b.position.x and a.position.y < b.position.y))
 		for k in int(entree["nombre"]):
-			var p = _trouver_place(entree, rng)
+			var p = null
+			var buisson = null
+			if entree.get("sur", "") == "arbuste":
+				if buissons.is_empty():
+					break
+				buisson = buissons.pop_at(rng.randi() % buissons.size())
+				p = buisson.position + Vector2(rng.randf_range(-30, 30), 12)
+			else:
+				p = _trouver_place(entree, rng)
 			if p == null:
 				push_warning("Pas de place pour %s" % entree["id"])
 				continue
 			var cle := "%s#%d" % [entree["id"], k]
-			pieces.append({"cle": cle, "id": entree["id"], "noeud": _poser(entree["id"], p),
-				"quand": entree.get("quand", ""), "repousse": float(entree.get("repousse", 90))})
+			var image: String = entree.get("image", "objets/ingredients/%s.png" % entree["id"])
+			pieces.append({"cle": cle, "id": entree["id"], "noeud": _poser(entree["id"], p, image),
+				"quand": entree.get("quand", ""), "repousse": float(entree.get("repousse", 90)),
+				"image": image, "buisson": buisson})
 			main._places.append(p)
 	_signe = TexteElena.new()
 	_signe.couleurs = PackedStringArray(["vert"])
@@ -93,12 +108,12 @@ func _on_peut_y_aller(p: Vector2) -> bool:
 	return true
 
 
-func _poser(id: String, p: Vector2) -> Node2D:
+func _poser(id: String, p: Vector2, image := "") -> Node2D:
 	var racine := Node2D.new()
 	racine.name = "Ingredient_" + id
 	racine.position = p
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/objets/ingredients/%s.png" % id)
+	s.texture = load("res://assets/" + (image if image != "" else "objets/ingredients/%s.png" % id))
 	var t := s.texture.get_size()
 	var k := TAILLE / maxf(t.x, t.y)
 	s.scale = Vector2(k, k)
@@ -113,6 +128,8 @@ func _visible(piece: Dictionary) -> bool:
 		return false
 	if main.carte_peinte and main.carte_peinte.bloque(piece["noeud"].position):
 		return false   # dans l'eau peinte (éditeur de carte)
+	if piece.get("buisson") != null and is_instance_valid(piece["buisson"]) and main.est_abime(piece["buisson"]):
+		return false   # le buisson est en barbe à papa (Mailliau) : plus de baies
 	if Partie.jardin_casse and piece["id"] in ["carotte", "fraise"]:
 		return false   # Meurtue a cassé le jardin (florie le répare)
 	match piece["quand"]:
@@ -149,7 +166,7 @@ func ramasser_le_plus_proche() -> String:
 	var piece: Dictionary = pieces[_proche]
 	Partie.ramasser(piece["cle"], piece["id"], piece["repousse"])
 	piece["noeud"].visible = false
-	montrer_au_dessus(piece["id"])
+	montrer_au_dessus(piece["id"], piece.get("image", ""))
 	_proche = -1
 	return piece["id"]
 

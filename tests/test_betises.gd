@@ -55,13 +55,15 @@ func _tester() -> void:
 	mailliau.global_position = buisson.global_position + Vector2(40, 0)
 	await _attendre(0.15)
 	verifier(P.arbres_abimes.get(main.cle_objet(buisson), "") == "barbe", "Mailliau change le buisson en barbe à papa")
-	verifier(arbre.get_node("Sprite").material != null and buisson.get_node("Sprite").material != null, "on voit qu'ils sont changés")
+	verifier(arbre.get_node("Sprite").texture.resource_path.ends_with("sucre_dorge.png") and buisson.get_node("Sprite").texture.resource_path.ends_with("barbe_a_papa.png"), "on voit les dessins d'Elena : sucre d'orge et barbe à papa")
+	verifier(main.est_un_arbre(arbre) and main.est_un_arbuste(buisson), "ils restent un arbre et un buisson")
 	verifier(mailliau._betise_a_faire() != Vector2.INF, "Mailliau cherche d'autres arbres et buissons")
 	QB.figes = true
 	var msg: String = main.potions._effet_lance("sylvo", arbre.global_position)
 	verifier(not main.est_abime(arbre), "sylvo répare l'arbre (« %s »)" % msg)
 	msg = main.potions._effet_lance("florie", buisson.global_position)
-	verifier(not main.est_abime(buisson) and buisson.get_node("Sprite").material == null, "florie répare le buisson (« %s »)" % msg)
+	verifier(not main.est_abime(buisson) and buisson.get_node("Sprite").material == null and buisson.get_node("Sprite").texture.resource_path.ends_with("arbuste.png"), "florie répare le buisson (« %s »)" % msg)
+	verifier(arbre.get_node("Sprite").texture.resource_path.get_file().begins_with("arbre_"), "l'arbre retrouve son dessin")
 	QB.figes = false
 
 	# Scorpio touche un escargot : il s'endort ; savora le réveille.
@@ -92,7 +94,7 @@ func _tester() -> void:
 	msg = main.demander_miel()
 	verifier(P.sac.get("miel", 0) == miel and "dort" in msg, "il dort : pas de miel (« %s »)" % msg)
 	await _attendre(0.1)
-	verifier(main._zzz_ours.visible, "des Zzz au-dessus de l'ours")
+	verifier(ours.get_node("Sprite").texture.resource_path.ends_with("ours_dort.png"), "l'ours dort dans son lit (dessin d'Elena, avec les Zzz)")
 	QB.figes = true
 	msg = main.potions._effet_lance("savora", ours.global_position)
 	verifier(not P.ours_dort(), "savora réveille l'ours (« %s »)" % msg)

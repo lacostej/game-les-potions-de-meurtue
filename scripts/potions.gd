@@ -265,11 +265,11 @@ func _tache(ou: Vector2, nom_couleur: String) -> void:
 	tw.tween_callback(rond.queue_free)
 
 
-func dire(t: String) -> String:
+func dire(t: String, duree := 3.0) -> String:
 	_message.texte = t
 	var vue: Vector2 = main.get_viewport_rect().size
 	_message.position = Vector2((vue.x - _message.size.x) / 2.0, vue.y - 300.0)
-	_message_fin = Partie.temps + 3.0
+	_message_fin = Partie.temps + duree
 	return t
 
 

@@ -1244,5 +1244,133 @@
    195
   ],
   "type": "objet"
+ },
+ "personnages/gentils/ours_assis.png": {
+  "taille": [
+   246,
+   260
+  ],
+  "pieds": [
+   123,
+   255
+  ],
+  "type": "gentil"
+ },
+ "personnages/gentils/ours_dort.png": {
+  "taille": [
+   217,
+   380
+  ],
+  "pieds": [
+   108,
+   375
+  ],
+  "type": "gentil"
+ },
+ "personnages/joueur/feuille_caresse.png": {
+  "taille": [
+   393,
+   205
+  ],
+  "pieds": [
+   196,
+   200
+  ],
+  "type": "joueur"
+ },
+ "personnages/joueur/pasteque_caresse.png": {
+  "taille": [
+   263,
+   230
+  ],
+  "pieds": [
+   131,
+   225
+  ],
+  "type": "joueur"
+ },
+ "personnages/meurtue/perdu.png": {
+  "taille": [
+   266,
+   300
+  ],
+  "pieds": [
+   133,
+   295
+  ],
+  "type": "mechant"
+ },
+ "decor/sucre_dorge.png": {
+  "taille": [
+   205,
+   380
+  ],
+  "pieds": [
+   102,
+   375
+  ],
+  "type": "decor"
+ },
+ "decor/barbe_a_papa.png": {
+  "taille": [
+   211,
+   150
+  ],
+  "pieds": [
+   105,
+   145
+  ],
+  "type": "decor"
+ },
+ "objets/nourriture/baies.png": {
+  "taille": [
+   146,
+   120
+  ],
+  "pieds": [
+   73,
+   115
+  ],
+  "type": "nourriture"
+ },
+ "interface/ampoule.png": {
+  "taille": [
+   152,
+   160
+  ],
+  "pieds": [
+   76,
+   155
+  ],
+  "type": "interface"
+ },
+ "interface/fleche.png": {
+  "taille": [
+   106,
+   60
+  ],
+  "pieds": [
+   53,
+   55
+  ],
+  "type": "interface"
+ },
+ "interface/bulle.png": {
+  "taille": [
+   326,
+   280
+  ],
+  "pieds": [
+   163,
+   275
+  ],
+  "type": "interface"
+ },
+ "decor/arene.png": {
+  "taille": [
+   2000,
+   1559
+  ],
+  "type": "arene"
  }
 }
