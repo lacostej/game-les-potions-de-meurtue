@@ -32,6 +32,11 @@ const VIE := 3
 const POINTS := 100
 const BUTIN := ["oeil_araignee", "poil_monstre", "dent_monstre"]   ## un au hasard (document § 6)
 const PROTEGES := {"goutu": "Goutu glisse comme de l'eau ! Il faut la potion plouf."}
+
+
+## Goutu ne se bat qu'une fois qu'on a lancé plouf (les nénuphars) : document du jeu § 2.
+func protege() -> bool:
+	return PROTEGES.has(nom) and not "plouf" in Partie.pouvoirs
 ## Battu, chaque monstre donne une page du livre (le papier dessiné par Elena) :
 ## Caspied donne sylvo ; les autres, une page qu'on n'a pas encore, au hasard (choix d'Elena).
 const PAGE_DE := {"caspied": "sylvo"}
@@ -96,6 +101,7 @@ static func genre_de(chemin: String) -> String:
 
 
 func preparer(le_main, chemin: String, le_sprite: Sprite2D, la_forme: CollisionShape2D) -> void:
+	collision_mask = 1 | 2   # le décor et l'eau (main.COUCHE_EAU) : les monstres ne vont pas dans l'eau
 	main = le_main
 	genre = genre_de(chemin)
 	nom = chemin.get_file().get_basename().replace("_debout", "")
@@ -472,7 +478,7 @@ func _montrer_si_present() -> bool:
 func frapper(force: int, depuis: Vector2) -> String:
 	if genre != "monstre" or not visible:
 		return ""
-	if PROTEGES.has(nom):
+	if protege():
 		_coeurs_jusqua = Partie.temps + 2.0
 		return PROTEGES[nom]
 	vie = maxi(vie - force, 0)
@@ -494,7 +500,7 @@ func frapper(force: int, depuis: Vector2) -> String:
 ## Battu (plus de cœurs, ou une potion de mort) : points, un ingrédient, et il part
 ## jusqu'à la nuit suivante. Renvoie false si on ne peut pas le battre (Goutu sans plouf).
 func battre() -> bool:
-	if genre != "monstre" or not visible or PROTEGES.has(nom):
+	if genre != "monstre" or not visible or protege():
 		return false
 	Partie.monstres_battus[nom] = int(Partie.monstres_battus.get(nom, 0)) + 1
 	if de_nuit:

@@ -131,5 +131,33 @@ func _initialize() -> void:
 	main.aller_a(Vector2(6000, 4000))
 	verifier(main.joueur.assis_sur == null, "aller ailleurs : on n'est plus assis")
 
+	# Plouf : un chemin de nénuphars sur le lac ; on marche dessus ; Goutu peut être battu.
+	var goutu = main.tri.get_node("goutu_debout")
+	verifier("plouf" in goutu.frapper(1, main.joueur.global_position), "sans plouf, Goutu ne se tape pas")
+	G.aller_au_lac()
+	await _attendre(0.1)
+	var depart: Vector2 = main.joueur.global_position
+	var msg: String = main.potions._effet_lance_monde("plouf", depart + Vector2(-400, 0))
+	verifier(P.nenuphars.size() == 1 and main._nenuphars.get_child_count() >= 3, "plouf : un chemin de nénuphars (« %s »)" % msg)
+	verifier("plouf" in P.pouvoirs, "maintenant on peut battre Goutu")
+	Input.action_press("gauche")
+	await _attendre(1.5)
+	Input.action_release("gauche")
+	var p_eau: Vector2 = main.joueur.global_position
+	verifier(main.peche._dans_l_eau(p_eau) and depart.x - p_eau.x > 250.0, "on marche sur les nénuphars, sur l'eau (%s)" % str(p_eau.round()))
+	Input.action_press("haut")
+	await _attendre(0.8)
+	Input.action_release("haut")
+	await process_frame
+	var n0: Array = P.nenuphars[0]
+	var ecart: float = Geometry2D.get_closest_point_to_segment(main.joueur.global_position, Vector2(n0[0], n0[1]), Vector2(n0[2], n0[3])).distance_to(main.joueur.global_position)
+	verifier(ecart < main.LARGEUR_CHEMIN + 30.0, "on ne quitte pas le chemin dans l'eau (à %d du chemin)" % ecart)
+	goutu.global_position = main.joueur.global_position + Vector2(800, 0)
+	goutu.vie = 1
+	goutu.frapper(1, main.joueur.global_position)
+	verifier(not goutu.visible, "avec plouf, Goutu peut être battu")
+	verifier(P.vers_dictionnaire()["nenuphars"].size() == 1, "les nénuphars sont sauvegardés")
+	root.get_node("Godmode").monstres_reviennent()
+
 	print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 	quit(1 if echecs > 0 else 0)

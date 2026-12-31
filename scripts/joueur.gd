@@ -42,6 +42,10 @@ func _montrer(pose: String) -> void:
 ## d'Elena, posé sur le siège. On se relève en bougeant (ou avec B).
 var assis_sur: Node2D = null
 var _avant_assis := Vector2.ZERO
+func _enter_tree() -> void:
+	collision_mask = 1 | 2   # le décor et l'eau (main.COUCHE_EAU)
+
+
 func asseoir(siege: Node2D) -> void:
 	if assis_sur:
 		return

@@ -259,6 +259,7 @@ func _refaire_obstacles() -> void:
 				bloquees[c] = true
 	_obstacles = StaticBody2D.new()
 	_obstacles.name = "EauPeinte"
+	_obstacles.collision_layer = 2   # main.COUCHE_EAU : les nénuphars de plouf passent dessus
 	# Une ligne de cases bloquées côte à côte = un seul rectangle.
 	for y in n.y:
 		var x := 0

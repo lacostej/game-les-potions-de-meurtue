@@ -193,7 +193,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 ### Les règles des effets (décidées)
 
 0. **Utiliser une potion** (fait) : les potions qu'on a sont dans une **rangée en bas de l'écran** ; on choisit la potion (un clic ou le doigt, les touches 1 à 9, ou LB / RB à la manette), puis **X la boit** et **Y la lance**. Si on se trompe de bouton, le jeu dit lequel prendre. Une potion lancée vole devant le joueur et se casse en faisant une tache de sa couleur. Le temps qui reste aux effets s'affiche au-dessus de la rangée, et les **cœurs** en haut à gauche.
-   - Déjà actives : viau, douçou, zoum, lumio, tapou, forcho, bouclo, malinou, pista, tictac, costo, bavardo (à boire) ; kasso (casse les murs et les rochers) et gardou (à lancer). Les autres attendent les monstres, la nature abîmée et les nénuphars de plouf.
+   - Déjà actives : viau, douçou, zoum, lumio, tapou, forcho, bouclo, malinou, pista, tictac, costo, bavardo (à boire) ; kasso (casse les murs et les rochers) et gardou (à lancer). Plouf aussi (chemin de nénuphars, et après on peut battre Goutu). Les autres attendent les monstres et la nature abîmée.
 1. **Deux façons d'utiliser une potion :**
    - **la boire** : l'effet est sur le personnage ;
    - **la lancer** : l'effet est sur un endroit ou sur des monstres.
@@ -240,7 +240,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | poussou | plume d'oiseau, carotte, trèfle à 4 feuilles, goutte de rosée | lancer 🌍 | Les plantes du jardin poussent tout de suite |
 | lentor | bave d'escargot, mousse de lune, champignon noir, plume de hibou | lancer ⏳ 30 s | Les monstres deviennent tout lents |
 | tictac | champignon lumineux, moustache de léopard, caillou brillant, mousse de lune | boire ⚡ | Retour direct à la maison (pratique avant la nuit) |
-| plouf | goutte de rosée, plume d'oiseau, bave d'escargot, fleur bleue | lancer 🌍 | Fait apparaître un **chemin de nénuphars** sur l'eau, là où on la lance ; il reste pour toujours. Sert à combattre Goutu |
+| plouf | goutte de rosée, plume d'oiseau, bave d'escargot, fleur bleue | lancer 🌍 | Fait apparaître un **chemin de nénuphars** sur l'eau, là où on la lance ; il reste pour toujours. Sert à combattre Goutu (fait : on marche sur le chemin, l'eau ne bloque plus là ; le chemin est sauvegardé) |
 
 ### 🧠 Intelligence
 | Nom | Ingrédients | Comment | Effet |

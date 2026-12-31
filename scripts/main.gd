@@ -103,6 +103,7 @@ func _process(delta: float) -> void:
 	if tri:
 		_surveiller_le_jardin(delta)
 		_surveiller_les_pages(delta)
+		_marcher_sur_les_nenuphars()
 		_rafraichir_papiers()
 		if joueur and not _dans_maison and not carte_ouverte:
 			decouvrir_autour(joueur.global_position)
@@ -315,16 +316,26 @@ func _creer_monde() -> void:
 		var eau := PackedVector2Array()
 		for p in donnees["eau"]:
 			eau.append(Vector2(p[0], p[1]))
-		monde.add_child(_obstacle_polygone("Eau", eau))
+		var corps_eau := _obstacle_polygone("Eau", eau)
+		corps_eau.collision_layer = COUCHE_EAU
+		monde.add_child(corps_eau)
 	if donnees.has("jardin"):
 		var j: Array = donnees["jardin"]
 		monde.add_child(_obstacle_rect("Jardin", Rect2(j[0], j[1], j[2] - j[0], j[3] - j[1])))
 	for nom in zones:
 		if zones[nom]["bloque"]:
-			monde.add_child(_obstacle_polygone("Zone_" + nom, zones[nom]["poly"]))
+			var z := _obstacle_polygone("Zone_" + nom, zones[nom]["poly"])
+			if zones[nom].get("sol") == "eau":
+				z.collision_layer = COUCHE_EAU
+			monde.add_child(z)
 	for c in chemins:
 		if c["bloque"]:
-			monde.add_child(_obstacle_polygone("Chemin_" + c["nom"], c["poly"]))
+			var r := _obstacle_polygone("Chemin_" + c["nom"], c["poly"])
+			if c["sol"] == "eau":
+				r.collision_layer = COUCHE_EAU
+			monde.add_child(r)
+	for n in Partie.nenuphars:
+		_dessiner_nenuphars(Vector2(n[0], n[1]), Vector2(n[2], n[3]))
 
 	# Les bords du monde.
 	var e := 200.0
@@ -984,6 +995,88 @@ func mettre_en_pause() -> void:
 const PORTEE_COUP := 240.0      # on tape un monstre à moins de ça (de pieds à pieds)
 const ENTRE_DEUX_COUPS := 0.35  # secondes
 var _dernier_coup := -10.0
+
+
+# ---------------------------------------------------------------- plouf : les nénuphars
+
+## L'eau est sur sa propre couche de collisions (COUCHE_EAU) : sur un chemin de nénuphars,
+## le joueur ne la voit plus et marche sur l'eau ; s'il en sort dans l'eau, il revient
+## sur le chemin. Les monstres, eux, voient toujours l'eau.
+const COUCHE_EAU := 2
+const ECART_NENUPHAR := 110.0
+const LARGEUR_CHEMIN := 85.0    ## de chaque côté de la ligne des nénuphars
+const LONGUEUR_PLOUF := 900.0
+var _nenuphars: Node2D
+var _derniere_bonne_place := Vector2.INF
+
+
+## Plouf lancée vers `ou` : des nénuphars sur l'eau, du joueur jusqu'au bout du lancer
+## (et un peu plus loin). Renvoie combien de nénuphars on a posés.
+func poser_nenuphars(depart: Vector2, ou: Vector2) -> int:
+	var dir := (ou - depart).normalized()
+	if dir == Vector2.ZERO:
+		dir = Vector2.RIGHT
+	var premier := Vector2.INF
+	var dernier := Vector2.INF
+	var d := 40.0
+	while d <= LONGUEUR_PLOUF:
+		var p := depart + dir * d
+		if peche and peche._dans_l_eau(p):
+			if premier == Vector2.INF:
+				premier = p
+			dernier = p
+		elif premier != Vector2.INF:
+			break   # on est arrivé de l'autre côté
+		d += ECART_NENUPHAR / 2.0
+	if premier == Vector2.INF:
+		return 0
+	# Le chemin commence sur le bord, pour pouvoir monter dessus.
+	var a := premier - dir * ECART_NENUPHAR
+	var b := dernier + dir * (ECART_NENUPHAR * 0.5)
+	Partie.nenuphars.append([a.x, a.y, b.x, b.y])
+	_a_sauver = true
+	return _dessiner_nenuphars(a, b)
+
+
+func _dessiner_nenuphars(a: Vector2, b: Vector2) -> int:
+	if _nenuphars == null:
+		_nenuphars = Node2D.new()
+		_nenuphars.name = "Nenuphars"
+		monde.add_child(_nenuphars)
+		monde.move_child(_nenuphars, tri.get_index())   # sur l'eau, sous les personnages
+	var tex: Texture2D = load("res://assets/decor/nenuphar.png")
+	var n := int(a.distance_to(b) / ECART_NENUPHAR) + 1
+	for k in n:
+		var s := Sprite2D.new()
+		s.texture = tex
+		s.scale = Vector2.ONE * (130.0 / tex.get_width())
+		s.position = a.lerp(b, float(k) / maxi(1, n - 1)) + Vector2(0, -20)
+		s.rotation = randf_range(-0.4, 0.4)
+		s.flip_h = k % 2 == 1
+		_nenuphars.add_child(s)
+	return n
+
+
+func sur_les_nenuphars(p: Vector2) -> bool:
+	for n in Partie.nenuphars:
+		var q := Geometry2D.get_closest_point_to_segment(p, Vector2(n[0], n[1]), Vector2(n[2], n[3]))
+		if q.distance_to(p) < LARGEUR_CHEMIN:
+			return true
+	return false
+
+
+func _marcher_sur_les_nenuphars() -> void:
+	if joueur == null or _dans_maison or Partie.nenuphars.is_empty():
+		return
+	var p := joueur.global_position
+	if sur_les_nenuphars(p):
+		joueur.collision_mask = 1                 # l'eau ne bloque plus
+		_derniere_bonne_place = p
+	elif joueur.collision_mask != 1 | COUCHE_EAU:
+		if peche and peche._dans_l_eau(p) and _derniere_bonne_place != Vector2.INF:
+			joueur.global_position = _derniere_bonne_place   # pas dans l'eau : on revient sur le chemin
+		else:
+			joueur.collision_mask = 1 | COUCHE_EAU
 
 
 ## Un tronc d'arbre ou un gros caillou tout près, pour s'asseoir dessus (choix d'Elena), ou null.

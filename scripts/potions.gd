@@ -198,7 +198,7 @@ func _effet_lance_monde(nom: String, ou: Vector2) -> String:
 					and o.global_position.distance_to(ou) < RAYON_EFFET:
 				if o.battre():
 					battus.append(o)
-				elif o.PROTEGES.has(o.nom):
+				elif o.protege():
 					proteges.append(o.PROTEGES[o.nom])
 		if battus.size() == 1:
 			return battus[0].message_battu()
@@ -210,6 +210,17 @@ func _effet_lance_monde(nom: String, ou: Vector2) -> String:
 		if proteges.size() > 0:
 			return proteges[0]
 	match nom:
+		"plouf":
+			# Un chemin de nénuphars sur l'eau (dessin d'Elena), pour toujours.
+			var n: int = main.poser_nenuphars(main.joueur.global_position, ou)
+			if n == 0:
+				return "Plouf ! Lance-la sur l'eau, tout près du bord."
+			var t := "Un chemin de nénuphars ! Tu peux marcher sur l'eau."
+			if not "plouf" in Partie.pouvoirs:
+				Partie.pouvoirs.append("plouf")
+				t += " Et maintenant, tu peux battre Goutu !"
+			Partie.change.emit()
+			return t
 		"kasso":
 			var casses := 0
 			for o in main.tri.get_children():

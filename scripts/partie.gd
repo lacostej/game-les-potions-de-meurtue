@@ -18,7 +18,8 @@ var sac: Dictionary = {}          ## identifiant d'ingrédient -> nombre
 var coffre: Dictionary = {}       ## le coffre à ingrédients de la maison
 var potions: Dictionary = {}      ## nom de potion -> nombre de fioles prêtes
 var pages: Array[String] = []     ## pages du livre qu'on possède
-var decouvert: Dictionary = {}    ## cases de la carte déjà découvertes (indice -> true ; voir main.CASE_CARTE)
+var decouvert: Dictionary = {}
+var nenuphars: Array = []         ## chemins de nénuphars (plouf) : [ax, ay, bx, by], pour toujours    ## cases de la carte déjà découvertes (indice -> true ; voir main.CASE_CARTE)
 var pages_volees: Dictionary = {} ## page -> monstre qui l'a volée (on la reprend en le battant)
 var page_volee_nuit := -1         ## la nuit (numéro) où un monstre a volé une page dans la maison
 const PAGES_PROTEGEES := ["tapou", "pikou"]   ## jamais volées : on peut toujours battre un monstre
@@ -106,6 +107,7 @@ func nouvelle_partie() -> void:
 	pages_volees.clear()
 	page_volee_nuit = -1
 	decouvert.clear()
+	nenuphars.clear()
 	for p in ["tapou", "pikou"]:
 		pages.append(p)
 	chapeaux = 0
@@ -147,7 +149,7 @@ func vers_dictionnaire() -> Dictionary:
 	return {
 		"version": VERSION_SAUVEGARDE,
 		"sac": sac, "coffre": coffre, "potions": potions, "pages": pages,
-		"pages_volees": pages_volees, "page_volee_nuit": page_volee_nuit, "decouvert": decouvert.keys(),
+		"pages_volees": pages_volees, "page_volee_nuit": page_volee_nuit, "decouvert": decouvert.keys(), "nenuphars": nenuphars,
 		"chapeaux": chapeaux, "gentils_contents": gentils_contents, "monstres_battus": monstres_battus, "chapeaux_pris": chapeaux_pris,
 		"coeurs": coeurs, "coeurs_max": coeurs_max, "points": points,
 		"heure": heure, "temps": temps, "ramasses": ramasses, "potion_choisie": potion_choisie,
@@ -169,6 +171,7 @@ func depuis_dictionnaire(d: Dictionary) -> void:
 	pages.assign(d.get("pages", pages))
 	pages_volees = d.get("pages_volees", {})
 	page_volee_nuit = int(d.get("page_volee_nuit", -1))
+	nenuphars = d.get("nenuphars", []).duplicate(true)
 	for k in d.get("decouvert", []):
 		decouvert[int(k)] = true
 	chapeaux = int(d.get("chapeaux", 0))

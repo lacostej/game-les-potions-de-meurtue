@@ -444,6 +444,15 @@ func aller_au_lac() -> void:
 		scene.aller_a(Vector2(5376 + 1190 + 120, 7813))
 
 
+## Lance plouf vers l'eau la plus proche (un chemin de nénuphars).
+func plouf_ici() -> void:
+	var scene := get_tree().current_scene
+	if scene and "peche" in scene and scene.peche:
+		_menu.visible = false
+		var p: Vector2 = scene.joueur.global_position
+		scene.potions.dire(scene.potions._effet_lance_monde("plouf", scene.peche.point_dans_l_eau(p)))
+
+
 ## Près d'un tronc d'arbre (pour s'asseoir, A).
 func aller_au_tronc() -> void:
 	var scene := get_tree().current_scene
@@ -585,7 +594,7 @@ func _creer_menu() -> void:
 			["Un monstre vole une page", monstre_vole_page], ["Battre Meurtue", battre_meurtue],
 			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours],
 			["Meurtue abîme les arbres ici", abimer_arbres_ici], ["Réparer tous les arbres", reparer_tous_les_arbres]]],
-		["Pêche", [["La canne à pêche", donner_canne], ["Aller au bord du lac", aller_au_lac], ["3 poissons", donner_poissons], ["Monter à l'étage", aller_a_l_etage], ["Aller près d'un tronc", aller_au_tronc]]],
+		["Pêche", [["La canne à pêche", donner_canne], ["Aller au bord du lac", aller_au_lac], ["3 poissons", donner_poissons], ["Monter à l'étage", aller_a_l_etage], ["Aller près d'un tronc", aller_au_tronc], ["Plouf vers l'eau", plouf_ici]]],
 		["Échanges", [["10 baies", donner_baies], ["Un chapeau", donner_chapeau], ["Aller voir Noï", aller_voir_noi], ["Aller voir l'oiseau", aller_voir_oiseau]]],
 		["Bêtises", [["Mailliau : sucre d'orge et barbe à papa ici", betise_mailliau], ["Scorpio endort les animaux", betise_scorpio], ["Scorpio endort l'ours", betise_ours],
 			["Meurtue casse le jardin", betise_jardin], ["Caibu : un rocher sur le chemin", betise_caibu], ["Tout réparer", tout_reparer]]],
