@@ -2,7 +2,7 @@ extends Node2D
 ## Les échanges (idée d'Elena) : près de l'oiseau ou du hibou, une grosse bulle apparaît
 ## au-dessus de lui : baies ➜ ampoule. Les gentils (Noï, Casrol, Labo, Cascoutau, Patata,
 ## Plana) ne veulent pas de baies mais leur chapeau (choix d'Elena) : chapeau ➜ page.
-## Avec A, on lui donne une baie et il donne un indice (l'ampoule) : où trouver un ingrédient
+## Avec A, on lui donne 3 baies (choix d'Elena) et il donne un indice (l'ampoule) : où trouver un ingrédient
 ## qui nous manque. Les baies se ramassent sur les buissons avec A (ingredients_monde.gd).
 ## Créé par scripts/main.gd (enfant de « Monde »).
 
@@ -13,6 +13,7 @@ const CHAPEAU := "objets/chapeau_noir.png"
 const PAGE := "objets/papiers/papier_monstre.png"
 const PORTEE := 260.0          ## distance (de pieds à pieds) pour que la bulle apparaisse
 const BAIE := "objets/nourriture/baies.png"
+const BAIES_PAR_INDICE := 3   ## choix d'Elena
 
 ## Où trouver chaque ingrédient (document du jeu § 6, « Où trouver les ingrédients »).
 const OU := {
@@ -123,16 +124,16 @@ func echanger() -> String:
 		return t
 	if "endormi" in m and m.endormi:
 		t = "Il dort ! Réveille-le avec savora."
-	elif Partie.sac.get("baie", 0) < 1:
-		t = "Donne-moi une baie et je te donne un indice ! (Ramasse les baies sur les buissons avec A.)"
+	elif Partie.sac.get("baie", 0) < BAIES_PAR_INDICE:
+		t = "Donne-moi %d baies et je te donne un indice ! Tu en as %d. (Ramasse les baies sur les buissons avec A.)" % [BAIES_PAR_INDICE, Partie.sac.get("baie", 0)]
 	else:
-		Partie.sac["baie"] -= 1
+		Partie.sac["baie"] -= BAIES_PAR_INDICE
 		if Partie.sac["baie"] == 0:
 			Partie.sac.erase("baie")
 		Partie.change.emit()
 		t = indice()
 		if main.ingredients_monde:
-			main.ingredients_monde.montrer_au_dessus("baie", BAIE, 0.0, "-1")
+			main.ingredients_monde.montrer_au_dessus("baie", BAIE, 0.0, "-%d" % BAIES_PAR_INDICE)
 	if main.potions:
 		main.potions.dire(t, 7.0)
 	return t
