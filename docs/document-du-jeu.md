@@ -22,7 +22,7 @@
 - **3 dessins** : **assis**, **debout**, **qui court** (les monstres n'ont que debout et qui court).
 - Un seul côté suffit : l'ordinateur fait le miroir.
 - Avec un seul dessin de course, le personnage peut **sautiller légèrement** pour donner l'impression qu'il court (proposition).
-- **On s'assoit sur des objets** : cailloux, troncs d'arbre, chaises dans la maison. Idée : s'asseoir fait regagner un peu de vie lentement (proposition).
+- **On s'assoit sur des objets** : cailloux, troncs d'arbre, chaises dans la maison. **Fait pour les troncs d'arbre et les gros cailloux** (demandé par Elena) : tout près, **A** pour s'asseoir dessus (le dessin « assis »), on se relève en bougeant ou avec **B**. Il y a des troncs dans la forêt et l'herbe, et des gros cailloux dans la montagne et le désert. Idée : s'asseoir fait regagner un peu de vie lentement (proposition).
 
 ### Le personnage du joueur
 - On choisit au début entre **le garçon, la pastèque** et **la fille, la feuille** (3 dessins chacun, faits par Elena).

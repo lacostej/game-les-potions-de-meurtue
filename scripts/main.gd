@@ -245,6 +245,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	# B dans le monde : taper le monstre le plus proche (les menus prennent B avant).
 	# La caresse à l'ours, c'est Y (choix d'Elena : « B c'est frapper »), dans potions.gd.
+	if event.is_action_pressed("retour") and joueur and joueur.assis_sur:
+		joueur.lever()
+		return
 	if event.is_action_pressed("retour") and not _dans_maison and joueur:
 		var m = monstre_a_portee()
 		if m:
@@ -707,6 +710,8 @@ func _entrer_maison() -> void:
 
 ## Dans la maison, sans fondu (aussi quand on reprend une partie sauvegardée dans la maison).
 func _mettre_dans_maison() -> void:
+	if joueur.assis_sur:
+		joueur.lever(false)
 	_dans_maison = true
 	a_l_etage = false
 	etage.visible = false
@@ -750,6 +755,8 @@ func _creer_joueur(nom: String) -> void:
 
 
 func _placer_joueur_dehors(position_pieds: Vector2) -> void:
+	if joueur.assis_sur:
+		joueur.lever(false)
 	if joueur.get_parent() != tri:
 		joueur.reparent(tri, false)
 	joueur.position = position_pieds
@@ -948,6 +955,8 @@ func agir() -> void:
 			echanges.echanger()   # une baie contre un indice (choix d'Elena)
 		elif ingredients_monde and ingredients_monde.ramasser_le_plus_proche() != "":
 			pass
+		elif siege_proche():
+			joueur.asseoir(siege_proche())   # s'asseoir (choix d'Elena)
 		elif peche and peche.a_la_canne():
 			peche.pecher()   # A au bord de l'eau pêche aussi (tablette : pas de touche P)
 		return
@@ -975,6 +984,25 @@ func mettre_en_pause() -> void:
 const PORTEE_COUP := 240.0      # on tape un monstre à moins de ça (de pieds à pieds)
 const ENTRE_DEUX_COUPS := 0.35  # secondes
 var _dernier_coup := -10.0
+
+
+## Un tronc d'arbre ou un gros caillou tout près, pour s'asseoir dessus (choix d'Elena), ou null.
+const SIEGES := ["tronc.png", "rocher.png"]
+const PORTEE_SIEGE := 200.0
+func siege_proche():
+	if joueur == null or _dans_maison:
+		return null
+	var meilleur = null
+	var d_min := PORTEE_SIEGE
+	for o in tri.get_children():
+		var s := o.get_node_or_null("Sprite") as Sprite2D
+		if s == null or s.texture == null or not o.visible or not s.texture.resource_path.get_file() in SIEGES:
+			continue
+		var d: float = o.global_position.distance_to(joueur.global_position)
+		if d < d_min:
+			d_min = d
+			meilleur = o
+	return meilleur
 
 
 ## Le monstre (là, pas battu) le plus proche à portée de coup, ou null.

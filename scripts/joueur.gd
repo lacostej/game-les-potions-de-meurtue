@@ -38,8 +38,40 @@ func _montrer(pose: String) -> void:
 	sprite.offset = -pieds
 
 
+## S'asseoir sur un tronc d'arbre ou un gros caillou (choix d'Elena) : le dessin « assis »
+## d'Elena, posé sur le siège. On se relève en bougeant (ou avec B).
+var assis_sur: Node2D = null
+var _avant_assis := Vector2.ZERO
+func asseoir(siege: Node2D) -> void:
+	if assis_sur:
+		return
+	assis_sur = siege
+	_avant_assis = global_position
+	$Pieds.set_deferred("disabled", true)
+	global_position = siege.global_position + Vector2(0, 4)   # juste devant (tri par profondeur)
+	_montrer("assis")
+	var s := siege.get_node("Sprite") as Sprite2D
+	sprite.position.y = -s.texture.get_height() * s.scale.y * 0.5
+
+
+func lever(revenir := true) -> void:
+	if assis_sur == null:
+		return
+	assis_sur = null
+	if revenir:
+		global_position = _avant_assis
+	$Pieds.set_deferred("disabled", false)
+	sprite.position.y = 0.0
+	_montrer("debout")
+
+
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("gauche", "droite", "haut", "bas")
+	if assis_sur:
+		if direction != Vector2.ZERO or not is_instance_valid(assis_sur):
+			lever()
+		else:
+			return
 	velocity = direction * VITESSE * vitesse_bonus
 	if direction != Vector2.ZERO:
 		regard = direction.normalized()

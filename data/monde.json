@@ -259,6 +259,44 @@
    ],
    "nombre": 90,
    "ecart": 80
+  },
+  {
+   "zone": "foret",
+   "textures": [
+    "decor/tronc.png"
+   ],
+   "nombre": 8,
+   "ecart": 300,
+   "flip": true,
+   "_info": "troncs pour s'asseoir (choix d'Elena)"
+  },
+  {
+   "zone": "herbe",
+   "textures": [
+    "decor/tronc.png"
+   ],
+   "nombre": 6,
+   "ecart": 400,
+   "flip": true
+  },
+  {
+   "zone": "montagne",
+   "textures": [
+    "decor/obstacles/rocher.png"
+   ],
+   "nombre": 6,
+   "ecart": 350,
+   "flip": true,
+   "_info": "gros cailloux pour s'asseoir (choix d'Elena)"
+  },
+  {
+   "zone": "desert",
+   "textures": [
+    "decor/obstacles/rocher.png"
+   ],
+   "nombre": 4,
+   "ecart": 350,
+   "flip": true
   }
  ],
  "lieux": {
