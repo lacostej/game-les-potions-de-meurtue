@@ -34,7 +34,10 @@ func _tester() -> void:
 	var im = main.ingredients_monde
 	var attendus := 0
 	for e in main.donnees["ingredients"]:
-		attendus += int(e["nombre"])
+		if e.get("sur", "") == "arbuste":   # les baies : une par buisson
+			attendus += main.tri.get_children().filter(func(o): return main.est_un_arbuste(o)).size()
+		else:
+			attendus += int(e["nombre"])
 	verifier(im.pieces.size() == attendus, "tous les ingrédients sont posés (%d)" % im.pieces.size())
 	var mal := []
 	for p in im.pieces:

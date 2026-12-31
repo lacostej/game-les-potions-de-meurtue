@@ -31,7 +31,7 @@ func _initialize() -> void:
 
 	# Les baies sur les buissons.
 	var baies: Array = main.ingredients_monde.pieces.filter(func(p): return p["id"] == "baie")
-	verifier(baies.size() >= 20, "des baies sur les buissons (%d)" % baies.size())
+	verifier(baies.size() == main.tri.get_children().filter(func(o): return main.est_un_arbuste(o)).size(), "des baies sur tous les buissons (%d)" % baies.size())
 	var b: Dictionary = baies[0]
 	verifier(main.est_un_arbuste(b["buisson"]) and b["noeud"].position.distance_to(b["buisson"].position) < 60.0, "chaque baie est sur un buisson")
 	main.aller_a(b["noeud"].position + Vector2(0, 30))

@@ -9,6 +9,8 @@ const Sol := preload("res://scripts/sol.gd")
 const TexteElena := preload("res://scripts/texte_elena.gd")
 const TAILLE := 64.0          ## taille d'un ingrédient posé par terre (pixels)
 const PORTEE := 120.0         ## distance pour pouvoir le ramasser
+const TAILLE_BAIE := 90.0     ## les baies : plus grandes, devant le buisson
+const PORTEE_BAIE := 200.0    ## … et on les ramasse de tout autour du buisson
 const DUREE_MATIN := 180.0    ## la rosée : les 3 premières minutes du jour
 
 var main                      ## scripts/main.gd
@@ -43,7 +45,7 @@ func _ready() -> void:
 				if buissons.is_empty():
 					break
 				buisson = buissons.pop_at(rng.randi() % buissons.size())
-				p = buisson.position + Vector2(rng.randf_range(-30, 30), 12)
+				p = buisson.position + Vector2(rng.randf_range(-25, 25), 30)
 			else:
 				p = _trouver_place(entree, rng)
 			if p == null:
@@ -51,7 +53,7 @@ func _ready() -> void:
 				continue
 			var cle := "%s#%d" % [entree["id"], k]
 			var image: String = entree.get("image", "objets/ingredients/%s.png" % entree["id"])
-			pieces.append({"cle": cle, "id": entree["id"], "noeud": _poser(entree["id"], p, image),
+			pieces.append({"cle": cle, "id": entree["id"], "noeud": _poser(entree["id"], p, image, TAILLE_BAIE if buisson != null else TAILLE),
 				"quand": entree.get("quand", ""), "repousse": float(entree.get("repousse", 90)),
 				"image": image, "buisson": buisson})
 			main._places.append(p)
@@ -108,14 +110,14 @@ func _on_peut_y_aller(p: Vector2) -> bool:
 	return true
 
 
-func _poser(id: String, p: Vector2, image := "") -> Node2D:
+func _poser(id: String, p: Vector2, image := "", taille := TAILLE) -> Node2D:
 	var racine := Node2D.new()
 	racine.name = "Ingredient_" + id
 	racine.position = p
 	var s := Sprite2D.new()
 	s.texture = load("res://assets/" + (image if image != "" else "objets/ingredients/%s.png" % id))
 	var t := s.texture.get_size()
-	var k := TAILLE / maxf(t.x, t.y)
+	var k := taille / maxf(t.x, t.y)
 	s.scale = Vector2(k, k)
 	s.offset = Vector2(0, -t.y / 2.0)   # posé par terre : l'origine est en bas
 	racine.add_child(s)
@@ -143,14 +145,15 @@ func _visible(piece: Dictionary) -> bool:
 func _process(_delta: float) -> void:
 	var j: Vector2 = main.joueur.global_position
 	_proche = -1
-	var meilleur := PORTEE
+	var meilleur := INF
 	for i in pieces.size():
 		var piece: Dictionary = pieces[i]
 		var v := _visible(piece)
 		piece["noeud"].visible = v
 		if v and not main._dans_maison:
 			var d: float = piece["noeud"].global_position.distance_to(j)
-			if d < meilleur:
+			var portee: float = PORTEE_BAIE if piece.get("buisson") != null else PORTEE
+			if d < portee and d < meilleur:
 				meilleur = d
 				_proche = i
 	_signe.visible = _proche >= 0

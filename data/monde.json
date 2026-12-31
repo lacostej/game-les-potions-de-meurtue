@@ -740,8 +740,9 @@
    "id": "baie",
    "sur": "arbuste",
    "image": "objets/nourriture/baies.png",
-   "nombre": 25,
-   "repousse": 120
+   "nombre": 999,
+   "repousse": 120,
+   "_info": "sur tous les buissons (choix d'Elena)"
   }
  ]
 }

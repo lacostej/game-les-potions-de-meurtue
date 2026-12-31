@@ -257,7 +257,7 @@ Le **caillou brillant** est le caillou dessiné par Elena.
 **Nourriture (pas des ingrédients de potion)** : le **poisson mort** et les **baies de l'arbuste**. On les mange pour regagner de la vie (pas encore fait), et les baies servent aussi aux **échanges** (fait, voir plus bas).
 
 ### Les échanges (décidé par Elena, fait)
-- Les **baies** (dessin d'Elena) poussent **sur les buissons** ; on les ramasse avec **A** et elles repoussent. Un buisson en barbe à papa n'a plus de baies.
+- Les **baies** (dessin d'Elena) poussent **sur tous les buissons** (devant, on les ramasse de tout autour) ; on les ramasse avec **A** et elles repoussent. Un buisson en barbe à papa n'a plus de baies.
 - Près de **l'oiseau, du hibou, de Noï, Casrol, Labo, Cascoutau, Patata ou Plana**, une **grosse bulle** apparaît (la bulle d'Elena) avec **baies ➜ ampoule**.
 - Avec **A**, on donne une baie, et on reçoit **un indice** (l'ampoule) : où trouver un ingrédient qui nous manque, d'abord ceux des recettes qu'on a.
 - Si l'oiseau ou le hibou dort (Scorpio), il faut d'abord le réveiller avec savora.
