@@ -11,6 +11,7 @@ const TexteElena := preload("res://scripts/texte_elena.gd")
 const IngredientsMonde := preload("res://scripts/ingredients_monde.gd")
 const CartePeinte := preload("res://scripts/carte_peinte.gd")
 const QuiBouge := preload("res://scripts/qui_bouge.gd")
+const Arene := preload("res://scripts/arene.gd")
 const Potions := preload("res://scripts/potions.gd")
 ## Le poké-coffre du rez-de-chaussée, à côté de la table (ses pieds, dans le dessin de la pièce).
 const COFFRE := Vector2(1490, 1090)
@@ -48,6 +49,7 @@ var _places: Array[Vector2] = []   # objets déjà posés (pour ne pas les empil
 var _rng := RandomNumberGenerator.new()
 
 # La carte du mode test (touche M) : tout le monde en un écran, clic = y aller.
+var arene                  # scripts/arene.gd : le combat contre Meurtue
 var carte_ouverte := false
 var _camera_carte: Camera2D
 var _etiquettes: Node2D
@@ -78,6 +80,8 @@ func _ready() -> void:
 		add_child(ingredients_monde)
 	potions = Potions.new(self)
 	add_child(potions)
+	arene = Arene.new(self)
+	add_child(arene)
 	_creer_carte()
 	if reprise and Partie.dans_maison:
 		_mettre_dans_maison()
@@ -1272,7 +1276,7 @@ func blesser(combien: float, qui = null) -> bool:
 	Partie.perdre_coeur(combien)
 	if Partie.coeurs < avant and Partie.coeurs <= 0.0:
 		var vol := ""
-		if qui != null and "genre" in qui and qui.genre == "monstre":
+		if qui != null and "genre" in qui and qui.genre == "monstre" and not (arene and arene.actif):
 			vol = voler_une_page(qui.nom)
 		_se_reveiller_a_la_maison(vol)
 	return Partie.coeurs < avant
@@ -1282,6 +1286,9 @@ func blesser(combien: float, qui = null) -> bool:
 ## (Le lit est à l'étage, qu'on ne peut pas encore visiter : en attendant, au rez-de-chaussée.)
 func _se_reveiller_a_la_maison(vol := "") -> void:
 	await _fondu_noir()
+	if arene and arene.actif:
+		arene.perdu()
+		vol = "Meurtue t'a battu. Tu peux réessayer !"
 	Partie.coeurs = Partie.coeurs_max
 	Partie.change.emit()
 	_mettre_dans_maison()
@@ -1303,7 +1310,7 @@ func _surveiller_les_pages(delta: float) -> void:
 	if not Partie.est_la_nuit():
 		_dehors_la_nuit = 0.0
 		return
-	if _dans_maison or Partie.page_volee_nuit == Partie.nuits:
+	if _dans_maison or Partie.page_volee_nuit == Partie.nuits or (arene and arene.actif):
 		return
 	_dehors_la_nuit += delta * Partie.vitesse_temps
 	if _dehors_la_nuit > PAGE_NUIT:
@@ -1417,7 +1424,9 @@ func sauver_la_partie() -> void:
 	if joueur == null or not Partie.sauvegarde_active:
 		return
 	Partie.dans_maison = _dans_maison
-	if not _dans_maison and not carte_ouverte:
+	if arene and arene.actif:
+		Partie.position_joueur = Vector2(donnees["porte"][0], donnees["porte"][1] + 110)   # pas dans l'arène
+	elif not _dans_maison and not carte_ouverte:
 		Partie.position_joueur = joueur.global_position
 	elif _dans_maison:
 		Partie.position_joueur = Vector2(donnees["porte"][0], donnees["porte"][1] + 110)   # en sortant
@@ -1505,6 +1514,8 @@ func _creer_carte() -> void:
 ## découvert (le brouillard). Le monde s'arrête pendant qu'on la regarde. Depuis la maison,
 ## on la voit sans sortir.
 func basculer_carte() -> void:
+	if not carte_ouverte and arene and arene.actif:
+		return   # pas de carte dans l'arène
 	carte_ouverte = not carte_ouverte
 	_etiquettes.visible = carte_ouverte
 	_marqueur.visible = carte_ouverte

@@ -67,8 +67,14 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - On ne peut **pas encore** le battre au début : il faut d'abord avoir **toutes les potions du jeu**.
 - Meurtue a **15 cœurs** (15 points de vie).
 - À la fin, quand on a toutes les potions, **Meurtue nous envoie dans un portail**, qui nous amène dans une **arène de combat** : c'est là qu'on se bat contre lui.
-- **L'écran de la fin** (fait, provisoire) : « Bravo ! Tu as battu Meurtue ! Tu as fini le jeu ! », avec Meurtue tout gris, puis « Crédits » ou « Continuer ». Pour l'instant, on le voit avec le bouton **« Battre Meurtue »** du mode test (F1, demandé par Elena).
-- (Le combat n'est pas encore dans le jeu. À décider plus tard : à quoi ressemblent le portail et l'arène — Elena peut les dessiner —, et comment on tape Meurtue.)
+- **Le combat** (décidé par Elena, premier essai fait) :
+  - L'arène a le sol **magie** (en attendant le dessin d'Elena), avec des murs tout autour. Les 15 cœurs de Meurtue sont en haut de l'écran.
+  - **Chaque potion lancée** sur Meurtue lui enlève des cœurs : une **potion de mort** en enlève **3**, les autres **1** (choix de Claude pour les chiffres).
+  - Meurtue **nous poursuit** (s'il nous touche : un cœur de moins), **lance ses potions** et **appelle des monstres** (Caspied, Mailliau, Scorpio, Caibu ; trois au plus).
+  - **S'il nous bat**, on se réveille à la maison et on peut réessayer. Dans l'arène, les monstres ne volent pas de pages.
+  - **Si on le bat** : on revient devant la maison et c'est l'écran de la fin : « Bravo ! Tu as battu Meurtue ! Tu as fini le jeu ! », avec Meurtue tout gris, puis « Crédits » ou « Continuer ».
+  - Pour l'instant, on va dans l'arène avec le bouton **« Battre Meurtue »** du mode test (F1, demandé par Elena), qui donne aussi des potions si on n'en a pas. Plus tard : le portail s'ouvrira quand on aura toutes les potions.
+- (À décider plus tard : à quoi ressemblent le portail et l'arène — Elena peut les dessiner —, et ce qui se passe après la fin.)
 
 ### Les petits monstres (créés par Meurtue)
 **Un monstre par zone** (décidé). **La nuit, il y en a plus** (décidé par Elena, fait) : deux monstres en plus de chaque sorte, autour de chez eux ; le matin, ils s'en vont. **Ils bougent** (fait, demandé par Elena) : chacun se promène autour de chez lui ; si on s'approche, il nous **poursuit**, et il rentre si on s'éloigne trop de chez lui (comme dans Zelda ; choix de Claude, à confirmer par Elena). Quand on bat un monstre, il **revient** plus tard (Meurtue en laisse chaque nuit), mais **sans chapeau** : il refait des bêtises et laisse encore des ingrédients (décidé).
@@ -358,7 +364,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
 - **Bêtises** : Mailliau ici, Scorpio endort les animaux, Meurtue casse le jardin, un rocher de Caibu, tout réparer.
-- **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; un monstre vole une page ; battre Meurtue (l'écran de la fin) ; rendre gris les arbres autour ; réparer tous les arbres ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
+- **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; un monstre vole une page ; battre Meurtue (le combat dans l'arène) ; rendre gris les arbres autour ; réparer tous les arbres ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
 - Plus tard : aller directement à une scène depuis l'adresse (ex. `?godmode=true&scene=table`), et des parties sauvegardées toutes prêtes (« début », « après Caspied »…).
 

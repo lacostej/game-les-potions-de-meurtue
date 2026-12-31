@@ -222,15 +222,47 @@ func _tester() -> void:
 	verifier(d.has("pages_volees") and d["pages_volees"].size() == 1, "les pages volées sont sauvegardées")
 	root.get_node("Godmode").monstre_vole_page()
 	verifier(P.pages_volees.size() == 2, "mode test : « Un monstre vole une page »")
-	# Mode test : « Battre Meurtue » montre la fin du jeu (choix d'Elena) ; « Continuer » la ferme.
-	root.get_node("Godmode").battre_meurtue()
+	# Le combat contre Meurtue (choix d'Elena) : « Battre Meurtue » (mode test) envoie dans l'arène.
+	P.heure = 60.0
 	await _attendre(0.05)
+	var ar = main.arene
+	root.get_node("Godmode").battre_meurtue()
+	await _attendre(1.6)
+	verifier(ar.actif and ar.rect().has_point(main.joueur.global_position), "« Battre Meurtue » : le portail emmène dans l'arène")
+	verifier(is_instance_valid(ar.meurtue) and ar.meurtue.visible and ar.vie == 15, "Meurtue est là (même le jour), avec 15 cœurs")
+	verifier(ar._calque.visible and ar._barre.get_child_count() == 15, "ses 15 cœurs en haut de l'écran")
+	QB.figes = true
+	var mp: Vector2 = ar.meurtue.global_position
+	var t1: String = main.potions._effet_lance("zoum", mp)
+	verifier(ar.vie == 14, "une potion lancée sur Meurtue : un cœur de moins (« %s »)" % t1)
+	main.potions._effet_lance("pikou", mp)
+	verifier(ar.vie == 11, "une potion de mort : trois cœurs de moins")
+	var appele = ar.appeler_un_monstre()
+	verifier(appele != null and appele.has_meta("arene") and ar.rect().has_point(appele.global_position), "Meurtue appelle un monstre dans l'arène")
+	main.basculer_carte()
+	verifier(not main.carte_ouverte, "pas de carte dans l'arène")
+	# Perdu : on se réveille à la maison.
+	var pages_avant: int = P.pages.size()
+	P.coeurs = 0.5
+	main._protege_jusqua = -10.0
+	main.touche_par_un_monstre(appele)
+	await _attendre(1.6)
+	verifier(not ar.actif and main._dans_maison and not is_instance_valid(ar.meurtue), "Meurtue nous bat : on se réveille à la maison")
+	verifier(P.pages.size() == pages_avant, "dans l'arène, les monstres ne volent pas de pages")
+	verifier(main.tri.get_children().filter(func(o): return o.has_meta("arene")).is_empty(), "l'arène est vidée")
+	# Gagné : la fin du jeu.
+	root.get_node("Godmode").battre_meurtue()
+	await _attendre(1.6)
+	ar.toucher_meurtue(15)
+	await _attendre(1.6)
 	var fin = root.get_node_or_null("EcranFin")
-	verifier(fin != null and paused, "mode test : « Battre Meurtue » : la fin du jeu, le jeu en pause")
+	verifier(not ar.actif and fin != null and paused, "Meurtue n'a plus de cœurs : c'est la fin du jeu")
+	verifier(main.joueur.global_position.distance_to(Vector2(main.donnees["porte"][0], main.donnees["porte"][1])) < 300.0, "on revient devant la maison")
 	if fin:
 		fin.fermer()
 	await process_frame
 	verifier(not paused and root.get_node_or_null("EcranFin") == null, "« Continuer » : on revient au jeu")
+	QB.figes = false
 
 	print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 	quit(1 if echecs > 0 else 0)

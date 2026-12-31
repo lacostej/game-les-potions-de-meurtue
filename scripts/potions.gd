@@ -174,6 +174,17 @@ func _lancer(nom: String) -> void:
 
 
 func _effet_lance(nom: String, ou: Vector2) -> String:
+	# Dans l'arène : chaque potion lancée sur Meurtue lui enlève des cœurs (choix d'Elena).
+	var a = main.arene
+	if a and a.actif and is_instance_valid(a.meurtue) and a.meurtue.global_position.distance_to(ou) < RAYON_EFFET + 60.0:
+		var mort: bool = Partie.recettes[nom]["categorie"] == "mort"
+		var t: String = a.toucher_meurtue(a.DEGATS_MORT if mort else a.DEGATS)
+		_effet_lance_monde(nom, ou)   # les monstres autour sont touchés aussi
+		return t
+	return _effet_lance_monde(nom, ou)
+
+
+func _effet_lance_monde(nom: String, ou: Vector2) -> String:
 	# Les potions de mort battent tout de suite les monstres touchés (pas Goutu sans plouf).
 	if Partie.recettes[nom]["categorie"] == "mort":
 		var battus: Array = []

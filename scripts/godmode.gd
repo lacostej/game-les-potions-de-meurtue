@@ -340,7 +340,12 @@ func aller_voir_goutu() -> void:
 ## La fin du jeu (choix d'Elena : battre Meurtue = fini) ; le vrai combat dans l'arène viendra plus tard.
 func battre_meurtue() -> void:
 	_menu.visible = false
-	get_tree().root.add_child(load("res://scripts/ecran_fin.gd").new())
+	var scene := get_tree().current_scene
+	if scene == null or not ("arene" in scene) or scene.arene == null:
+		return
+	if Partie.potions.is_empty():
+		donner_potions()   # il faut des potions pour le combat
+	scene.arene.entrer()
 
 
 ## Un monstre vole une page dans la maison (comme la nuit quand on n'y est pas).

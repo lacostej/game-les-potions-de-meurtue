@@ -76,6 +76,7 @@ var _regarde_gauche := false ## le dessin regarde vers la gauche (le hibou qui v
 var poursuit := false        ## en train de poursuivre le joueur
 var nom := ""                ## « caspied », « goutu »… (le nom du dessin)
 var de_nuit := false         ## un monstre en plus, venu pour la nuit (main._monstres_de_la_nuit)
+var arene := false           ## Meurtue dans l'arène du combat (scripts/arene.gd) : là jour et nuit
 var vie := VIE
 var _coeurs: HBoxContainer   ## ses cœurs, au-dessus de lui, quand on le tape
 var _coeurs_jusqua := 0.0
@@ -148,12 +149,12 @@ func _physics_process(delta: float) -> void:
 		return
 	match genre:
 		"meurtue":
-			var nuit := Partie.est_la_nuit()
+			var nuit := Partie.est_la_nuit() or arene
 			if nuit != visible:
 				_montrer_meurtue(nuit)
 			if not nuit:
 				return
-			if not figes:
+			if not figes and not arene:
 				_toucher_les_arbres()
 		"oiseau", "hibou":
 			# L'oiseau vole le jour, le hibou la nuit ; sinon ils restent posés.
@@ -186,8 +187,9 @@ func _avancer(delta: float) -> void:
 		var j: Vector2 = main.joueur.global_position
 		var d := global_position.distance_to(j)
 		if touche(j):
-			main.blesser(Partie.coeurs)
-		elif d < MEURTUE_VOIT:
+			# Dehors, il nous tue d'un coup ; dans l'arène, un cœur (sinon le combat serait trop court).
+			main.blesser(1.0 if arene else Partie.coeurs)
+		elif d < MEURTUE_VOIT or arene:
 			poursuit = true
 			_cible = j
 			vitesse = r["poursuite"]
