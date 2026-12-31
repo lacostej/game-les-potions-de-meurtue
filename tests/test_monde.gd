@@ -54,10 +54,22 @@ func _physics_process(_delta: float) -> bool:
 			verifier(main._dans_maison, "on entre dans la maison par la porte")
 			# La carte du mode test, depuis la maison.
 			main.basculer_carte()
-			verifier(main.carte_ouverte and not main._dans_maison, "la carte s'ouvre (et on sort de la maison)")
-			verifier(main._camera_carte.is_current(), "la caméra de la carte montre le monde")
+			verifier(main.carte_ouverte and main._dans_maison, "la carte s'ouvre depuis la maison (on y reste)")
+			verifier(main._camera_carte.is_current() and main.monde.visible, "la caméra de la carte montre le monde")
+			verifier(main.monde.process_mode == Node.PROCESS_MODE_DISABLED, "le monde s'arrête pendant la carte")
+			# La carte à découvrir (choix d'Elena) : au début, seulement autour de la maison.
+			var porte := Vector2(main.donnees["porte"][0], main.donnees["porte"][1])
+			verifier(main.est_decouvert(porte) and not main.est_decouvert(Vector2(1440, 2150)), "au début : la maison est sur la carte, pas la maison de Meurtue")
+			var lieux := {}
+			for e in main._etiquettes.get_children():
+				lieux[e.text] = e.visible
+			verifier(lieux.get("Maison", false) and (root.get_node("Godmode").actif or not lieux.get("Désert", true)), "les noms des lieux pas découverts sont cachés")
+			main.basculer_carte()
+			verifier(not main.carte_ouverte and main._dans_maison and not main.monde.visible, "on ferme la carte : toujours dans la maison")
+			main.basculer_carte()
 			main.aller_a(Vector2(6300, 3500))
 			verifier(not main.carte_ouverte and j.global_position == Vector2(6300, 3500), "clic sur la carte : on y va")
+			verifier(main.monde.process_mode == Node.PROCESS_MODE_INHERIT, "… et le monde repart")
 			verifier(j.camera.is_current(), "la caméra suit de nouveau le joueur")
 			# Le jour et la nuit.
 			partie.heure = 0.0
@@ -68,6 +80,11 @@ func _physics_process(_delta: float) -> bool:
 			verifier(is_equal_approx(partie.clarte(), 0.0), "NUIT : il fait nuit tout de suite")
 		302:
 			verifier(main.nuit.color.v < 0.7, "la nuit, le monde est plus sombre")
+			verifier(main.est_decouvert(Vector2(6300, 3500)), "là où on est allé apparaît sur la carte")
+			var avant: int = partie.decouvert.size()
+			root.get_node("Godmode").decouvrir_la_carte()
+			verifier(partie.decouvert.size() > avant and main.est_decouvert(Vector2(1440, 2150)), "mode test : « Découvrir toute la carte »")
+			verifier(partie.vers_dictionnaire()["decouvert"].size() == partie.decouvert.size(), "la carte découverte est sauvegardée")
 			root.get_node("Godmode").mettre_jour()
 		304:
 			verifier(main.nuit.color == Color.WHITE, "JOUR : le monde retrouve ses couleurs")

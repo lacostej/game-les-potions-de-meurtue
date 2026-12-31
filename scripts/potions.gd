@@ -66,6 +66,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if main.carte_ouverte:
+		return
 	if event.is_action_pressed("boire"):
 		utiliser("boire")
 	elif event.is_action_pressed("lancer"):

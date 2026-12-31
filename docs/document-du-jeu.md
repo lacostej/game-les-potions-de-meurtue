@@ -312,7 +312,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - Le **désert** est entre la montagne et le pré aux fleurs (décidé, d'après la tache brune de la carte).
 - La **zone magique** se trouve à côté de la maison du joueur ou dans la forêt (choix d'Elena). Comme Mailliau est un des 2 monstres les plus proches, plutôt **à côté de la maison** (à confirmer ; dans le jeu, elle est pour l'instant juste en dessous de la maison).
 - **Le monde du jeu** (premier essai, à tester) : **6 × 8 écrans**. La carte d'Elena donne seulement la place des grandes zones. Il faut environ 35 secondes pour le traverser à pied de gauche à droite.
-- Au début, la carte du jeu ne montre **que la maison** (décidé par Elena) : pour l'avoir complète, il faut **explorer**. **À mesure qu'on va dans les paysages, ils apparaissent sur la carte.** Idée : le dessin d'Elena couvert de nuages qui disparaissent (proposition).
+- Au début, la carte du jeu ne montre **que la maison** (décidé par Elena) : pour l'avoir complète, il faut **explorer**. **À mesure qu'on va dans les paysages, ils apparaissent sur la carte.** Seulement **autour de soi**, comme dans Zelda (décidé par Elena, fait). Ce qu'on n'a pas découvert sera caché par des **nuages** (décidé) : en attendant le dessin du nuage d'Elena, c'est une couleur sombre. On ouvre la carte avec la **touche M** ou le **rond « M »** en haut à droite (décidé, fait) ; on peut la regarder depuis la maison, et le monde s'arrête pendant qu'on la regarde. B, Échap ou M la referment.
 
 ## 10. Comment on fabrique les images (décidé)
 

@@ -90,6 +90,8 @@ func _process(delta: float) -> void:
 		_surveiller_le_jardin(delta)
 		_surveiller_les_pages(delta)
 		_rafraichir_papiers()
+		if joueur and not _dans_maison and not carte_ouverte:
+			decouvrir_autour(joueur.global_position)
 		_montrer_ours_endormi()
 	if tri and Partie.est_la_nuit() != _nuit_avec_monstres:
 		_monstres_de_la_nuit(Partie.est_la_nuit())
@@ -203,6 +205,17 @@ func _creer_commandes() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Sur la carte : M, Échap ou B la ferment ; en mode test, un clic y emmène le joueur.
+	if carte_ouverte:
+		if (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M) \
+				or event.is_action_pressed("retour") or event.is_action_pressed("pause"):
+			basculer_carte()
+		elif Godmode.actif and event is InputEventMouseButton and event.pressed \
+				and event.button_index == MOUSE_BUTTON_LEFT and not (carte_peinte and carte_peinte.edition):
+			var p := monde.get_global_mouse_position()
+			if Rect2(Vector2.ZERO, _taille()).has_point(p):
+				aller_a(p)
+		return
 	if event.is_action_pressed("pause"):
 		mettre_en_pause()
 		return
@@ -234,16 +247,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			and event.button_index == MOUSE_BUTTON_LEFT and TABLE.has_point(interieur.get_local_mouse_position()):
 		ouvrir_table()
 		return
-	# Mode test : M ouvre la carte ; sur la carte, un clic y emmène le joueur.
-	if not Godmode.actif:
-		return
+	# M ouvre la carte (pour tout le monde, choix d'Elena).
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M:
 		basculer_carte()
-	elif carte_ouverte and event is InputEventMouseButton and event.pressed \
-			and event.button_index == MOUSE_BUTTON_LEFT:
-		var p := monde.get_global_mouse_position()
-		if Rect2(Vector2.ZERO, _taille()).has_point(p):
-			aller_a(p)
 
 
 # ---------------------------------------------------------------- monde
@@ -368,6 +374,7 @@ func _creer_sol(taille: Vector2) -> void:
 			func(p: Vector2) -> bool: return _dessus(p) == cle, manifest, _rng))
 	# Les cases peintes (éditeur de carte du mode test), par-dessus le sol d'origine.
 	carte_peinte = CartePeinte.new(self)
+	carte_peinte.process_mode = Node.PROCESS_MODE_ALWAYS   # on peint pendant que le monde est arrêté
 	monde.add_child(carte_peinte)
 
 
@@ -687,8 +694,7 @@ func _creer_fondu() -> void:
 	bandeau.add_theme_color_override("font_outline_color", Color.BLACK)
 	bandeau.add_theme_constant_override("outline_size", 6)
 	hud.add_child(bandeau)
-	if Godmode.actif:
-		aide.text += "  •  M : carte"
+	aide.text += "  •  M : carte"
 
 	# Le sac et ce qu'il contient, en haut à gauche.
 	var sac := TextureRect.new()
@@ -710,7 +716,8 @@ func _creer_fondu() -> void:
 	# Les boutons pause et plein écran, en haut à droite (sous l'horloge), dans un cercle.
 	# Pause = deux barres : deux « l » minuscules d'Elena (son « I » majuscule a un point).
 	# Plein écran = quatre « V » d'Elena tournés vers les coins, collés en carré.
-	for b in [[_symbole_pause(), mettre_en_pause], [_symbole_plein_ecran(), basculer_plein_ecran]]:
+	# Carte = un « M » d'Elena (provisoire).
+	for b in [[_symbole_carte(), basculer_carte], [_symbole_pause(), mettre_en_pause], [_symbole_plein_ecran(), basculer_plein_ecran]]:
 		var rond := _bouton_rond(b[0])
 		_boutons_haut.append(rond)
 		rond.gui_input.connect(func(ev: InputEvent) -> void:
@@ -744,6 +751,15 @@ func _bouton_rond(symbole: Control) -> Control:
 	symbole.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rond.add_child(symbole)
 	return rond
+
+
+func _symbole_carte() -> Control:
+	var t = TexteElena.new()
+	t.couleurs = PackedStringArray(["jaune"])
+	t.taille = 34.0
+	t.contour = 3.0
+	t.texte = "M"
+	return t
 
 
 ## « l l » : deux barres séparées par un espace.
@@ -1424,6 +1440,15 @@ func _creer_carte() -> void:
 	_camera_carte.enabled = false
 	monde.add_child(_camera_carte)
 
+	_brouillard = Node2D.new()
+	_brouillard.name = "Brouillard"
+	_brouillard.z_index = 99
+	_brouillard.z_as_relative = false
+	_brouillard.visible = false
+	_brouillard.draw.connect(_dessiner_brouillard)
+	monde.add_child(_brouillard)
+	decouvrir_autour(Vector2(donnees["porte"][0], donnees["porte"][1]))
+
 	_etiquettes = Node2D.new()
 	_etiquettes.name = "Etiquettes"
 	_etiquettes.z_index = 100
@@ -1438,6 +1463,7 @@ func _creer_carte() -> void:
 		e.add_theme_color_override("font_outline_color", Color.BLACK)
 		e.add_theme_constant_override("outline_size", 40)
 		e.position = Vector2(l[0], l[1]) - Vector2(nom.length() * 48.0, 260)
+		e.set_meta("lieu", Vector2(l[0], l[1]))
 		_etiquettes.add_child(e)
 
 	_marqueur = Polygon2D.new()
@@ -1450,16 +1476,30 @@ func _creer_carte() -> void:
 	_marqueur.z_index = 100
 	_marqueur.z_as_relative = false
 	_marqueur.visible = false
-	joueur.add_child(_marqueur)
+	monde.add_child(_marqueur)
 
 
 ## Mode test : voir tout le monde d'un coup (touche M).
+## La carte (M ou le rond « M ») : tout le monde d'un coup, sauf ce qu'on n'a pas encore
+## découvert (le brouillard). Le monde s'arrête pendant qu'on la regarde. Depuis la maison,
+## on la voit sans sortir.
 func basculer_carte() -> void:
-	if _dans_maison:
-		_quitter_maison_directement()
 	carte_ouverte = not carte_ouverte
 	_etiquettes.visible = carte_ouverte
 	_marqueur.visible = carte_ouverte
+	_brouillard.visible = carte_ouverte
+	if carte_ouverte:
+		_marqueur.position = Vector2(donnees["porte"][0], donnees["porte"][1]) if _dans_maison else joueur.global_position
+		for e in _etiquettes.get_children():
+			e.visible = Godmode.actif or est_decouvert(e.get_meta("lieu"))
+		_brouillard.queue_redraw()
+		monde.visible = true
+		interieur.visible = false
+		monde.process_mode = Node.PROCESS_MODE_DISABLED   # les monstres attendent
+	else:
+		monde.visible = not _dans_maison
+		interieur.visible = _dans_maison
+		monde.process_mode = Node.PROCESS_MODE_DISABLED if _dans_maison else Node.PROCESS_MODE_INHERIT
 	if carte_ouverte:
 		var vue := get_viewport_rect().size
 		var taille := _taille()
@@ -1469,8 +1509,68 @@ func basculer_carte() -> void:
 		_camera_carte.make_current()
 	else:
 		_camera_carte.enabled = false
-		joueur.camera.make_current()
-		joueur.camera.reset_smoothing()
+		if _dans_maison:
+			(interieur.get_node("CameraPiece") as Camera2D).make_current()
+		else:
+			joueur.camera.make_current()
+			joueur.camera.reset_smoothing()
+
+
+# ---------------------------------------------------------------- la carte à découvrir
+
+## Choix d'Elena : au début, la carte ne montre que la maison ; ce qu'on n'a pas vu est caché.
+## Seulement autour de soi (comme Zelda) : les cases à moins de RAYON_DECOUVERTE du joueur.
+## En attendant le dessin des nuages d'Elena, le brouillard est une couleur unie.
+const CASE_CARTE := 480.0
+const RAYON_DECOUVERTE := 1100.0
+const COULEUR_BROUILLARD := Color(0.16, 0.17, 0.22)
+var _brouillard: Node2D
+
+
+func _cases_carte() -> Vector2i:
+	var t := _taille()
+	return Vector2i(ceili(t.x / CASE_CARTE), ceili(t.y / CASE_CARTE))
+
+
+func est_decouvert(p: Vector2) -> bool:
+	var n := _cases_carte()
+	var c := Vector2i(clampi(int(p.x / CASE_CARTE), 0, n.x - 1), clampi(int(p.y / CASE_CARTE), 0, n.y - 1))
+	return Partie.decouvert.has(c.y * n.x + c.x)
+
+
+func decouvrir_autour(p: Vector2) -> void:
+	var n := _cases_carte()
+	var r := int(ceil(RAYON_DECOUVERTE / CASE_CARTE))
+	var c0 := Vector2i(int(p.x / CASE_CARTE), int(p.y / CASE_CARTE))
+	var nouveau := false
+	for y in range(maxi(0, c0.y - r), mini(n.y, c0.y + r + 1)):
+		for x in range(maxi(0, c0.x - r), mini(n.x, c0.x + r + 1)):
+			var centre := (Vector2(x, y) + Vector2(0.5, 0.5)) * CASE_CARTE
+			var i := y * n.x + x
+			if not Partie.decouvert.has(i) and centre.distance_to(p) < RAYON_DECOUVERTE:
+				Partie.decouvert[i] = true
+				nouveau = true
+	if nouveau:
+		_a_sauver = true
+
+
+## Mode test : toute la carte d'un coup.
+func decouvrir_tout() -> void:
+	var n := _cases_carte()
+	for i in n.x * n.y:
+		Partie.decouvert[i] = true
+	_a_sauver = true
+	if _brouillard:
+		_brouillard.queue_redraw()
+
+
+func _dessiner_brouillard() -> void:
+	var n := _cases_carte()
+	for y in n.y:
+		for x in n.x:
+			if not Partie.decouvert.has(y * n.x + x):
+				# Un peu plus grand pour ne pas voir de traits entre les cases.
+				_brouillard.draw_rect(Rect2(Vector2(x, y) * CASE_CARTE - Vector2(2, 2), Vector2.ONE * (CASE_CARTE + 4)), COULEUR_BROUILLARD)
 
 
 ## Mode test : emmener le joueur à un endroit du monde.

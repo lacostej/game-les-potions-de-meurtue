@@ -177,6 +177,12 @@ func aller_dehors() -> void:
 		scene._sortir_maison()
 
 
+func decouvrir_la_carte() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.has_method("decouvrir_tout"):
+		scene.decouvrir_tout()
+
+
 func basculer_carte() -> void:
 	var scene := get_tree().current_scene
 	if scene and scene.has_method("basculer_carte"):
@@ -489,7 +495,7 @@ func _creer_menu() -> void:
 		["Cœurs", [["Pleins", coeurs_pleins], ["½ cœur", demi_coeur], ["Invincible", basculer_invincible]]],
 		["Temps", [["Jour", mettre_jour], ["Nuit", mettre_nuit], ["×30", basculer_temps_rapide]]],
 		["Aller", [["Dans la maison", aller_dans_la_maison], ["Dehors", aller_dehors], ["Carte (M)", basculer_carte]]],
-		["Carte", [["Peindre la carte", peindre_la_carte], ["Carte d'origine", carte_d_origine]]],
+		["Carte", [["Peindre la carte", peindre_la_carte], ["Carte d'origine", carte_d_origine], ["Découvrir toute la carte", decouvrir_la_carte]]],
 		["Joueur", [["Traverser tout", basculer_traverser], ["Vue de loin", basculer_vue_de_loin]]],
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
 		["Personnages", [["Arrêter / faire bouger", basculer_personnages], ["Aller voir Goutu", aller_voir_goutu],
