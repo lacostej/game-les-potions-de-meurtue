@@ -59,6 +59,12 @@ func _initialize() -> void:
 	root.push_input(ev)
 	await _attendre(0.05)
 	verifier(pe.en_train and main.joueur.get_node_or_null("Canne") != null, "P : on pêche, avec la canne d'Elena")
+	var canne: Sprite2D = main.joueur.get_node("Canne")
+	var appat: Vector2 = pe.APPAT
+	if canne.flip_h:
+		appat.x = canne.texture.get_width() - appat.x
+	var bout: Vector2 = canne.global_transform * (appat + canne.offset)
+	verifier(pe._dans_l_eau(bout), "le bout de la ligne trempe dans l'eau (%s)" % str(bout.round()))
 	await _attendre(4.5)
 	verifier(not pe.en_train and P.sac.get("poisson", 0) == 1, "on attend… un poisson !")
 	# Si on bouge, le poisson s'en va.

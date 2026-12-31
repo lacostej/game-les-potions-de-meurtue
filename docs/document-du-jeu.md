@@ -310,7 +310,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 
 ### La pêche (décidé par Elena, fait)
 - **Plana** donne sa **canne à pêche** quand on lui **rend son chapeau** (sa bulle montre chapeau ➜ canne).
-- **Au bord de l'eau** (lac, mer, rivière), on appuie sur **P** (ou **A** sur tablette, s'il n'y a rien à ramasser) : on voit la canne d'Elena, on **attend sans bouger**, et **le poisson arrive** dans le sac. Si on bouge, il s'en va.
+- **Au bord de l'eau** (lac, mer, rivière), on appuie sur **P** (ou **A** sur tablette, s'il n'y a rien à ramasser) : on voit la canne d'Elena, **le bout de la ligne trempe dans l'eau** (remarqué par Elena), on **attend sans bouger**, et **le poisson arrive** dans le sac. Si on bouge, il s'en va.
 - On le **cuit au four de l'étage** (saumon grillé), ou on le mange tout de suite.
 
 ## 8. La nuit
