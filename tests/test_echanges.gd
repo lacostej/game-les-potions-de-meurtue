@@ -78,6 +78,33 @@ func _initialize() -> void:
 	verifier(P.chapeaux == 0 and "noi" in P.gentils_contents and P.pages.size() == pages_avant + 1, "avec le chapeau : Noï est content et donne une page (« %s »)" % oui)
 	await _attendre(0.1)
 	verifier(not e._bulle_chapeau.visible, "Noï ne demande plus rien")
+	# Bavardo (choix d'Elena) : l'oiseau, le hibou et l'ours parlent, préviennent, rêvent.
+	var bv = main.bavardo
+	root.get_node("Godmode").aller_voir_oiseau()
+	await _attendre(0.1)
+	var parole: Node2D = bv.get_node("Parole_oiseau")
+	verifier(not parole.visible, "sans bavardo, l'oiseau ne parle pas")
+	root.get_node("Godmode").basculer_bavardo()
+	await _attendre(0.1)
+	var dit: String = bv._textes["oiseau"].texte
+	verifier(parole.visible and dit != "", "avec bavardo, l'oiseau parle (« %s »)" % dit)
+	verifier(bv._textes["oiseau"].inconnus == "", "avec les lettres d'Elena (manque : « %s »)" % bv._textes["oiseau"].inconnus)
+	P.pages_volees["zoum"] = "caspied"
+	await _attendre(0.1)
+	var attendu: String = bv.avertissement()
+	verifier(attendu != "" and bv._textes["oiseau"].texte == attendu, "il prévient (« %s »)" % bv._textes["oiseau"].texte)
+	P.pages_volees.clear()
+	main.tri.get_node("oiseau").endormir()
+	await _attendre(0.1)
+	verifier(bv._textes["oiseau"].texte.begins_with("Zzz"), "endormi, il parle en rêvant (« %s »)" % bv._textes["oiseau"].texte)
+	main.tri.get_node("oiseau").reveiller()
+	main.aller_a(main.tri.get_node("ours").global_position + Vector2(-250, 40))
+	await _attendre(0.1)
+	verifier(bv.get_node("Parole_ours").visible, "l'ours parle aussi (« %s »)" % bv._textes["ours"].texte)
+	root.get_node("Godmode").basculer_bavardo()
+	await _attendre(0.1)
+	verifier(not bv.get_node("Parole_ours").visible, "mode test : bavardo oui / non")
+
 	# Loin de tout le monde : pas de bulle.
 	main.aller_a(Vector2(900, 1200))
 	await _attendre(0.1)

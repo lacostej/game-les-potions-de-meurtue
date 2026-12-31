@@ -149,7 +149,7 @@ func _boire(nom: String) -> String:
 			if nom not in Partie.pouvoirs:
 				Partie.pouvoirs.append(nom)
 			return {"costo": "Ton sac est plus grand pour toujours !",
-				"bavardo": "Tu comprends les animaux pour toujours !"}[nom]
+				"bavardo": "Tu comprends les animaux pour toujours ! Va voir l'oiseau, le hibou ou l'ours."}[nom]
 	# Les potions qui durent un moment : zoum, lumio, tapou, forcho, bouclo, malinou, pista.
 	Partie.effets[nom] = Partie.temps + Partie.duree_en_secondes(nom)
 	Partie.change.emit()

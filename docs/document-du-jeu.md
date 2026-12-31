@@ -248,7 +248,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 | lumio | champignon lumineux, goutte de rosée, fleur bleue, œil d'araignée | boire ⏳ jusqu'au matin | Une lumière autour de toi pour voir dans le noir |
 | malinou | plume de hibou, noisette, feuille argentée, trèfle à 4 feuilles | boire ⏳ 1 min | Les ingrédients et objets cachés brillent |
 | pista | œil d'araignée, mousse de lune, poil de monstre, champignon lumineux | boire ⏳ jusqu'au matin | On voit les traces de pas de Meurtue, qui mènent vers sa cachette |
-| bavardo | moustache de léopard, miel, plume d'oiseau, fleur bleue | boire ⭐ | On comprend les animaux pour toujours ; ils donnent des indices |
+| bavardo | moustache de léopard, miel, plume d'oiseau, fleur bleue | boire ⭐ | On comprend les animaux pour toujours. **Fait** (choix d'Elena) : l'**oiseau**, le **hibou** et l'**ours** parlent (ce qu'ils disent s'écrit au-dessus d'eux avec les lettres d'Elena) et **préviennent** : « Attention ! Meurtue arrive ! », « Attention, un monstre ! », « Un monstre a pris ta page ! ». Endormis par Scorpio, ils parlent **en rêvant** (« Zzz... ... Zzz »). Leurs phrases sont des propositions de Claude : Elena peut les changer |
 | savora | plume de hibou, mousse de lune, caillou brillant, miel | lancer ⚡ *(proposition)* | **Réveille les animaux qui dorment** et **l'ours** (endormis par le venin de Scorpio) |
 
 ### Les ingrédients
@@ -379,7 +379,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
 - **Pêche** : la canne à pêche, aller au bord du lac, 3 poissons, monter à l'étage.
-- **Échanges** : 10 baies, un chapeau, aller voir Noï, aller voir l'oiseau.
+- **Échanges** : 10 baies, un chapeau, aller voir Noï, aller voir l'oiseau, bavardo (oui / non).
 - **Bêtises** : Mailliau ici, Scorpio endort les animaux, Meurtue casse le jardin, un rocher de Caibu, tout réparer.
 - **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; un monstre vole une page ; battre Meurtue (le combat dans l'arène) ; rendre gris les arbres autour ; réparer tous les arbres ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).

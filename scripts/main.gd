@@ -13,6 +13,7 @@ const CartePeinte := preload("res://scripts/carte_peinte.gd")
 const QuiBouge := preload("res://scripts/qui_bouge.gd")
 const Arene := preload("res://scripts/arene.gd")
 const Echanges := preload("res://scripts/echanges.gd")
+const Bavardo := preload("res://scripts/bavardo.gd")
 const Peche := preload("res://scripts/peche.gd")
 const Potions := preload("res://scripts/potions.gd")
 ## Le poké-coffre du rez-de-chaussée, à côté de la table (ses pieds, dans le dessin de la pièce).
@@ -55,6 +56,7 @@ var _rng := RandomNumberGenerator.new()
 # La carte du mode test (touche M) : tout le monde en un écran, clic = y aller.
 var arene                  # scripts/arene.gd : le combat contre Meurtue
 var echanges               # scripts/echanges.gd : baies contre indices
+var bavardo                # scripts/bavardo.gd : les animaux parlent (potion bavardo)
 var peche                  # scripts/peche.gd : la canne de Plana, les poissons
 var carte_ouverte := false
 var _camera_carte: Camera2D
@@ -90,6 +92,8 @@ func _ready() -> void:
 	add_child(arene)
 	echanges = Echanges.new(self)
 	monde.add_child(echanges)
+	bavardo = Bavardo.new(self)
+	monde.add_child(bavardo)
 	peche = Peche.new(self)
 	add_child(peche)
 	_creer_carte()
