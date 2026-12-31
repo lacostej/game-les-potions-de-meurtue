@@ -1,13 +1,13 @@
 extends Node2D
 ## La potion bavardo (document du jeu § 6) : quand on l'a bue, on comprend les animaux pour
-## toujours. L'oiseau, le hibou et l'ours parlent (choix d'Elena) : près d'eux, ce qu'ils
+## toujours. L'oiseau, le hibou, l'ours et l'escargot parlent (choix d'Elena) : près d'eux, ce qu'ils
 ## disent s'écrit au-dessus de leur tête avec les lettres d'Elena. Ils préviennent aussi
 ## (choix d'Elena) : Meurtue qui arrive, un monstre tout près, une page volée. Un animal
 ## endormi par Scorpio parle quand même, en rêvant (choix d'Elena) : « Zzz... ... Zzz ».
 ## Créé par scripts/main.gd (enfant de « Monde »).
 
 const TexteElena := preload("res://scripts/texte_elena.gd")
-const PARLEURS := ["oiseau", "hibou", "ours"]
+const PARLEURS := ["oiseau", "hibou", "ours", "escargot"]
 const PORTEE := 450.0           ## à cette distance (pieds à pieds), l'animal parle
 const MEURTUE_PROCHE := 1600.0  ## il prévient si Meurtue est à moins de ça du joueur
 const MONSTRE_PROCHE := 900.0
@@ -21,6 +21,8 @@ const PHRASES := {
 		"Je dors le jour et je vole la nuit.", "Merci de protéger la nature !"],
 	"ours": ["Bonjour ! J'aime le miel.", "Ma grotte est ma maison.",
 		"Une caresse ? Appuie sur Y !", "Merci de protéger la nature !"],
+	"escargot": ["Bonjour... je vais... tout... doucement...", "J'aime le bord du lac.",
+		"Ma maison est sur mon dos !", "Merci de protéger la nature !"],
 }
 
 var main
@@ -62,7 +64,7 @@ func _process(_delta: float) -> void:
 	for nom in PARLEURS:
 		var t = _textes[nom]
 		var porteur: Node2D = t.get_parent()
-		var o = main.tri.get_node_or_null(nom) if main.tri else null
+		var o = animal(nom)
 		if not actif() or o == null or not o.visible or main.joueur == null or main._dans_maison \
 				or main.carte_ouverte or o.global_position.distance_to(main.joueur.global_position) > PORTEE:
 			porteur.visible = false
@@ -102,8 +104,23 @@ func ce_que_dit(nom: String) -> String:
 func dort(nom: String) -> bool:
 	if nom == "ours":
 		return Partie.ours_dort()
-	var o = main.tri.get_node_or_null(nom)
+	var o = animal(nom)
 	return o != null and "endormi" in o and o.endormi
+
+
+## L'animal de cette sorte le plus près du joueur (il y a deux escargots).
+func animal(nom: String) -> Node2D:
+	if main.tri == null or main.joueur == null:
+		return null
+	if nom == "ours":
+		return main.tri.get_node_or_null("ours")
+	var j: Vector2 = main.joueur.global_position
+	var meilleur: Node2D = null
+	for o in main.tri.get_children():
+		if "genre" in o and o.genre == nom and o.visible \
+				and (meilleur == null or o.global_position.distance_to(j) < meilleur.global_position.distance_to(j)):
+			meilleur = o
+	return meilleur
 
 
 func _avertissements() -> Array:
