@@ -337,6 +337,12 @@ func aller_voir_goutu() -> void:
 			scene.aller_a(g.global_position + Vector2(-700, 0))
 
 
+## La fin du jeu (choix d'Elena : battre Meurtue = fini) ; le vrai combat dans l'arène viendra plus tard.
+func battre_meurtue() -> void:
+	_menu.visible = false
+	get_tree().root.add_child(load("res://scripts/ecran_fin.gd").new())
+
+
 ## Un monstre vole une page dans la maison (comme la nuit quand on n'y est pas).
 func monstre_vole_page() -> void:
 	var scene := get_tree().current_scene
@@ -500,7 +506,7 @@ func _creer_menu() -> void:
 		["Partie", [["Nouvelle partie", nouvelle_partie]]],
 		["Personnages", [["Arrêter / faire bouger", basculer_personnages], ["Aller voir Goutu", aller_voir_goutu],
 			["Battre le monstre le plus proche", monstre_ko], ["Les monstres reviennent", monstres_reviennent],
-			["Un monstre vole une page", monstre_vole_page],
+			["Un monstre vole une page", monstre_vole_page], ["Battre Meurtue", battre_meurtue],
 			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours],
 			["Meurtue abîme les arbres ici", abimer_arbres_ici], ["Réparer tous les arbres", reparer_tous_les_arbres]]],
 		["Bêtises", [["Mailliau : sucre d'orge et barbe à papa ici", betise_mailliau], ["Scorpio endort les animaux", betise_scorpio], ["Scorpio endort l'ours", betise_ours],

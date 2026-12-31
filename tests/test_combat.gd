@@ -222,6 +222,15 @@ func _tester() -> void:
 	verifier(d.has("pages_volees") and d["pages_volees"].size() == 1, "les pages volées sont sauvegardées")
 	root.get_node("Godmode").monstre_vole_page()
 	verifier(P.pages_volees.size() == 2, "mode test : « Un monstre vole une page »")
+	# Mode test : « Battre Meurtue » montre la fin du jeu (choix d'Elena) ; « Continuer » la ferme.
+	root.get_node("Godmode").battre_meurtue()
+	await _attendre(0.05)
+	var fin = root.get_node_or_null("EcranFin")
+	verifier(fin != null and paused, "mode test : « Battre Meurtue » : la fin du jeu, le jeu en pause")
+	if fin:
+		fin.fermer()
+	await process_frame
+	verifier(not paused and root.get_node_or_null("EcranFin") == null, "« Continuer » : on revient au jeu")
 
 	print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 	quit(1 if echecs > 0 else 0)
