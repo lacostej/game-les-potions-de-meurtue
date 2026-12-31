@@ -4,6 +4,8 @@ extends Node2D
 ## disent s'écrit au-dessus de leur tête avec les lettres d'Elena. Ils préviennent aussi
 ## (choix d'Elena) : Meurtue qui arrive, un monstre tout près, une page volée. Un animal
 ## endormi par Scorpio parle quand même, en rêvant (choix d'Elena) : « Zzz... ... Zzz ».
+## L'ours qui dort rêve de miel (choix d'Elena) : « Zzzz..... du miel ........ Zzzzzz »,
+## avec la bulle blanche d'Elena pleine de cœurs et de miel, même sans bavardo.
 ## Créé par scripts/main.gd (enfant de « Monde »).
 
 const TexteElena := preload("res://scripts/texte_elena.gd")
@@ -12,6 +14,8 @@ const PORTEE := 450.0           ## à cette distance (pieds à pieds), l'animal 
 const MEURTUE_PROCHE := 1600.0  ## il prévient si Meurtue est à moins de ça du joueur
 const MONSTRE_PROCHE := 900.0
 const CHANGE_TOUS_LES := 5.0    ## secondes avant de dire autre chose
+const REVE_OURS := "Zzzz..... du miel ........ Zzzzzz"   ## les mots d'Elena
+const LARGEUR_BULLE := 340.0
 
 ## Ce que dit chaque animal (Elena peut changer ces phrases).
 const PHRASES := {
@@ -30,6 +34,7 @@ var _textes := {}               ## nom de l'animal → TexteElena au-dessus de l
 var _dit := {}                  ## nom → ce qu'il dit maintenant
 var _depuis := {}               ## nom → depuis quand (Partie.temps) il le dit
 var _numero := {}               ## nom → la prochaine phrase de PHRASES
+var bulle_reve: Node2D          ## la bulle de l'ours qui dort : cœurs et miel
 
 
 func _init(le_main) -> void:
@@ -54,6 +59,37 @@ func _ready() -> void:
 		add_child(porteur)
 		_textes[nom] = t
 		_numero[nom] = 0
+	bulle_reve = _creer_bulle_reve()
+	add_child(bulle_reve)
+
+
+## La bulle vide d'Elena, avec ses cœurs autour de son pot de miel.
+## Son origine est la pointe (en bas à gauche du dessin).
+func _creer_bulle_reve() -> Node2D:
+	var bulle := Node2D.new()
+	bulle.name = "BulleReve"
+	bulle.z_index = 71
+	bulle.z_as_relative = false
+	bulle.visible = false
+	var fond := Sprite2D.new()
+	fond.name = "Fond"
+	fond.texture = load("res://assets/interface/bulle.png")
+	var k := LARGEUR_BULLE / fond.texture.get_width()
+	fond.scale = Vector2(k, k)
+	fond.centered = false
+	var t := fond.texture.get_size() * k
+	fond.position = Vector2(-0.08 * t.x, -t.y)
+	bulle.add_child(fond)
+	var milieu := Vector2(fond.position.x + t.x * 0.5, fond.position.y + t.y * 0.42)
+	for e in [["interface/coeur_plein.png", 44.0, Vector2(-105, -25)], ["interface/coeur_plein.png", 34.0, Vector2(-85, 38)],
+			["objets/ingredients/miel.png", 95.0, Vector2(0, 0)],
+			["interface/coeur_plein.png", 44.0, Vector2(105, -25)], ["interface/coeur_plein.png", 34.0, Vector2(85, 38)]]:
+		var s := Sprite2D.new()
+		s.texture = load("res://assets/" + e[0])
+		s.scale = Vector2.ONE * (e[1] / s.texture.get_height())
+		s.position = milieu + e[2]
+		bulle.add_child(s)
+	return bulle
 
 
 func actif() -> bool:
@@ -65,17 +101,32 @@ func _process(_delta: float) -> void:
 		var t = _textes[nom]
 		var porteur: Node2D = t.get_parent()
 		var o = animal(nom)
-		if not actif() or o == null or not o.visible or main.joueur == null or main._dans_maison \
+		if nom == "ours":
+			bulle_reve.visible = false
+		if o == null or not o.visible or main.joueur == null or main._dans_maison \
 				or main.carte_ouverte or o.global_position.distance_to(main.joueur.global_position) > PORTEE:
 			porteur.visible = false
 			_dit.erase(nom)
 			continue
-		var phrase := ce_que_dit(nom)
+		var reve: bool = nom == "ours" and Partie.ours_dort()
+		if not actif() and not reve:
+			porteur.visible = false
+			continue
+		var phrase: String = REVE_OURS if reve else ce_que_dit(nom)
 		if phrase != t.texte:
 			t.texte = phrase
 		porteur.visible = true
 		var haut: float = (o.get_node("Sprite") as Sprite2D).texture.get_height() * o.get_node("Sprite").scale.y
-		if main.echanges and main.echanges.proche == o:
+		if reve:
+			# la bulle au-dessus de sa tête, ses mots sous ses pieds
+			bulle_reve.visible = true
+			# à droite de sa tête (au-dessus, elle sortirait de l'écran) : la pointe vers lui
+			var sp: Sprite2D = o.get_node("Sprite")
+			var r: Rect2 = sp.get_global_transform() * sp.get_rect()
+			var h_bulle: float = bulle_reve.get_node("Fond").texture.get_height() * bulle_reve.get_node("Fond").scale.y
+			bulle_reve.global_position = Vector2(r.end.x - 40.0, r.position.y + 0.75 * h_bulle)
+			porteur.global_position = o.global_position + Vector2(-t.size.x / 2.0, 30.0)
+		elif main.echanges and main.echanges.proche == o:
 			# la bulle des échanges est déjà au-dessus : on écrit sous ses pieds
 			porteur.global_position = o.global_position + Vector2(-t.size.x / 2.0, 30.0)
 		else:

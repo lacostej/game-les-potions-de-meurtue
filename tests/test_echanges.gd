@@ -113,6 +113,19 @@ func _initialize() -> void:
 	await _attendre(0.1)
 	verifier(not bv.get_node("Parole_ours").visible, "mode test : bavardo oui / non")
 
+	# L'ours qui dort rêve de miel (choix d'Elena), même sans bavardo.
+	main.aller_a(main.tri.get_node("ours").global_position + Vector2(-250, 40))
+	await _attendre(0.1)
+	verifier(not bv.bulle_reve.visible, "l'ours réveillé : pas de bulle de rêve")
+	main.endormir_ours()
+	await _attendre(0.1)
+	verifier(bv.bulle_reve.visible and bv.get_node("Parole_ours").visible and bv._textes["ours"].texte == bv.REVE_OURS,
+		"l'ours qui dort : « %s » et la bulle cœurs + miel" % bv._textes["ours"].texte)
+	verifier(bv._textes["ours"].inconnus == "", "avec les lettres d'Elena (manque : « %s »)" % bv._textes["ours"].inconnus)
+	main.reveiller_ours()
+	await _attendre(0.1)
+	verifier(not bv.bulle_reve.visible, "réveillé, il ne rêve plus")
+
 	# Loin de tout le monde : pas de bulle.
 	main.aller_a(Vector2(900, 1200))
 	await _attendre(0.1)
