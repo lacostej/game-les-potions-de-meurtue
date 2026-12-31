@@ -97,6 +97,10 @@ jobs:
         run: |
           mkdir -p build/web
           godot --headless --verbose --export-release "Web" build/web/index.html
+          # Écran de chargement : Meurtue marche au-dessus de la barre verte (choix d'Elena).
+          cp web/chargement.js build/web/
+          cp assets/personnages/meurtue/debout.png build/web/meurtue_debout.png
+          cp assets/personnages/meurtue/court.png build/web/meurtue_court.png
 
       - uses: actions/upload-pages-artifact@v5
         if: steps.check.outputs.skip == 'false'

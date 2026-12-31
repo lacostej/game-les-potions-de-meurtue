@@ -370,7 +370,7 @@ Une page de crédits, depuis la pause :
 - **Moteur de jeu** : Godot Engine
 - **Modèle** : Anthropic, grâce au dur labeur de l'humanité pendant des milliers d'années.
 
-**L'écran de chargement** (pendant que le jeu se télécharge, à la place du logo de Godot) : fond noir, le titre dessiné par Elena (« Les potions de Meurtue », en un seul mot : le tiret de son dessin est enlevé, et ses petits dessins) et « Par Elena » écrit avec ses lettres.
+**L'écran de chargement** (pendant que le jeu se télécharge, à la place du logo de Godot) : fond noir, le titre dessiné par Elena (« Les potions de Meurtue », en un seul mot : le tiret de son dessin est enlevé, et ses petits dessins) et « Par Elena » écrit avec ses lettres. Pendant que la **barre verte** avance, **Meurtue marche** au-dessus d'elle (décidé par Elena, fait).
 
 ---
 
