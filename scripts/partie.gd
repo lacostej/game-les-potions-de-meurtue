@@ -25,6 +25,8 @@ const PAGES_PROTEGEES := ["tapou", "pikou"]   ## jamais volées : on peut toujou
 var chapeaux: int = 0             ## chapeaux récupérés, pas encore rendus
 var gentils_contents: Array[String] = []   ## gentils à qui on a rendu le chapeau
 var monstres_battus: Dictionary = {}       ## nom -> nombre de fois
+var chapeaux_pris: Array[String] = []      ## monstres qui nous ont donné leur chapeau (battus 5 fois)
+const BATTRE_POUR_CHAPEAU := 5             ## choix d'Elena
 var coeurs: float = COEURS_DEPART
 var coeurs_max: float = COEURS_DEPART
 var points: int = 0
@@ -103,6 +105,7 @@ func nouvelle_partie() -> void:
 	chapeaux = 0
 	gentils_contents.clear()
 	monstres_battus.clear()
+	chapeaux_pris.clear()
 	coeurs_max = COEURS_DEPART
 	coeurs = coeurs_max
 	points = 0
@@ -139,7 +142,7 @@ func vers_dictionnaire() -> Dictionary:
 		"version": VERSION_SAUVEGARDE,
 		"sac": sac, "coffre": coffre, "potions": potions, "pages": pages,
 		"pages_volees": pages_volees, "page_volee_nuit": page_volee_nuit, "decouvert": decouvert.keys(),
-		"chapeaux": chapeaux, "gentils_contents": gentils_contents, "monstres_battus": monstres_battus,
+		"chapeaux": chapeaux, "gentils_contents": gentils_contents, "monstres_battus": monstres_battus, "chapeaux_pris": chapeaux_pris,
 		"coeurs": coeurs, "coeurs_max": coeurs_max, "points": points,
 		"heure": heure, "temps": temps, "ramasses": ramasses, "potion_choisie": potion_choisie,
 		"effets": effets, "pouvoirs": pouvoirs, "obstacles_casses": obstacles_casses,
@@ -165,6 +168,7 @@ func depuis_dictionnaire(d: Dictionary) -> void:
 	chapeaux = int(d.get("chapeaux", 0))
 	gentils_contents.assign(d.get("gentils_contents", []))
 	monstres_battus = _nombres(d.get("monstres_battus", {}))
+	chapeaux_pris.assign(d.get("chapeaux_pris", []))
 	coeurs_max = float(d.get("coeurs_max", COEURS_DEPART))
 	coeurs = clampf(float(d.get("coeurs", coeurs_max)), 0.0, coeurs_max)
 	points = int(d.get("points", 0))

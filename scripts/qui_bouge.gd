@@ -124,6 +124,7 @@ func preparer(le_main, chemin: String, le_sprite: Sprite2D, la_forme: CollisionS
 		_montrer_meurtue(Partie.est_la_nuit())
 	if genre == "monstre":
 		_creer_coeurs()
+		_creer_chapeau()
 		_montrer_si_present()
 
 
@@ -432,6 +433,9 @@ func _poser(pose: String, direction: Vector2) -> void:
 	if sprite.flip_h:
 		pieds.x = tex.get_width() - pieds.x
 	sprite.offset = -pieds
+	if _chapeau:
+		_chapeau.position.y = -t[1].y + 32.0
+		_chapeau.visible = not nom in Partie.chapeaux_pris
 	if pose == "bouge" and genre != "escargot":
 		_temps += get_physics_process_delta_time()
 		if genre in ["oiseau", "hibou"]:
@@ -507,12 +511,37 @@ func battre() -> bool:
 	return true
 
 
+## Les chapeaux volés aux gentils sont sur la tête des monstres (choix d'Elena) :
+## le chapeau noir d'Elena, posé sur sa tête. Battu 5 fois, le monstre le donne.
+var _chapeau: Sprite2D
+func _creer_chapeau() -> void:
+	_chapeau = Sprite2D.new()
+	_chapeau.name = "Chapeau"
+	_chapeau.texture = load("res://assets/objets/chapeau_noir.png")
+	_chapeau.offset = Vector2(0, -_chapeau.texture.get_height() / 2.0)
+	var largeur: float = _textures["debout"][0].get_width()
+	_chapeau.scale = Vector2.ONE * clampf(largeur * 0.45 / _chapeau.texture.get_width(), 0.6, 1.4)
+	_chapeau.position.y = -_textures["debout"][1].y + 32.0
+	_chapeau.visible = not nom in Partie.chapeaux_pris
+	sprite.add_child(_chapeau)
+
+
+var chapeau_donne := false   ## la dernière fois qu'il a été battu, il a donné son chapeau
+
+
 ## Ce que donne un monstre battu : des points, un ingrédient de monstre et une page du livre.
 ## Renvoie le nom de la page ("" si on les a toutes).
 func _recompenses() -> String:
 	Partie.ajouter_points(POINTS)
 	var id: String = BUTIN[randi() % BUTIN.size()]
 	Partie.ajouter_ingredient(id)
+	chapeau_donne = false
+	if not nom in Partie.chapeaux_pris and int(Partie.monstres_battus.get(nom, 0)) >= Partie.BATTRE_POUR_CHAPEAU:
+		Partie.chapeaux_pris.append(nom)
+		Partie.chapeaux += 1
+		chapeau_donne = true
+		if main.ingredients_monde:
+			main.ingredients_monde.montrer_au_dessus("chapeau", "objets/chapeau_noir.png", 0.0, "+1")
 	var page := page_a_donner()
 	page_reprise = page != "" and Partie.pages_volees.has(page)
 	if page != "":
@@ -527,6 +556,11 @@ func _recompenses() -> String:
 
 func message_battu() -> String:
 	var t := "Bravo ! Tu as battu %s !" % nom.capitalize()
+	if chapeau_donne:
+		t += " Il te donne son chapeau ! Rends-le à un gentil."
+	elif not nom in Partie.chapeaux_pris and not de_nuit:
+		var reste: int = Partie.BATTRE_POUR_CHAPEAU - int(Partie.monstres_battus.get(nom, 0))
+		t += " Encore %d fois et il te donne son chapeau." % reste
 	if derniere_page != "" and page_reprise:
 		t += " Tu reprends ta page : %s." % derniere_page
 	elif derniere_page != "":
@@ -574,7 +608,7 @@ func _rafraichir_coeurs() -> void:
 		(_coeurs.get_child(k) as TextureRect).texture = load(
 			"res://assets/interface/coeur_%s.png" % ("plein" if plein else "vide"))
 	var haut: float = _textures["debout"][1].y
-	_coeurs.position = Vector2(-VIE * 36 / 2.0, -haut - 50.0)
+	_coeurs.position = Vector2(-VIE * 36 / 2.0, -haut - 100.0)   # au-dessus du chapeau
 
 
 ## Meurtue n'est là que la nuit : le jour, il est rentré chez lui (invisible, ne bloque pas).

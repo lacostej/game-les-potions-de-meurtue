@@ -182,6 +182,28 @@ func _tester() -> void:
 	root.get_node("Godmode").monstres_reviennent()
 	verifier(P.monstres_absents.is_empty(), "mode test : « Les monstres reviennent »")
 
+	# Les chapeaux sont sur la tête des monstres ; battu 5 fois, il donne son chapeau (choix d'Elena).
+	P.heure = 60.0
+	root.get_node("Godmode").monstres_reviennent()
+	await _attendre(0.1)
+	var sc = main.tri.get_node("scorpio_debout")
+	verifier(sc.get_node("Sprite/Chapeau").visible, "Scorpio porte un chapeau noir")
+	P.monstres_battus["scorpio"] = P.BATTRE_POUR_CHAPEAU - 2
+	var ch0: int = P.chapeaux
+	sc.battre()
+	verifier(P.chapeaux == ch0 and "Encore 1 fois" in sc.message_battu(), "4ᵉ fois : pas encore (« %s »)" % sc.message_battu())
+	root.get_node("Godmode").monstres_reviennent()
+	await _attendre(0.1)
+	sc.battre()
+	verifier(P.chapeaux == ch0 + 1 and "scorpio" in P.chapeaux_pris and "chapeau" in sc.message_battu(), "5ᵉ fois : il donne son chapeau (« %s »)" % sc.message_battu())
+	root.get_node("Godmode").monstres_reviennent()
+	await _attendre(0.2)
+	verifier(not sc.get_node("Sprite/Chapeau").visible, "il n'a plus de chapeau")
+	sc.battre()
+	verifier(P.chapeaux == ch0 + 1, "il ne donne son chapeau qu'une fois")
+	verifier(P.vers_dictionnaire()["chapeaux_pris"].has("scorpio"), "c'est sauvegardé")
+	root.get_node("Godmode").monstres_reviennent()
+
 	# Les monstres volent des pages (choix d'Elena), jamais tapou ni pikou.
 	P.pages.assign(["tapou", "pikou"])
 	verifier(P.voler_page("caspied") == "", "tapou et pikou ne se volent pas")
