@@ -1,9 +1,9 @@
 extends Node
 ## Le combat contre Meurtue (décidé par Elena, document du jeu § 2) :
-## Meurtue nous envoie par un portail dans une arène : le dessin d'Elena, le froid (flocons,
-## glaçon, en bas à gauche) contre le chaud (soleil, en haut à droite). Ses traits à gauche
-## et à droite sont les bords de l'arène (assets/decor/arene.png ; le trait du milieu et les
-## textes ont été enlevés, comme elle l'a dit).
+## Meurtue nous envoie par un portail dans une arène : le dessin d'Elena, le froid (flocons
+## bleus, à gauche) contre le chaud (soleil et chaleur, à droite). Son trait vert à gauche et
+## son trait rouge à droite sont les bords de l'arène (assets/decor/arene.png, 2ᵉ dessin ; le
+## tour rouge, les personnages et « VS » ont été enlevés, comme elle l'a demandé).
 ## Il a 15 cœurs ; il nous poursuit, nous lance ses potions et appelle des monstres.
 ## Chaque potion lancée sur lui lui enlève des cœurs (une potion de mort : 3, les autres : 1).
 ## S'il nous bat, on se réveille à la maison ; si on le bat, c'est la fin du jeu.
@@ -18,7 +18,7 @@ const VIE_MEURTUE := 15
 const DESSIN := "res://assets/decor/arene.png"
 const ECHELLE := 1.6
 ## Les traits d'Elena (les bords), en pixels du dessin : haut-gauche, haut-droite, bas-droite, bas-gauche.
-const BORDS := [Vector2(90, 23), Vector2(1875, 23), Vector2(1762, 1503), Vector2(90, 1503)]
+const BORDS := [Vector2(172, 40), Vector2(1890, 40), Vector2(1890, 1224), Vector2(40, 1224)]
 const DEGATS_MORT := 3             ## une potion de mort lancée sur Meurtue
 const DEGATS := 1                  ## une autre potion
 const MONSTRES_MAX := 3            ## monstres appelés en même temps
@@ -41,7 +41,7 @@ func _init(le_main) -> void:
 	name = "Arene"
 
 
-var _taille_dessin := Vector2(2000, 1559)
+var _taille_dessin := Vector2(2000, 1308)
 
 
 ## Le dessin entier, dans le monde.

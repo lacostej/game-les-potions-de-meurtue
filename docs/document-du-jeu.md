@@ -68,7 +68,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 - Meurtue a **15 cœurs** (15 points de vie).
 - À la fin, quand on a toutes les potions, **Meurtue nous envoie dans un portail**, qui nous amène dans une **arène de combat** : c'est là qu'on se bat contre lui.
 - **Le combat** (décidé par Elena, premier essai fait) :
-  - L'arène est **le dessin d'Elena : le froid contre le chaud** (des flocons et un glaçon en bas à gauche, le soleil et la chaleur en haut à droite). Ses traits à gauche et à droite sont les bords de l'arène ; le trait du milieu et les textes sont enlevés (décidé par Elena). Les 15 cœurs de Meurtue sont en haut de l'écran.
+  - L'arène est **le dessin d'Elena : le froid contre le chaud** (2ᵉ version : les flocons bleus à gauche, le soleil et la chaleur à droite). Son trait vert à gauche et son trait rouge à droite sont les bords de l'arène ; le tour rouge, les personnages et « VS » sont enlevés (demandé par Elena). Les 15 cœurs de Meurtue sont en haut de l'écran.
   - **Chaque potion lancée** sur Meurtue lui enlève des cœurs : une **potion de mort** en enlève **3**, les autres **1** (choix de Claude pour les chiffres).
   - Meurtue **nous poursuit** (s'il nous touche : un cœur de moins), **lance ses potions** et **appelle des monstres** (Caspied, Mailliau, Scorpio, Caibu ; trois au plus).
   - **S'il nous bat**, on se réveille à la maison et on peut réessayer. Dans l'arène, les monstres ne volent pas de pages.
