@@ -480,6 +480,19 @@ func donner_chapeau() -> void:
 	Partie.change.emit()
 
 
+## Devant le mur de briques qui cache le coffre au chapeau (avec une potion kasso).
+func aller_au_tresor() -> void:
+	var scene := get_tree().current_scene
+	if scene and "tri" in scene:
+		_menu.visible = false
+		for o in scene.tri.get_children():
+			if o.has_meta("tresor"):
+				Partie.ajouter_potion("kasso")
+				scene.aller_a(o.global_position + Vector2(0, 380))
+				scene.joueur.regard = Vector2.UP
+				return
+
+
 ## Bavardo : on comprend les animaux (ou plus, pour réessayer).
 func basculer_bavardo() -> void:
 	if "bavardo" in Partie.pouvoirs:
@@ -604,7 +617,7 @@ func _creer_menu() -> void:
 			["Aller voir l'ours", aller_voir_ours], ["L'ours a du miel", miel_ours],
 			["Meurtue abîme les arbres ici", abimer_arbres_ici], ["Réparer tous les arbres", reparer_tous_les_arbres]]],
 		["Pêche", [["La canne à pêche", donner_canne], ["Aller au bord du lac", aller_au_lac], ["3 poissons", donner_poissons], ["Monter à l'étage", aller_a_l_etage], ["Aller près d'un tronc", aller_au_tronc], ["Plouf vers l'eau", plouf_ici]]],
-		["Échanges", [["10 baies", donner_baies], ["Un chapeau", donner_chapeau], ["Aller voir Noï", aller_voir_noi], ["Aller voir l'oiseau", aller_voir_oiseau], ["Bavardo (oui / non)", basculer_bavardo]]],
+		["Échanges", [["10 baies", donner_baies], ["Un chapeau", donner_chapeau], ["Aller voir Noï", aller_voir_noi], ["Aller voir l'oiseau", aller_voir_oiseau], ["Bavardo (oui / non)", basculer_bavardo], ["Aller au mur du coffre caché", aller_au_tresor]]],
 		["Bêtises", [["Mailliau : sucre d'orge et barbe à papa ici", betise_mailliau], ["Scorpio endort les animaux", betise_scorpio], ["Scorpio endort l'ours", betise_ours],
 			["Meurtue casse le jardin", betise_jardin], ["Caibu : un rocher sur le chemin", betise_caibu], ["Tout réparer", tout_reparer]]],
 		["Table", [["Écran de la table", ouvrir_table], ["Ingrédients de tapou", donner_tapou], ["Tout repousse", tout_repousse]]],

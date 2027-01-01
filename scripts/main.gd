@@ -500,6 +500,8 @@ func _creer_objet(o: Dictionary) -> Node2D:
 	var racine: Node2D = QuiBouge.new() if bouge else Node2D.new()
 	racine.name = chemin.get_file().get_basename()
 	racine.position = Vector2(o["x"], o["y"])   # = les pieds de l'objet
+	if o.has("tresor"):
+		racine.set_meta("tresor", o["tresor"])   # un coffre caché qui donne quelque chose
 
 	var sprite := Sprite2D.new()
 	sprite.name = "Sprite"
@@ -966,6 +968,8 @@ func agir() -> void:
 		var pv := page_volee_proche()
 		if pv != "":
 			reprendre_page(pv)
+		elif tresor_proche():
+			ouvrir_tresor(tresor_proche())
 		elif echanges and echanges.marchand_proche():
 			echanges.echanger()   # une baie contre un indice (choix d'Elena)
 		elif ingredients_monde and ingredients_monde.ramasser_le_plus_proche() != "":
@@ -985,6 +989,41 @@ func agir() -> void:
 			ingredients_monde._bulle("Rien dans le sac" if n == 0 else "+%d dans le coffre" % n, interieur.to_global(COFFRE) - Vector2(140, 0))
 	elif TABLE.grow(160).has_point(joueur.position):
 		ouvrir_table()
+
+
+# ---------------------------------------------------------------- le coffre caché
+
+## Le coffre caché derrière le mur de briques (choix d'Elena) : on casse le mur avec kasso,
+## puis A sur le coffre donne le 6ᵉ chapeau (une seule fois, gardé dans Partie.chapeaux_pris).
+const PORTEE_TRESOR := 100.0   # tout près : le mur de devant empêche d'y arriver
+
+func tresor_proche() -> Node2D:
+	if joueur == null or tri == null:
+		return null
+	for o in tri.get_children():
+		if o.has_meta("tresor") and o.global_position.distance_to(joueur.global_position) < PORTEE_TRESOR:
+			return o
+	return null
+
+
+func cle_tresor(o: Node2D) -> String:
+	return "tresor@" + cle_objet(o)
+
+
+func ouvrir_tresor(o: Node2D) -> String:
+	var t := "Le coffre est vide."
+	if not cle_tresor(o) in Partie.chapeaux_pris:
+		Partie.chapeaux_pris.append(cle_tresor(o))
+		match String(o.get_meta("tresor")):
+			"chapeau":
+				Partie.chapeaux += 1
+				t = "Tu as trouvé un chapeau dans le coffre ! Rends-le à un gentil."
+				if ingredients_monde:
+					ingredients_monde.montrer_au_dessus("chapeau", Echanges.CHAPEAU)
+		Partie.change.emit()
+	if potions:
+		potions.dire(t, 5.0)
+	return t
 
 
 func mettre_en_pause() -> void:

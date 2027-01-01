@@ -261,7 +261,7 @@ Le **caillou brillant** est le caillou dessiné par Elena.
 ### Les échanges (décidé par Elena, fait)
 - Les **baies** (dessin d'Elena) poussent **sur tous les buissons** (devant, on les ramasse de tout autour) ; on les ramasse avec **A** et elles repoussent. Un buisson en barbe à papa n'a plus de baies.
 - Près de **l'oiseau** ou du **hibou**, une **grosse bulle** apparaît (la bulle d'Elena) avec **baies ➜ ampoule**.
-- **Les gentils** (Noï, Casrol, Labo, Cascoutau, Patata, Plana) **ne veulent pas de baies : ils veulent leur chapeau** (décidé par Elena, fait). Leur bulle montre **chapeau ➜ page**. Si on a un chapeau, **A** le leur rend : ils sont contents et donnent **une page** du livre (laquelle pour chaque gentil : à décider ; pour l'instant, une page qu'on n'a pas). Ils **mettent leur chapeau sur la tête** (décidé par Elena, fait ; Noï est déjà dessiné avec le sien). Après, ils ne demandent plus rien. **Les chapeaux sont sur la tête des monstres** (décidé par Elena, fait) : on voit le chapeau noir sur leur tête ; quand on a **battu un monstre 5 fois**, il **donne son chapeau** (le jeu dit combien de fois il reste). Il y a 5 monstres et 6 gentils : le 6ᵉ chapeau est peut-être dans un coffre (à décider). Goutu ne se bat qu'avec plouf.
+- **Les gentils** (Noï, Casrol, Labo, Cascoutau, Patata, Plana) **ne veulent pas de baies : ils veulent leur chapeau** (décidé par Elena, fait). Leur bulle montre **chapeau ➜ page**. Si on a un chapeau, **A** le leur rend : ils sont contents et donnent **une page** du livre (laquelle pour chaque gentil : à décider ; pour l'instant, une page qu'on n'a pas). Ils **mettent leur chapeau sur la tête** (décidé par Elena, fait ; Noï est déjà dessiné avec le sien). Après, ils ne demandent plus rien. **Les chapeaux sont sur la tête des monstres** (décidé par Elena, fait) : on voit le chapeau noir sur leur tête ; quand on a **battu un monstre 5 fois**, il **donne son chapeau** (le jeu dit combien de fois il reste). Il y a 5 monstres et 6 gentils : **le 6ᵉ chapeau est dans un coffre caché derrière le mur de briques** (décidé par Elena, fait) : on casse le mur avec **kasso**, puis **A** sur le coffre donne le chapeau (une seule fois). Goutu ne se bat qu'avec plouf.
 - Avec **A**, on donne **3 baies** (décidé par Elena), et on reçoit **un indice** (l'ampoule) : où trouver un ingrédient qui nous manque, d'abord ceux des recettes qu'on a.
 - **Qui dort ne fait pas d'échange** (décidé par Elena, fait) : si l'oiseau ou le hibou dort (Scorpio), il n'a pas de bulle ; il faut d'abord le réveiller avec savora. **Les gentils dorment la nuit** : des « Zzz » au-dessus de leur tête, pas de bulle, et avec A : « Il dort ! Reviens le matin. » Ils se réveillent le matin.
 
@@ -379,7 +379,7 @@ Il y a des ingrédients dans **chaque zone**, pour avoir une raison d'aller part
 - **Table** : ouvrir l'écran de la table, donner les ingrédients de tapou, faire tout repousser. Sur la version Web, `?godmode=true&scene=table` ouvre directement l'écran de la table.
 - Un **bandeau** en haut montre l'état de la partie : cœurs, sac, coffre, potions, pages, chapeaux, points.
 - **Pêche** : la canne à pêche, aller au bord du lac, 3 poissons, monter à l'étage.
-- **Échanges** : 10 baies, un chapeau, aller voir Noï, aller voir l'oiseau, bavardo (oui / non).
+- **Échanges** : 10 baies, un chapeau, aller voir Noï, aller voir l'oiseau, bavardo (oui / non), aller au mur du coffre caché (avec une potion kasso).
 - **Bêtises** : Mailliau ici, Scorpio endort les animaux, Meurtue casse le jardin, un rocher de Caibu, tout réparer.
 - **Personnages** : arrêter ou faire bouger les monstres, Meurtue et les animaux ; aller voir Goutu ; battre le monstre le plus proche ; un monstre vole une page ; battre Meurtue (le combat dans l'arène) ; rendre gris les arbres autour ; réparer tous les arbres ; faire revenir les monstres battus ; aller voir l'ours ; redonner du miel à l'ours.
 - **Codes de triche** pour Elena, à taper pendant le jeu : **POTIONS** (toutes les pages et des ingrédients), **VOLE** (traverser tout), **NUIT**, **JOUR**, **COEUR** (cœurs pleins).
@@ -420,7 +420,7 @@ Une page de crédits, depuis la pause :
 
 1. **Les gentils et les chapeaux** :
    - **Quelles pages donne chaque gentil** ? Il y a 6 gentils et 25 potions. Idée : chaque gentil donne les pages d'une catégorie (mort, vie, force, vitesse, intelligence), et le 6ᵉ… ?
-   - Combien de chapeaux sur les monstres, combien dans les coffres ? Les monstres portent-ils le chapeau sur leur dessin (l'ordinateur peut le poser sur leur tête) ?
+   - [x] Les chapeaux : 5 sur la tête des monstres (battus 5 fois), le 6ᵉ dans le coffre caché derrière le mur de briques (kasso).
    - **Noï** est dessiné **avec** son chapeau noir : faut-il un dessin de Noï sans chapeau ? Et des gentils **tristes** (dessins ou juste une petite larme) ?
    - Avant, on donnait de la **nourriture** aux gentils : c'est remplacé par le chapeau, ou on garde les deux ?
 2. **La fin** : décidé (§ 2) — il faut toutes les potions, puis Meurtue nous envoie par un portail dans une arène, où il a 15 cœurs. Reste : le portail, l'arène, comment on le tape. Sa maison est-elle visible sur la carte dès le début ?

@@ -477,9 +477,82 @@
   },
   {
    "texture": "decor/obstacles/mur.png",
+   "x": 2510,
+   "y": 2780,
+   "type": "batiment",
+   "bloque": [
+    -94,
+    -60,
+    188,
+    60
+   ]
+  },
+  {
+   "texture": "decor/obstacles/mur.png",
+   "x": 2690,
+   "y": 2780,
+   "type": "batiment",
+   "bloque": [
+    -94,
+    -60,
+    188,
+    60
+   ]
+  },
+  {
+   "texture": "decor/obstacles/mur.png",
+   "x": 2380,
+   "y": 2900,
+   "type": "batiment",
+   "bloque": [
+    -40,
+    -180,
+    80,
+    240
+   ]
+  },
+  {
+   "texture": "decor/obstacles/mur.png",
+   "x": 2820,
+   "y": 2900,
+   "type": "batiment",
+   "bloque": [
+    -40,
+    -180,
+    80,
+    240
+   ]
+  },
+  {
+   "texture": "decor/coffre.png",
    "x": 2600,
+   "y": 2900,
+   "type": "batiment",
+   "tresor": "chapeau"
+  },
+  {
+   "texture": "decor/obstacles/mur.png",
+   "x": 2510,
    "y": 3000,
-   "type": "batiment"
+   "type": "batiment",
+   "bloque": [
+    -94,
+    -60,
+    188,
+    60
+   ]
+  },
+  {
+   "texture": "decor/obstacles/mur.png",
+   "x": 2690,
+   "y": 3000,
+   "type": "batiment",
+   "bloque": [
+    -94,
+    -60,
+    188,
+    60
+   ]
   },
   {
    "texture": "decor/coffre.png",

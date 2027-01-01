@@ -136,6 +136,31 @@ func _initialize() -> void:
 	await _attendre(0.1)
 	verifier(not bv.bulle_reve.visible, "réveillé, il ne rêve plus")
 
+	# Le coffre caché derrière le mur de briques (choix d'Elena) : kasso, puis A = un chapeau.
+	root.get_node("Godmode").aller_au_tresor()
+	await _attendre(0.1)
+	var tresor: Node2D = main.tresor_proche()
+	var coffre_cache: Node2D = null
+	for o in main.tri.get_children():
+		if o.has_meta("tresor"):
+			coffre_cache = o
+	verifier(coffre_cache != null and tresor == null and P.potions.get("kasso", 0) >= 1, "mode test : devant le mur, avec kasso")
+	Input.action_press("haut")
+	await _attendre(1.5)
+	Input.action_release("haut")
+	verifier(main.tresor_proche() == null, "le mur cache le coffre : on ne peut pas l'atteindre (%s)" % str((main.joueur.global_position - coffre_cache.global_position).round()))
+	main.potions._effet_lance_monde("kasso", coffre_cache.global_position + Vector2(0, 100))
+	await _attendre(0.1)
+	Input.action_press("haut")
+	await _attendre(1.5)
+	Input.action_release("haut")
+	verifier(main.tresor_proche() == coffre_cache, "mur cassé : on arrive au coffre (%s)" % str((main.joueur.global_position - coffre_cache.global_position).round()))
+	var chapeaux_avant: int = P.chapeaux
+	var trouve: String = main.ouvrir_tresor(coffre_cache)
+	verifier(P.chapeaux == chapeaux_avant + 1 and "chapeau" in trouve, "A sur le coffre : un chapeau (« %s »)" % trouve)
+	verifier("vide" in main.ouvrir_tresor(coffre_cache) and P.chapeaux == chapeaux_avant + 1, "une seule fois")
+	verifier(main.cle_tresor(coffre_cache) in P.vers_dictionnaire()["chapeaux_pris"], "c'est sauvegardé")
+
 	# Loin de tout le monde : pas de bulle.
 	main.aller_a(Vector2(900, 1200))
 	await _attendre(0.1)
