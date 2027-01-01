@@ -81,8 +81,51 @@ func _ready() -> void:
 	add_child(_bulle_chapeau)
 
 
+## Qui dort ne fait pas d'échange (choix d'Elena) : l'oiseau et le hibou endormis par
+## Scorpio, et les gentils, qui dorment la nuit.
+func dort(o) -> bool:
+	if o == null:
+		return false
+	if String(o.name) in ANIMAUX:
+		return "endormi" in o and o.endormi
+	return Partie.est_la_nuit()
+
+
+## Les « Zzz » (lettres d'Elena) au-dessus des gentils qui dorment, comme les animaux.
+var _zzz := {}
+func _montrer_les_zzz() -> void:
+	for nom in MARCHANDS:
+		if nom in ANIMAUX:
+			continue
+		var o = main.tri.get_node_or_null(nom) if main.tri else null
+		if o == null:
+			continue
+		if not _zzz.has(nom):
+			var z := Node2D.new()
+			z.name = "Zzz"
+			z.z_index = 50
+			z.z_as_relative = false
+			var t = load("res://scripts/texte_elena.gd").new()
+			t.couleurs = PackedStringArray(["bleu"])
+			t.taille = 34.0
+			t.contour = 3.0
+			t.texte = "Zzz"
+			t.position = Vector2(-t.size.x / 2.0, -t.size.y)
+			z.add_child(t)
+			o.add_child(z)
+			_zzz[nom] = z
+		var z: Node2D = _zzz[nom]
+		z.visible = dort(o)
+		if z.visible:
+			var haut: float = (o.get_node("Sprite") as Sprite2D).texture.get_height() * o.get_node("Sprite").scale.y
+			z.position = Vector2(30.0, -haut - 40.0 - sin(Partie.temps * 2.0) * 8.0)
+
+
 func _process(_delta: float) -> void:
+	_montrer_les_zzz()
 	proche = marchand_proche()
+	if dort(proche):
+		proche = null   # pas de bulle : il dort
 	var animal := proche != null and String(proche.name) in ANIMAUX
 	var plana := proche != null and String(proche.name) == "plana"
 	_bulle.visible = animal
@@ -117,6 +160,11 @@ func echanger() -> String:
 	if m == null:
 		return ""
 	var t := ""
+	if not String(m.name) in ANIMAUX and dort(m):
+		t = "Il dort ! Reviens le matin."
+		if main.potions:
+			main.potions.dire(t)
+		return t
 	if not String(m.name) in ANIMAUX:
 		t = rendre_chapeau(String(m.name))
 		if main.potions:

@@ -70,6 +70,15 @@ func _initialize() -> void:
 	await _attendre(0.1)
 	verifier(e.marchand_proche() != null and e.marchand_proche().name == "noi", "Noï est tout près")
 	verifier(e._bulle_chapeau.visible and not e._bulle.visible, "chez Noï : la bulle chapeau ➜ page")
+	# La nuit, les gentils dorment : Zzz, pas de bulle, pas d'échange (choix d'Elena).
+	P.heure = P.DUREE_JOUR + 120.0
+	await _attendre(0.1)
+	verifier(P.est_la_nuit() and not e._bulle_chapeau.visible and e._zzz["noi"].visible, "la nuit, Noï dort : Zzz et pas de bulle")
+	var dodo: String = e.echanger()
+	verifier("dort" in dodo, "il dort : pas d'échange (« %s »)" % dodo)
+	P.heure = 60.0
+	await _attendre(0.1)
+	verifier(e._bulle_chapeau.visible and not e._zzz["noi"].visible, "le matin, il est réveillé")
 	var non: String = e.echanger()
 	verifier(P.sac.get("baie", 0) == 10 and "chapeau" in non, "sans chapeau : il ne prend pas de baie (« %s »)" % non)
 	root.get_node("Godmode").donner_chapeau()
@@ -97,6 +106,7 @@ func _initialize() -> void:
 	main.tri.get_node("oiseau").endormir()
 	await _attendre(0.1)
 	verifier(bv._textes["oiseau"].texte.begins_with("Zzz"), "endormi, il parle en rêvant (« %s »)" % bv._textes["oiseau"].texte)
+	verifier(not e._bulle.visible and "dort" in e.echanger(), "l'oiseau endormi : pas de bulle, pas d'échange")
 	main.tri.get_node("oiseau").reveiller()
 	main.aller_a(main.tri.get_node("ours").global_position + Vector2(-250, 40))
 	await _attendre(0.1)
