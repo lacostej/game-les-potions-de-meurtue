@@ -95,5 +95,27 @@ func _tester() -> void:
 			textes.append(n.texte)
 	verifier("Elena" in textes and "Claude" in textes and "Godot Engine" in textes and ("Anthropic, grâce au dur labeur de l'humanité pendant des milliers d'années." in textes), "les crédits disent Elena, Pappa, Claude et Anthropic")
 	verifier(c._cadre.get_children().all(func(n): return not ("inconnus" in n) or n.inconnus == ""), "toutes les lettres des crédits existent")
+	# Toutes les potions (Elena : bavardo et bouclo sortaient de l'écran, à gauche) :
+	# une barre fait défiler la rangée (choix d'Elena), et la potion choisie est toujours visible.
+	paused = false   # les crédits ont mis le jeu en pause
+	for nom in P.recettes:
+		P.ajouter_potion(nom)
+	P.sac["poisson"] = 2
+	P.change.emit()
+	for i in 3:
+		await process_frame
+	var vue := Rect2(Vector2.ZERO, main.get_viewport_rect().size)
+	verifier(pot._rangee.get_child_count() == P.recettes.size() + 1 and vue.encloses(pot._defile.get_global_rect())
+		and pot._defile.get_h_scroll_bar().visible, "toutes les potions : la rangée tient dans l'écran, avec la barre pour défiler")
+	for nom in ["bavardo", "zoum", "bouclo"]:
+		P.choisir_potion(nom)
+		for i in 3:
+			await process_frame
+		var case: Control = pot._rangee.get_child(pot._noms().find(nom))
+		verifier(pot._defile.get_global_rect().encloses(case.get_global_rect()), "on voit %s quand on la choisit" % nom)
+	var barre: HScrollBar = pot._defile.get_h_scroll_bar()
+	barre.value = barre.min_value
+	await process_frame
+	verifier(pot._defile.get_global_rect().encloses(pot._rangee.get_child(0).get_global_rect()), "la barre tout à gauche : on voit la 1re potion")
 	print("Résultat : %s" % ("tout est OK" if echecs == 0 else "%d échec(s)" % echecs))
 	quit(1 if echecs > 0 else 0)

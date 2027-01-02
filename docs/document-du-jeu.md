@@ -192,7 +192,7 @@ Ils restent sur place : **les dessins de face d'Elena servent tels quels**.
 
 ### Les règles des effets (décidées)
 
-0. **Utiliser une potion** (fait) : les potions qu'on a sont dans une **rangée en bas de l'écran** ; on choisit la potion (un clic ou le doigt, les touches 1 à 9, ou LB / RB à la manette), puis **X la boit** et **Y la lance**. Si on se trompe de bouton, le jeu dit lequel prendre. Une potion lancée vole devant le joueur et se casse en faisant une tache de sa couleur. Le temps qui reste aux effets s'affiche au-dessus de la rangée, et les **cœurs** en haut à gauche.
+0. **Utiliser une potion** (fait) : les potions qu'on a sont dans une **rangée en bas de l'écran** ; quand il y en a trop pour la largeur de l'écran, une **barre jaune** en dessous fait **défiler** la rangée (demandé par Elena : avant, bavardo et bouclo sortaient de l'écran), et la rangée va toute seule jusqu'à la potion choisie ; on choisit la potion (un clic ou le doigt, les touches 1 à 9, ou LB / RB à la manette), puis **X la boit** et **Y la lance**. Si on se trompe de bouton, le jeu dit lequel prendre. Une potion lancée vole devant le joueur et se casse en faisant une tache de sa couleur. Le temps qui reste aux effets s'affiche au-dessus de la rangée, et les **cœurs** en haut à gauche.
    - Déjà actives : viau, douçou, zoum, lumio, tapou, forcho, bouclo, malinou, pista, tictac, costo, bavardo (à boire) ; kasso (casse les murs et les rochers) et gardou (à lancer). Plouf aussi (chemin de nénuphars, et après on peut battre Goutu). Les autres attendent les monstres et la nature abîmée.
 1. **Deux façons d'utiliser une potion :**
    - **la boire** : l'effet est sur le personnage ;

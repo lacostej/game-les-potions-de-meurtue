@@ -16,6 +16,8 @@ const CASE := 104.0                 ## une case de la rangée de potions
 var main
 var lumiere: PointLight2D           ## lumio : une lumière autour du joueur
 var _rangee: HBoxContainer
+var _defile: ScrollContainer   ## la rangée défile avec la barre quand elle est plus large que l'écran (choix d'Elena)
+const BARRE := 28.0            ## l'épaisseur de la barre pour faire défiler
 var _coeurs: HBoxContainer
 var _effets_texte
 var _message
@@ -36,7 +38,24 @@ func _ready() -> void:
 	_rangee = HBoxContainer.new()
 	_rangee.name = "RangeePotions"
 	_rangee.add_theme_constant_override("separation", 10)
-	hud.add_child(_rangee)
+	_defile = ScrollContainer.new()
+	_defile.name = "DefilePotions"
+	_defile.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_defile.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO   # la barre seulement s'il y en a trop
+	var barre: HScrollBar = _defile.get_h_scroll_bar()
+	barre.custom_minimum_size.y = BARRE
+	var fond := StyleBoxFlat.new()
+	fond.bg_color = Color(1, 1, 1, 0.6)
+	fond.set_corner_radius_all(14)
+	var poignee := StyleBoxFlat.new()
+	poignee.bg_color = Color(1.0, 0.85, 0.1)
+	poignee.set_corner_radius_all(14)
+	barre.add_theme_stylebox_override("scroll", fond)
+	barre.add_theme_stylebox_override("grabber", poignee)
+	barre.add_theme_stylebox_override("grabber_highlight", poignee)
+	barre.add_theme_stylebox_override("grabber_pressed", poignee)
+	_defile.add_child(_rangee)
+	hud.add_child(_defile)
 	_effets_texte = _texte("", ["jaune"], 30.0, 3.0)
 	hud.add_child(_effets_texte)
 	_message = _texte("", ["jaune"], 40.0, 4.0)
@@ -106,8 +125,18 @@ func _process(_delta: float) -> void:
 	_effets_texte.position = Vector2((vue.x - _effets_texte.size.x) / 2.0, vue.y - 220.0)
 	if _message.texte != "" and Partie.temps > _message_fin and not get_tree().paused:
 		_message.texte = ""
-	_rangee.position = Vector2((vue.x - _rangee.size.x) / 2.0, vue.y - 160.0)
-	_message.position = Vector2((vue.x - _message.size.x) / 2.0, vue.y - 300.0)
+	# Trop de potions pour la largeur de l'écran : la barre jaune en dessous fait défiler la rangée.
+	var n := _rangee.get_child_count()
+	var largeur: float = n * CASE + maxi(n - 1, 0) * 10.0
+	var place: float = vue.x - 80.0
+	var tactile = main.get_node_or_null("CommandesTactiles")
+	if tactile and tactile.visible:
+		place = vue.x - 2.0 * 400.0   # entre le joystick et les boutons X Y A B
+	var trop: bool = largeur > place
+	_defile.size = Vector2(minf(largeur, place), CASE + 26.0 + (BARRE + 6.0 if trop else 0.0))
+	_defile.position = Vector2((vue.x - _defile.size.x) / 2.0, vue.y - 160.0 - (BARRE + 6.0 if trop else 0.0))
+	_message.position = Vector2((vue.x - _message.size.x) / 2.0, vue.y - 300.0 - (BARRE if trop else 0.0))
+	_montrer_la_choisie()
 
 
 # ---------------------------------------------------------------- boire, lancer
@@ -357,7 +386,18 @@ func _rafraichir() -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 				Partie.choisir_potion(nom))
 		_rangee.add_child(case)
+		if nom == Partie.potion_choisie:
+			_a_montrer = case
 	_rangee.size = Vector2.ZERO
+
+
+var _a_montrer: Control = null   ## la potion choisie : la barre va jusqu'à elle (touches 1 à 9, LB / RB)
+
+
+func _montrer_la_choisie() -> void:
+	if _a_montrer and is_instance_valid(_a_montrer) :
+		_defile.ensure_control_visible(_a_montrer)
+	_a_montrer = null
 
 
 func _texte(t: String, couleurs: Array, taille: float, contour := 0.0):
